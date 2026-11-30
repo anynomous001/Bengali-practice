@@ -8,6 +8,7 @@ import { useRoman } from "./Roman";
 import BnText from "./BnText";
 import TranslationDrills from "./TranslationDrills";
 import { TENSE_TOPIC_DRILLS } from "@/lib/toc";
+import { drawRound, kinds, questionBank } from "@/lib/practice-draw";
 
 export function shuffle<T>(a: T[]): T[] {
   a = a.slice();
@@ -159,14 +160,52 @@ function Practice({ topic, best }: { topic: GrammarTopic; best: Best }) {
   const [score, setScore] = useState(0);
   const [missed, setMissed] = useState<number[]>([]);
   const { roman } = useRoman();
-  const total = topic.exercises.length;
+  // A lesson with a question bank draws a fresh mixed set each round (and the student can choose the kinds). Other lessons ask their own questions in order.
+  const bank = topic.pool ? questionBank(topic.exercises, topic.pool) : null;
+  const allKinds = bank ? kinds(bank) : [];
+  const [picked, setPicked] = useState<string[]>([]);
+  const [size, setSize] = useState(topic.draw ?? 15);
+  const [deck, setDeck] = useState<Exercise[]>(topic.exercises);
+  const total = deck.length;
+  const begin = () => { if (bank) setDeck(drawRound(bank, picked, size)); setRound((r) => r + 1); setI(0); setScore(0); setMissed([]); setStarted(true); };
+  const toggleKind = (t: string) => setPicked((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]));
+  const available = bank ? (picked.length ? bank.filter((q) => picked.includes(q.tag ?? "Mixed review")).length : bank.length) : total;
 
   if (!started) {
     return (
       <div className="practice-intro">
-        <p>{total} questions about this lesson. Each one starts with a line telling you exactly what to do. You see whether you were right straight after you answer, with a short reason. Your best score is saved.</p>
-        {best && <p className="muted">Your best so far: {best.score} / {best.total}</p>}
-        <button className="btn" onClick={() => setStarted(true)}>Start practice</button>
+        {bank ? (
+          <>
+            <p>A fresh mix of questions every time: {size} a round, drawn from a bank of {bank.length}. Each one starts with a line telling you what to do. You see whether you were right straight after you answer, with a short reason, and a note on why each wrong choice is wrong. Your best score is saved.</p>
+            <h3 className="pr-h">Kinds of question</h3>
+            <p className="muted">Pick the kinds you want to practise, or leave them all off for a mix of everything.</p>
+            <div className="pr-kinds" role="group" aria-label="Kinds of question">
+              {allKinds.map((k) => (
+                <label key={k.tag} className={"pr-kind" + (picked.includes(k.tag) ? " on" : "")}>
+                  <input type="checkbox" checked={picked.includes(k.tag)} onChange={() => toggleKind(k.tag)} />
+                  <span>{k.tag}<small>{k.count}</small></span>
+                </label>
+              ))}
+            </div>
+            <h3 className="pr-h">Questions in a round</h3>
+            <div className="pr-sizes" role="radiogroup" aria-label="Questions in a round">
+              {[10, 15, 25].map((n) => (
+                <label key={n} className={"pr-kind" + (size === n ? " on" : "")}>
+                  <input type="radio" name="size" checked={size === n} onChange={() => setSize(n)} />
+                  <span>{n}</span>
+                </label>
+              ))}
+            </div>
+            {best && <p className="muted">Your best so far: {best.score} / {best.total}</p>}
+            <button className="btn" onClick={begin} disabled={available === 0}>Start practice{available < size ? ` (${available} questions)` : ""}</button>
+          </>
+        ) : (
+          <>
+            <p>{total} questions about this lesson. Each one starts with a line telling you exactly what to do. You see whether you were right straight after you answer, with a short reason. Your best score is saved.</p>
+            {best && <p className="muted">Your best so far: {best.score} / {best.total}</p>}
+            <button className="btn" onClick={begin}>Start practice</button>
+          </>
+        )}
       </div>
     );
   }
@@ -180,7 +219,7 @@ function Practice({ topic, best }: { topic: GrammarTopic; best: Best }) {
             <p><b>To review</b></p>
             <ul>
               {missed.map((m) => {
-                const ex = topic.exercises[m];
+                const ex = deck[m];
                 const right = ex.options[ex.answer];
                 return (
                   <li key={m}>
@@ -193,21 +232,22 @@ function Practice({ topic, best }: { topic: GrammarTopic; best: Best }) {
             </ul>
           </div>
         )}
-        <button className="btn" onClick={() => { setRound((r) => r + 1); setI(0); setScore(0); setMissed([]); }}>Try again</button>
+        <button className="btn" onClick={begin}>{bank ? "New round" : "Try again"}</button>
+        {bank && <button className="btn ghost" onClick={() => setStarted(false)}>Change kinds</button>}
       </div>
     );
   }
   return (
     <Question
       key={`${round}-${i}`}
-      ex={topic.exercises[i]}
+      ex={deck[i]}
       n={i + 1}
       total={total}
       onDone={(correct) => {
         const next = score + (correct ? 1 : 0);
         setScore(next);
         if (!correct) setMissed((m) => [...m, i]);
-        if (i + 1 >= total) void recordGrammarQuiz(topic.id, next);
+        if (i + 1 >= total) void recordGrammarQuiz(topic.id, next, bank ? total : undefined);
         setI(i + 1);
       }}
     />
@@ -222,7 +262,7 @@ function Question({ ex, n, total, onDone }: { ex: Exercise; n: number; total: nu
   return (
     <div className="q-card">
       <div className="q-top">
-        <span className="q-kind">{ex.kind ? KIND_LABEL[ex.kind] : "Question"}</span>
+        <span className="q-kind">{ex.tag ?? (ex.kind ? KIND_LABEL[ex.kind] : "Question")}</span>
         <span className="q-count">{n} of {total}</span>
       </div>
       <div className="bar" aria-hidden><div style={{ width: `${((n - 1) / total) * 100}%` }} /></div>

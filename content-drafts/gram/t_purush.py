@@ -1,4 +1,5 @@
 from lib import *
+from pool_purush import POOL
 
 S = SENT
 TOPICS = [finish(dict(id="purush", title=("পুরুষ", "Purush", "Person & pronouns"),
@@ -257,4 +258,5 @@ TOPICS = [finish(dict(id="purush", title=("পুরুষ", "Purush", "Person &
   FILL("তুমি ভাত ___।","tumi bhat ___.", O(("খাও","khao"),("খান","khan"),("খাই","khai")), 0, "তুমি takes -ও: খাও.", inst="Choose the verb ending that goes with the pronoun."),
   PICK("Which verb is correct for 'I am doing'?", O(("করছি","korchhi"),("করছে","korchhe"),("করছেন","korchhen")), 0, "The present continuous ending for আমি is -ছি: করছি.", inst="Choose the verb that matches the English."),
   SPOT(O(("আমরা বাজারে যাই।","amra bajare jai."),("আমরা বাজারে যায়।","amra bajare jay."),("আমরা বাজারে যান।","amra bajare jan.")), 0, "আমরা takes the same ending as আমি: যাই.", inst="Only one sentence uses the right verb ending for the pronoun. Choose it."),
- ]))]
+ ],
+ pool=POOL, draw=15))]

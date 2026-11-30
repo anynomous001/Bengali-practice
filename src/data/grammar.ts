@@ -11,7 +11,7 @@ export type Block =
   | { t: "table"; title: string | null; head: string[]; rows: Cell[][] }
   | { t: "ex"; title: string | null; items: [string, string, string][] };
 export type ExerciseKind = "pick" | "fill" | "meaning" | "spot" | "change";
-export type Exercise = { kind?: ExerciseKind; inst?: string; q: string; sentence: { bn: string; ro: string } | null; options: Cell[]; answer: number; why: string; /** Per option: why that option is wrong (empty for the right one). */ wrong?: string[] };
+export type Exercise = { kind?: ExerciseKind; inst?: string; q: string; sentence: { bn: string; ro: string } | null; options: Cell[]; answer: number; why: string; /** The kind of question, shown on the card and used to choose kinds. */ tag?: string; /** Per option: why that option is wrong (empty for the right one). */ wrong?: string[] };
 export type GrammarSection = { id: string; title: string; blocks: Block[] };
 export type GrammarTopic = {
   id: string;
@@ -19,6 +19,10 @@ export type GrammarTopic = {
   blurb: string;
   sections: GrammarSection[];
   exercises: Exercise[];
+  /** A bank of extra questions. Each practice round draws a fresh mixed set from the bank and the exercises, so the questions rotate. */
+  pool?: Exercise[];
+  /** How many questions one round draws from the bank (default 15). */
+  draw?: number;
 };
 
 export const GRAMMAR: GrammarTopic[] = [
@@ -2679,7 +2683,5297 @@ export const GRAMMAR: GrammarTopic[] = [
     "answer": 0,
     "why": "আমরা takes the same ending as আমি: যাই."
    }
-  ]
+  ],
+  "pool": [
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "আমি বাজারে যাই।",
+     "ro": "ami bajare jai."
+    },
+    "options": [
+     "1st person (উত্তম পুরুষ): the speaker",
+     "2nd person (মধ্যম পুরুষ): the one spoken to",
+     "3rd person (নাম পুরুষ): someone or something spoken about"
+    ],
+    "answer": 0,
+    "why": "আমি বাজারে যাই। (ami bajare jai.). The doer is আমি (ami), 'I'. That is the 1st person (উত্তম পুরুষ), the speaker.",
+    "wrong": [
+     "",
+     "আমি (ami) means 'I'. That is not the 2nd person (মধ্যম পুরুষ).",
+     "আমি (ami) means 'I'. That is not the 3rd person (নাম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "আমরা স্কুলে যাচ্ছি।",
+     "ro": "amra skule jachchhi."
+    },
+    "options": [
+     "1st person (উত্তম পুরুষ): the speaker",
+     "2nd person (মধ্যম পুরুষ): the one spoken to",
+     "3rd person (নাম পুরুষ): someone or something spoken about"
+    ],
+    "answer": 0,
+    "why": "আমরা স্কুলে যাচ্ছি। (amra skule jachchhi.). The doer is আমরা (amra), 'we'. That is the 1st person (উত্তম পুরুষ), the speaker.",
+    "wrong": [
+     "",
+     "আমরা (amra) means 'we'. That is not the 2nd person (মধ্যম পুরুষ).",
+     "আমরা (amra) means 'we'. That is not the 3rd person (নাম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "তুই কোথায় যাচ্ছিস।",
+     "ro": "tui kothay jachchhis."
+    },
+    "options": [
+     "2nd person (মধ্যম পুরুষ): the one spoken to",
+     "1st person (উত্তম পুরুষ): the speaker",
+     "3rd person (নাম পুরুষ): someone or something spoken about"
+    ],
+    "answer": 0,
+    "why": "তুই কোথায় যাচ্ছিস। (tui kothay jachchhis.). The doer is তুই (tui), 'you (very familiar)'. That is the 2nd person (মধ্যম পুরুষ), the one spoken to.",
+    "wrong": [
+     "",
+     "তুই (tui) means 'you (very familiar)'. That is not the 1st person (উত্তম পুরুষ).",
+     "তুই (tui) means 'you (very familiar)'. That is not the 3rd person (নাম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "তুমি ভাত খেয়েছ।",
+     "ro": "tumi bhat kheyechho."
+    },
+    "options": [
+     "2nd person (মধ্যম পুরুষ): the one spoken to",
+     "1st person (উত্তম পুরুষ): the speaker",
+     "3rd person (নাম পুরুষ): someone or something spoken about"
+    ],
+    "answer": 0,
+    "why": "তুমি ভাত খেয়েছ। (tumi bhat kheyechho.). The doer is তুমি (tumi), 'you (familiar)'. That is the 2nd person (মধ্যম পুরুষ), the one spoken to.",
+    "wrong": [
+     "",
+     "তুমি (tumi) means 'you (familiar)'. That is not the 1st person (উত্তম পুরুষ).",
+     "তুমি (tumi) means 'you (familiar)'. That is not the 3rd person (নাম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "আপনি কোথায় থাকেন।",
+     "ro": "apni kothay thaken."
+    },
+    "options": [
+     "2nd person (মধ্যম পুরুষ): the one spoken to",
+     "1st person (উত্তম পুরুষ): the speaker",
+     "3rd person (নাম পুরুষ): someone or something spoken about"
+    ],
+    "answer": 0,
+    "why": "আপনি কোথায় থাকেন। (apni kothay thaken.). The doer is আপনি (apni), 'you (respectful)'. That is the 2nd person (মধ্যম পুরুষ), the one spoken to.",
+    "wrong": [
+     "",
+     "আপনি (apni) means 'you (respectful)'. That is not the 1st person (উত্তম পুরুষ).",
+     "আপনি (apni) means 'you (respectful)'. That is not the 3rd person (নাম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "সে চিঠি লিখেছিল।",
+     "ro": "she chithi likhechhilo."
+    },
+    "options": [
+     "3rd person (নাম পুরুষ): someone or something spoken about",
+     "1st person (উত্তম পুরুষ): the speaker",
+     "2nd person (মধ্যম পুরুষ): the one spoken to"
+    ],
+    "answer": 0,
+    "why": "সে চিঠি লিখেছিল। (she chithi likhechhilo.). The doer is সে (she), 'he / she'. That is the 3rd person (নাম পুরুষ), someone spoken about.",
+    "wrong": [
+     "",
+     "সে (she) means 'he / she'. That is not the 1st person (উত্তম পুরুষ).",
+     "সে (she) means 'he / she'. That is not the 2nd person (মধ্যম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "তারা মাঠে খেলছে।",
+     "ro": "tara mathe khelchhe."
+    },
+    "options": [
+     "3rd person (নাম পুরুষ): someone or something spoken about",
+     "1st person (উত্তম পুরুষ): the speaker",
+     "2nd person (মধ্যম পুরুষ): the one spoken to"
+    ],
+    "answer": 0,
+    "why": "তারা মাঠে খেলছে। (tara mathe khelchhe.). The doer is তারা (tara), 'they'. That is the 3rd person (নাম পুরুষ), someone spoken about.",
+    "wrong": [
+     "",
+     "তারা (tara) means 'they'. That is not the 1st person (উত্তম পুরুষ).",
+     "তারা (tara) means 'they'. That is not the 2nd person (মধ্যম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "তিনি অফিসে যান।",
+     "ro": "tini ofise jan."
+    },
+    "options": [
+     "3rd person (নাম পুরুষ): someone or something spoken about",
+     "1st person (উত্তম পুরুষ): the speaker",
+     "2nd person (মধ্যম পুরুষ): the one spoken to"
+    ],
+    "answer": 0,
+    "why": "তিনি অফিসে যান। (tini ofise jan.). The doer is তিনি (tini), 'he / she (respectful)'. That is the 3rd person (নাম পুরুষ), someone spoken about.",
+    "wrong": [
+     "",
+     "তিনি (tini) means 'he / she (respectful)'. That is not the 1st person (উত্তম পুরুষ).",
+     "তিনি (tini) means 'he / she (respectful)'. That is not the 2nd person (মধ্যম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "তোমরা গান শুনছ।",
+     "ro": "tomra gan shunchho."
+    },
+    "options": [
+     "2nd person (মধ্যম পুরুষ): the one spoken to",
+     "1st person (উত্তম পুরুষ): the speaker",
+     "3rd person (নাম পুরুষ): someone or something spoken about"
+    ],
+    "answer": 0,
+    "why": "তোমরা গান শুনছ। (tomra gan shunchho.). The doer is তোমরা (tomra), 'you all (familiar)'. That is the 2nd person (মধ্যম পুরুষ), the one spoken to.",
+    "wrong": [
+     "",
+     "তোমরা (tomra) means 'you all (familiar)'. That is not the 1st person (উত্তম পুরুষ).",
+     "তোমরা (tomra) means 'you all (familiar)'. That is not the 3rd person (নাম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "তাঁরা বাড়িতে এসেছেন।",
+     "ro": "tanra barite eshechhen."
+    },
+    "options": [
+     "3rd person (নাম পুরুষ): someone or something spoken about",
+     "1st person (উত্তম পুরুষ): the speaker",
+     "2nd person (মধ্যম পুরুষ): the one spoken to"
+    ],
+    "answer": 0,
+    "why": "তাঁরা বাড়িতে এসেছেন। (tanra barite eshechhen.). The doer is তাঁরা (tanra), 'they (respectful)'. That is the 3rd person (নাম পুরুষ), someone spoken about.",
+    "wrong": [
+     "",
+     "তাঁরা (tanra) means 'they (respectful)'. That is not the 1st person (উত্তম পুরুষ).",
+     "তাঁরা (tanra) means 'they (respectful)'. That is not the 2nd person (মধ্যম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "আপনারা বই পড়েন।",
+     "ro": "apnara boi poren."
+    },
+    "options": [
+     "2nd person (মধ্যম পুরুষ): the one spoken to",
+     "1st person (উত্তম পুরুষ): the speaker",
+     "3rd person (নাম পুরুষ): someone or something spoken about"
+    ],
+    "answer": 0,
+    "why": "আপনারা বই পড়েন। (apnara boi poren.). The doer is আপনারা (apnara), 'you all (respectful)'. That is the 2nd person (মধ্যম পুরুষ), the one spoken to.",
+    "wrong": [
+     "",
+     "আপনারা (apnara) means 'you all (respectful)'. That is not the 1st person (উত্তম পুরুষ).",
+     "আপনারা (apnara) means 'you all (respectful)'. That is not the 3rd person (নাম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the person.",
+    "q": "Who is the doer of this sentence?",
+    "sentence": {
+     "bn": "আমি চা খেয়েছিলাম।",
+     "ro": "ami cha kheyechhilam."
+    },
+    "options": [
+     "1st person (উত্তম পুরুষ): the speaker",
+     "2nd person (মধ্যম পুরুষ): the one spoken to",
+     "3rd person (নাম পুরুষ): someone or something spoken about"
+    ],
+    "answer": 0,
+    "why": "আমি চা খেয়েছিলাম। (ami cha kheyechhilam.). The doer is আমি (ami), 'I'. That is the 1st person (উত্তম পুরুষ), the speaker.",
+    "wrong": [
+     "",
+     "আমি (ami) means 'I'. That is not the 2nd person (মধ্যম পুরুষ).",
+     "আমি (ami) means 'I'. That is not the 3rd person (নাম পুরুষ)."
+    ],
+    "tag": "Which person?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "You are talking to your new teacher. Which 'you' do you use?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি (apni): Respectful: elders, teachers, strangers, officials, anyone you wish to honour. When you are not sure, আপনি is never rude.",
+    "wrong": [
+     "",
+     "তুই (tui): Very familiar: only for very close people, small children, younger siblings. That does not fit here.",
+     "তুমি (tumi): Familiar: friends, people of your own age, younger relatives, children you are not close to. That does not fit here."
+    ],
+    "tag": "Which 'you'?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "You are talking to a shopkeeper you have never met. Which 'you' do you use?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি (apni): Respectful: elders, teachers, strangers, officials, anyone you wish to honour. When you are not sure, আপনি is never rude.",
+    "wrong": [
+     "",
+     "তুই (tui): Very familiar: only for very close people, small children, younger siblings. That does not fit here.",
+     "তুমি (tumi): Familiar: friends, people of your own age, younger relatives, children you are not close to. That does not fit here."
+    ],
+    "tag": "Which 'you'?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "You are talking to a classmate who is your friend. Which 'you' do you use?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি (tumi): Familiar: friends, people of your own age, younger relatives, children you are not close to.",
+    "wrong": [
+     "",
+     "তুই (tui): Very familiar: only for very close people, small children, younger siblings. That does not fit here.",
+     "আপনি (apni): Respectful: elders, teachers, strangers, officials, anyone you wish to honour. That does not fit here."
+    ],
+    "tag": "Which 'you'?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "You are talking to a small child who is not a close relative. Which 'you' do you use?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি (tumi): Familiar: friends, people of your own age, younger relatives, children you are not close to.",
+    "wrong": [
+     "",
+     "তুই (tui): Very familiar: only for very close people, small children, younger siblings. That does not fit here.",
+     "আপনি (apni): Respectful: elders, teachers, strangers, officials, anyone you wish to honour. That does not fit here."
+    ],
+    "tag": "Which 'you'?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "You are talking to your closest friend, and you are sure it is fine to be very informal. Which 'you' do you use?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই (tui): Very familiar: only for very close people, small children, younger siblings.",
+    "wrong": [
+     "",
+     "তুমি (tumi): Familiar: friends, people of your own age, younger relatives, children you are not close to. That does not fit here.",
+     "আপনি (apni): Respectful: elders, teachers, strangers, officials, anyone you wish to honour. That does not fit here."
+    ],
+    "tag": "Which 'you'?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "You are talking to an older stranger on a train. Which 'you' do you use?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি (apni): Respectful: elders, teachers, strangers, officials, anyone you wish to honour. When you are not sure, আপনি is never rude.",
+    "wrong": [
+     "",
+     "তুই (tui): Very familiar: only for very close people, small children, younger siblings. That does not fit here.",
+     "তুমি (tumi): Familiar: friends, people of your own age, younger relatives, children you are not close to. That does not fit here."
+    ],
+    "tag": "Which 'you'?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "You are talking to your little brother, in a family where তুই is normal. Which 'you' do you use?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই (tui): Very familiar: only for very close people, small children, younger siblings.",
+    "wrong": [
+     "",
+     "তুমি (tumi): Familiar: friends, people of your own age, younger relatives, children you are not close to. That does not fit here.",
+     "আপনি (apni): Respectful: elders, teachers, strangers, officials, anyone you wish to honour. That does not fit here."
+    ],
+    "tag": "Which 'you'?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "You are talking to a doctor in a hospital. Which 'you' do you use?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি (apni): Respectful: elders, teachers, strangers, officials, anyone you wish to honour. When you are not sure, আপনি is never rude.",
+    "wrong": [
+     "",
+     "তুই (tui): Very familiar: only for very close people, small children, younger siblings. That does not fit here.",
+     "তুমি (tumi): Familiar: friends, people of your own age, younger relatives, children you are not close to. That does not fit here."
+    ],
+    "tag": "Which 'you'?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "You are not sure which 'you' to use. Which 'you' do you use?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি (apni): Respectful: elders, teachers, strangers, officials, anyone you wish to honour. When you are not sure, আপনি is never rude.",
+    "wrong": [
+     "",
+     "তুই (tui): Very familiar: only for very close people, small children, younger siblings. That does not fit here.",
+     "তুমি (tumi): Familiar: friends, people of your own age, younger relatives, children you are not close to. That does not fit here."
+    ],
+    "tag": "Which 'you'?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'I'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি (ami) means 'I'.",
+    "wrong": [
+     "",
+     "আমরা (amra) means 'we', not 'I'.",
+     "তুমি (tumi) means 'you (familiar)', not 'I'.",
+     "সে (she) means 'he / she', not 'I'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'we'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     }
+    ],
+    "answer": 0,
+    "why": "আমরা (amra) means 'we'.",
+    "wrong": [
+     "",
+     "আমি (ami) means 'I', not 'we'.",
+     "তোমরা (tomra) means 'you all (familiar)', not 'we'.",
+     "তারা (tara) means 'they', not 'we'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'you (very familiar)'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই (tui) means 'you (very familiar)'.",
+    "wrong": [
+     "",
+     "তুমি (tumi) means 'you (familiar)', not 'you (very familiar)'.",
+     "আপনি (apni) means 'you (respectful)', not 'you (very familiar)'.",
+     "সে (she) means 'he / she', not 'you (very familiar)'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'you (familiar)'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি (tumi) means 'you (familiar)'.",
+    "wrong": [
+     "",
+     "তুই (tui) means 'you (very familiar)', not 'you (familiar)'.",
+     "আপনি (apni) means 'you (respectful)', not 'you (familiar)'.",
+     "তোমরা (tomra) means 'you all (familiar)', not 'you (familiar)'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'you all (familiar)'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনারা",
+      "ro": "apnara"
+     },
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     }
+    ],
+    "answer": 0,
+    "why": "তোমরা (tomra) means 'you all (familiar)'.",
+    "wrong": [
+     "",
+     "তুমি (tumi) means 'you (familiar)', not 'you all (familiar)'.",
+     "আপনারা (apnara) means 'you all (respectful)', not 'you all (familiar)'.",
+     "তারা (tara) means 'they', not 'you all (familiar)'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'you (respectful)'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তিনি",
+      "ro": "tini"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি (apni) means 'you (respectful)'.",
+    "wrong": [
+     "",
+     "তুমি (tumi) means 'you (familiar)', not 'you (respectful)'.",
+     "তুই (tui) means 'you (very familiar)', not 'you (respectful)'.",
+     "তিনি (tini) means 'he / she (respectful)', not 'you (respectful)'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'you all (respectful)'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনারা",
+      "ro": "apnara"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "তাঁরা",
+      "ro": "tanra"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনারা (apnara) means 'you all (respectful)'.",
+    "wrong": [
+     "",
+     "আপনি (apni) means 'you (respectful)', not 'you all (respectful)'.",
+     "তোমরা (tomra) means 'you all (familiar)', not 'you all (respectful)'.",
+     "তাঁরা (tanra) means 'they (respectful)', not 'you all (respectful)'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'he / she'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সে",
+      "ro": "she"
+     },
+     {
+      "bn": "তিনি",
+      "ro": "tini"
+     },
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "সে (she) means 'he / she'.",
+    "wrong": [
+     "",
+     "তিনি (tini) means 'he / she (respectful)', not 'he / she'.",
+     "তারা (tara) means 'they', not 'he / she'.",
+     "তুমি (tumi) means 'you (familiar)', not 'he / she'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'they'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     },
+     {
+      "bn": "তাঁরা",
+      "ro": "tanra"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     }
+    ],
+    "answer": 0,
+    "why": "তারা (tara) means 'they'.",
+    "wrong": [
+     "",
+     "সে (she) means 'he / she', not 'they'.",
+     "তাঁরা (tanra) means 'they (respectful)', not 'they'.",
+     "তোমরা (tomra) means 'you all (familiar)', not 'they'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'he / she (respectful)'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তিনি",
+      "ro": "tini"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তাঁরা",
+      "ro": "tanra"
+     }
+    ],
+    "answer": 0,
+    "why": "তিনি (tini) means 'he / she (respectful)'.",
+    "wrong": [
+     "",
+     "সে (she) means 'he / she', not 'he / she (respectful)'.",
+     "আপনি (apni) means 'you (respectful)', not 'he / she (respectful)'.",
+     "তাঁরা (tanra) means 'they (respectful)', not 'he / she (respectful)'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun.",
+    "q": "Which pronoun means 'they (respectful)'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তাঁরা",
+      "ro": "tanra"
+     },
+     {
+      "bn": "তিনি",
+      "ro": "tini"
+     },
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     },
+     {
+      "bn": "আপনারা",
+      "ro": "apnara"
+     }
+    ],
+    "answer": 0,
+    "why": "তাঁরা (tanra) means 'they (respectful)'.",
+    "wrong": [
+     "",
+     "তিনি (tini) means 'he / she (respectful)', not 'they (respectful)'.",
+     "তারা (tara) means 'they', not 'they (respectful)'.",
+     "আপনারা (apnara) means 'you all (respectful)', not 'they (respectful)'."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি কাজ ___।",
+     "ro": "ami kaj ___."
+    },
+    "options": [
+     {
+      "bn": "করি",
+      "ro": "kori"
+     },
+     {
+      "bn": "করো",
+      "ro": "koro"
+     },
+     {
+      "bn": "করেন",
+      "ro": "koren"
+     },
+     {
+      "bn": "করে",
+      "ro": "kore"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি কাজ করি। (ami kaj kori.). আমি (ami) goes with করি (kori): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "করো (koro) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "করেন (koren) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "করে (kore) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আমি / আমরা (ami / amra: I, we)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি ভাত ___।",
+     "ro": "ami bhat ___."
+    },
+    "options": [
+     {
+      "bn": "খাচ্ছি",
+      "ro": "khachchhi"
+     },
+     {
+      "bn": "খাচ্ছেন",
+      "ro": "khachchhen"
+     },
+     {
+      "bn": "খাচ্ছে",
+      "ro": "khachchhe"
+     },
+     {
+      "bn": "খাচ্ছিস",
+      "ro": "khachchhis"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি ভাত খাচ্ছি। (ami bhat khachchhi.). আমি (ami) goes with খাচ্ছি (khachchhi): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "খাচ্ছেন (khachchhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "খাচ্ছে (khachchhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "খাচ্ছিস (khachchhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি বাজারে ___।",
+     "ro": "ami bajare ___."
+    },
+    "options": [
+     {
+      "bn": "গিয়েছি",
+      "ro": "giyechhi"
+     },
+     {
+      "bn": "গিয়েছে",
+      "ro": "giyechhe"
+     },
+     {
+      "bn": "গিয়েছিস",
+      "ro": "giyechhis"
+     },
+     {
+      "bn": "গিয়েছ",
+      "ro": "giyechho"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি বাজারে গিয়েছি। (ami bajare giyechhi.). আমি (ami) goes with গিয়েছি (giyechhi): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "গিয়েছে (giyechhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "গিয়েছিস (giyechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "গিয়েছ (giyechho) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি ছবি ___।",
+     "ro": "ami chhobi ___."
+    },
+    "options": [
+     {
+      "bn": "দেখেছিলাম",
+      "ro": "dekhechhilam"
+     },
+     {
+      "bn": "দেখেছিলি",
+      "ro": "dekhechhili"
+     },
+     {
+      "bn": "দেখেছিলে",
+      "ro": "dekhechhile"
+     },
+     {
+      "bn": "দেখেছিলেন",
+      "ro": "dekhechhilen"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি ছবি দেখেছিলাম। (ami chhobi dekhechhilam.). আমি (ami) goes with দেখেছিলাম (dekhechhilam): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "দেখেছিলি (dekhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "দেখেছিলে (dekhechhile) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "দেখেছিলেন (dekhechhilen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for আমি / আমরা (ami / amra: I, we)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুই বই ___।",
+     "ro": "tui boi ___."
+    },
+    "options": [
+     {
+      "bn": "পড়িস",
+      "ro": "poris"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "পড়েন",
+      "ro": "poren"
+     },
+     {
+      "bn": "পড়ে",
+      "ro": "pore"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই বই পড়িস। (tui boi poris.). তুই (tui) goes with পড়িস (poris): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "পড়ো (poro) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for তুই (tui: you, very familiar).",
+     "পড়েন (poren) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for তুই (tui: you, very familiar).",
+     "পড়ে (pore) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for তুই (tui: you, very familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুই এখানে ___।",
+     "ro": "tui ekhane ___."
+    },
+    "options": [
+     {
+      "bn": "আসছিস",
+      "ro": "aschhis"
+     },
+     {
+      "bn": "আসছেন",
+      "ro": "aschhen"
+     },
+     {
+      "bn": "আসছে",
+      "ro": "aschhe"
+     },
+     {
+      "bn": "আসছি",
+      "ro": "aschhi"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই এখানে আসছিস। (tui ekhane aschhis.). তুই (tui) goes with আসছিস (aschhis): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "আসছেন (aschhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for তুই (tui: you, very familiar).",
+     "আসছে (aschhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for তুই (tui: you, very familiar).",
+     "আসছি (aschhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for তুই (tui: you, very familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুই বাংলা ___।",
+     "ro": "tui bangla ___."
+    },
+    "options": [
+     {
+      "bn": "বলেছিস",
+      "ro": "bolechhis"
+     },
+     {
+      "bn": "বলেছে",
+      "ro": "bolechhe"
+     },
+     {
+      "bn": "বলেছি",
+      "ro": "bolechhi"
+     },
+     {
+      "bn": "বলেছ",
+      "ro": "bolechho"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই বাংলা বলেছিস। (tui bangla bolechhis.). তুই (tui) goes with বলেছিস (bolechhis): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "বলেছে (bolechhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for তুই (tui: you, very familiar).",
+     "বলেছি (bolechhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for তুই (tui: you, very familiar).",
+     "বলেছ (bolechho) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for তুই (tui: you, very familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুই চিঠি ___।",
+     "ro": "tui chithi ___."
+    },
+    "options": [
+     {
+      "bn": "লিখেছিলি",
+      "ro": "likhechhili"
+     },
+     {
+      "bn": "লিখেছিলাম",
+      "ro": "likhechhilam"
+     },
+     {
+      "bn": "লিখেছিলে",
+      "ro": "likhechhile"
+     },
+     {
+      "bn": "লিখেছিলেন",
+      "ro": "likhechhilen"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই চিঠি লিখেছিলি। (tui chithi likhechhili.). তুই (tui) goes with লিখেছিলি (likhechhili): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "লিখেছিলাম (likhechhilam) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for তুই (tui: you, very familiar).",
+     "লিখেছিলে (likhechhile) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for তুই (tui: you, very familiar).",
+     "লিখেছিলেন (likhechhilen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for তুই (tui: you, very familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি কাজ ___।",
+     "ro": "tumi kaj ___."
+    },
+    "options": [
+     {
+      "bn": "করো",
+      "ro": "koro"
+     },
+     {
+      "bn": "করিস",
+      "ro": "koris"
+     },
+     {
+      "bn": "করেন",
+      "ro": "koren"
+     },
+     {
+      "bn": "করে",
+      "ro": "kore"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি কাজ করো। (tumi kaj koro.). তুমি (tumi) goes with করো (koro): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "করিস (koris) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "করেন (koren) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "করে (kore) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি ভাত ___।",
+     "ro": "tumi bhat ___."
+    },
+    "options": [
+     {
+      "bn": "খাচ্ছ",
+      "ro": "khachchho"
+     },
+     {
+      "bn": "খাচ্ছেন",
+      "ro": "khachchhen"
+     },
+     {
+      "bn": "খাচ্ছে",
+      "ro": "khachchhe"
+     },
+     {
+      "bn": "খাচ্ছি",
+      "ro": "khachchhi"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি ভাত খাচ্ছ। (tumi bhat khachchho.). তুমি (tumi) goes with খাচ্ছ (khachchho): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "খাচ্ছেন (khachchhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "খাচ্ছে (khachchhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "খাচ্ছি (khachchhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি বাজারে ___।",
+     "ro": "tumi bajare ___."
+    },
+    "options": [
+     {
+      "bn": "গিয়েছ",
+      "ro": "giyechho"
+     },
+     {
+      "bn": "গিয়েছে",
+      "ro": "giyechhe"
+     },
+     {
+      "bn": "গিয়েছি",
+      "ro": "giyechhi"
+     },
+     {
+      "bn": "গিয়েছিস",
+      "ro": "giyechhis"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি বাজারে গিয়েছ। (tumi bajare giyechho.). তুমি (tumi) goes with গিয়েছ (giyechho): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "গিয়েছে (giyechhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "গিয়েছি (giyechhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "গিয়েছিস (giyechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি ছবি ___।",
+     "ro": "tumi chhobi ___."
+    },
+    "options": [
+     {
+      "bn": "দেখেছিলে",
+      "ro": "dekhechhile"
+     },
+     {
+      "bn": "দেখেছিলাম",
+      "ro": "dekhechhilam"
+     },
+     {
+      "bn": "দেখেছিলি",
+      "ro": "dekhechhili"
+     },
+     {
+      "bn": "দেখেছিলেন",
+      "ro": "dekhechhilen"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি ছবি দেখেছিলে। (tumi chhobi dekhechhile.). তুমি (tumi) goes with দেখেছিলে (dekhechhile): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "দেখেছিলাম (dekhechhilam) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "দেখেছিলি (dekhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "দেখেছিলেন (dekhechhilen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি বই ___।",
+     "ro": "apni boi ___."
+    },
+    "options": [
+     {
+      "bn": "পড়েন",
+      "ro": "poren"
+     },
+     {
+      "bn": "পড়িস",
+      "ro": "poris"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "পড়ে",
+      "ro": "pore"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বই পড়েন। (apni boi poren.). আপনি (apni) goes with পড়েন (poren): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "পড়িস (poris) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "পড়ো (poro) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "পড়ে (pore) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি এখানে ___।",
+     "ro": "apni ekhane ___."
+    },
+    "options": [
+     {
+      "bn": "আসছেন",
+      "ro": "aschhen"
+     },
+     {
+      "bn": "আসছ",
+      "ro": "aschho"
+     },
+     {
+      "bn": "আসছে",
+      "ro": "aschhe"
+     },
+     {
+      "bn": "আসছি",
+      "ro": "aschhi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি এখানে আসছেন। (apni ekhane aschhen.). আপনি (apni) goes with আসছেন (aschhen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "আসছ (aschho) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "আসছে (aschhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "আসছি (aschhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি বাংলা ___।",
+     "ro": "apni bangla ___."
+    },
+    "options": [
+     {
+      "bn": "বলেছেন",
+      "ro": "bolechhen"
+     },
+     {
+      "bn": "বলেছে",
+      "ro": "bolechhe"
+     },
+     {
+      "bn": "বলেছি",
+      "ro": "bolechhi"
+     },
+     {
+      "bn": "বলেছিস",
+      "ro": "bolechhis"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বাংলা বলেছেন। (apni bangla bolechhen.). আপনি (apni) goes with বলেছেন (bolechhen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "বলেছে (bolechhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "বলেছি (bolechhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "বলেছিস (bolechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি চিঠি ___।",
+     "ro": "apni chithi ___."
+    },
+    "options": [
+     {
+      "bn": "লিখেছিলেন",
+      "ro": "likhechhilen"
+     },
+     {
+      "bn": "লিখেছিলাম",
+      "ro": "likhechhilam"
+     },
+     {
+      "bn": "লিখেছিলি",
+      "ro": "likhechhili"
+     },
+     {
+      "bn": "লিখেছিলে",
+      "ro": "likhechhile"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি চিঠি লিখেছিলেন। (apni chithi likhechhilen.). আপনি (apni) goes with লিখেছিলেন (likhechhilen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "লিখেছিলাম (likhechhilam) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "লিখেছিলি (likhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "লিখেছিলে (likhechhile) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তিনি কাজ ___।",
+     "ro": "tini kaj ___."
+    },
+    "options": [
+     {
+      "bn": "করেন",
+      "ro": "koren"
+     },
+     {
+      "bn": "করিস",
+      "ro": "koris"
+     },
+     {
+      "bn": "করো",
+      "ro": "koro"
+     },
+     {
+      "bn": "করে",
+      "ro": "kore"
+     }
+    ],
+    "answer": 0,
+    "why": "তিনি কাজ করেন। (tini kaj koren.). তিনি (tini) goes with করেন (koren): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "করিস (koris) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "করো (koro) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "করে (kore) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তিনি ভাত ___।",
+     "ro": "tini bhat ___."
+    },
+    "options": [
+     {
+      "bn": "খাচ্ছেন",
+      "ro": "khachchhen"
+     },
+     {
+      "bn": "খাচ্ছ",
+      "ro": "khachchho"
+     },
+     {
+      "bn": "খাচ্ছে",
+      "ro": "khachchhe"
+     },
+     {
+      "bn": "খাচ্ছি",
+      "ro": "khachchhi"
+     }
+    ],
+    "answer": 0,
+    "why": "তিনি ভাত খাচ্ছেন। (tini bhat khachchhen.). তিনি (tini) goes with খাচ্ছেন (khachchhen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "খাচ্ছ (khachchho) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "খাচ্ছে (khachchhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "খাচ্ছি (khachchhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তিনি বাজারে ___।",
+     "ro": "tini bajare ___."
+    },
+    "options": [
+     {
+      "bn": "গিয়েছেন",
+      "ro": "giyechhen"
+     },
+     {
+      "bn": "গিয়েছে",
+      "ro": "giyechhe"
+     },
+     {
+      "bn": "গিয়েছি",
+      "ro": "giyechhi"
+     },
+     {
+      "bn": "গিয়েছিস",
+      "ro": "giyechhis"
+     }
+    ],
+    "answer": 0,
+    "why": "তিনি বাজারে গিয়েছেন। (tini bajare giyechhen.). তিনি (tini) goes with গিয়েছেন (giyechhen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "গিয়েছে (giyechhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "গিয়েছি (giyechhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "গিয়েছিস (giyechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তিনি ছবি ___।",
+     "ro": "tini chhobi ___."
+    },
+    "options": [
+     {
+      "bn": "দেখেছিলেন",
+      "ro": "dekhechhilen"
+     },
+     {
+      "bn": "দেখেছিলাম",
+      "ro": "dekhechhilam"
+     },
+     {
+      "bn": "দেখেছিলি",
+      "ro": "dekhechhili"
+     },
+     {
+      "bn": "দেখেছিলে",
+      "ro": "dekhechhile"
+     }
+    ],
+    "answer": 0,
+    "why": "তিনি ছবি দেখেছিলেন। (tini chhobi dekhechhilen.). তিনি (tini) goes with দেখেছিলেন (dekhechhilen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "দেখেছিলাম (dekhechhilam) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "দেখেছিলি (dekhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "দেখেছিলে (dekhechhile) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে বই ___।",
+     "ro": "she boi ___."
+    },
+    "options": [
+     {
+      "bn": "পড়ে",
+      "ro": "pore"
+     },
+     {
+      "bn": "পড়িস",
+      "ro": "poris"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "পড়েন",
+      "ro": "poren"
+     }
+    ],
+    "answer": 0,
+    "why": "সে বই পড়ে। (she boi pore.). সে (she) goes with পড়ে (pore): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "পড়িস (poris) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "পড়ো (poro) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "পড়েন (poren) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for সে / তারা (she / tara: he, she, they)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে এখানে ___।",
+     "ro": "she ekhane ___."
+    },
+    "options": [
+     {
+      "bn": "আসছে",
+      "ro": "aschhe"
+     },
+     {
+      "bn": "আসছ",
+      "ro": "aschho"
+     },
+     {
+      "bn": "আসছেন",
+      "ro": "aschhen"
+     },
+     {
+      "bn": "আসছি",
+      "ro": "aschhi"
+     }
+    ],
+    "answer": 0,
+    "why": "সে এখানে আসছে। (she ekhane aschhe.). সে (she) goes with আসছে (aschhe): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "আসছ (aschho) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "আসছেন (aschhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "আসছি (aschhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for সে / তারা (she / tara: he, she, they)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে বাংলা ___।",
+     "ro": "she bangla ___."
+    },
+    "options": [
+     {
+      "bn": "বলেছে",
+      "ro": "bolechhe"
+     },
+     {
+      "bn": "বলেছেন",
+      "ro": "bolechhen"
+     },
+     {
+      "bn": "বলেছি",
+      "ro": "bolechhi"
+     },
+     {
+      "bn": "বলেছিস",
+      "ro": "bolechhis"
+     }
+    ],
+    "answer": 0,
+    "why": "সে বাংলা বলেছে। (she bangla bolechhe.). সে (she) goes with বলেছে (bolechhe): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "বলেছেন (bolechhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "বলেছি (bolechhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "বলেছিস (bolechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে চিঠি ___।",
+     "ro": "she chithi ___."
+    },
+    "options": [
+     {
+      "bn": "লিখেছিল",
+      "ro": "likhechhilo"
+     },
+     {
+      "bn": "লিখেছিলাম",
+      "ro": "likhechhilam"
+     },
+     {
+      "bn": "লিখেছিলি",
+      "ro": "likhechhili"
+     },
+     {
+      "bn": "লিখেছিলে",
+      "ro": "likhechhile"
+     }
+    ],
+    "answer": 0,
+    "why": "সে চিঠি লিখেছিল। (she chithi likhechhilo.). সে (she) goes with লিখেছিল (likhechhilo): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "লিখেছিলাম (likhechhilam) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "লিখেছিলি (likhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "লিখেছিলে (likhechhile) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমরা কাজ ___।",
+     "ro": "amra kaj ___."
+    },
+    "options": [
+     {
+      "bn": "করি",
+      "ro": "kori"
+     },
+     {
+      "bn": "করো",
+      "ro": "koro"
+     },
+     {
+      "bn": "করেন",
+      "ro": "koren"
+     },
+     {
+      "bn": "করে",
+      "ro": "kore"
+     }
+    ],
+    "answer": 0,
+    "why": "আমরা কাজ করি। (amra kaj kori.). আমরা (amra) goes with করি (kori): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "করো (koro) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "করেন (koren) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "করে (kore) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আমি / আমরা (ami / amra: I, we)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমরা ভাত ___।",
+     "ro": "amra bhat ___."
+    },
+    "options": [
+     {
+      "bn": "খাচ্ছি",
+      "ro": "khachchhi"
+     },
+     {
+      "bn": "খাচ্ছেন",
+      "ro": "khachchhen"
+     },
+     {
+      "bn": "খাচ্ছে",
+      "ro": "khachchhe"
+     },
+     {
+      "bn": "খাচ্ছিস",
+      "ro": "khachchhis"
+     }
+    ],
+    "answer": 0,
+    "why": "আমরা ভাত খাচ্ছি। (amra bhat khachchhi.). আমরা (amra) goes with খাচ্ছি (khachchhi): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "খাচ্ছেন (khachchhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "খাচ্ছে (khachchhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "খাচ্ছিস (khachchhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমরা বাজারে ___।",
+     "ro": "amra bajare ___."
+    },
+    "options": [
+     {
+      "bn": "গিয়েছি",
+      "ro": "giyechhi"
+     },
+     {
+      "bn": "গিয়েছে",
+      "ro": "giyechhe"
+     },
+     {
+      "bn": "গিয়েছিস",
+      "ro": "giyechhis"
+     },
+     {
+      "bn": "গিয়েছ",
+      "ro": "giyechho"
+     }
+    ],
+    "answer": 0,
+    "why": "আমরা বাজারে গিয়েছি। (amra bajare giyechhi.). আমরা (amra) goes with গিয়েছি (giyechhi): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "গিয়েছে (giyechhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "গিয়েছিস (giyechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "গিয়েছ (giyechho) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমরা ছবি ___।",
+     "ro": "amra chhobi ___."
+    },
+    "options": [
+     {
+      "bn": "দেখেছিলাম",
+      "ro": "dekhechhilam"
+     },
+     {
+      "bn": "দেখেছিলি",
+      "ro": "dekhechhili"
+     },
+     {
+      "bn": "দেখেছিলে",
+      "ro": "dekhechhile"
+     },
+     {
+      "bn": "দেখেছিলেন",
+      "ro": "dekhechhilen"
+     }
+    ],
+    "answer": 0,
+    "why": "আমরা ছবি দেখেছিলাম। (amra chhobi dekhechhilam.). আমরা (amra) goes with দেখেছিলাম (dekhechhilam): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "দেখেছিলি (dekhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "দেখেছিলে (dekhechhile) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আমি / আমরা (ami / amra: I, we).",
+     "দেখেছিলেন (dekhechhilen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for আমি / আমরা (ami / amra: I, we)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তোমরা বই ___।",
+     "ro": "tomra boi ___."
+    },
+    "options": [
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "পড়িস",
+      "ro": "poris"
+     },
+     {
+      "bn": "পড়েন",
+      "ro": "poren"
+     },
+     {
+      "bn": "পড়ে",
+      "ro": "pore"
+     }
+    ],
+    "answer": 0,
+    "why": "তোমরা বই পড়ো। (tomra boi poro.). তোমরা (tomra) goes with পড়ো (poro): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "পড়িস (poris) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "পড়েন (poren) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "পড়ে (pore) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তোমরা এখানে ___।",
+     "ro": "tomra ekhane ___."
+    },
+    "options": [
+     {
+      "bn": "আসছ",
+      "ro": "aschho"
+     },
+     {
+      "bn": "আসছেন",
+      "ro": "aschhen"
+     },
+     {
+      "bn": "আসছে",
+      "ro": "aschhe"
+     },
+     {
+      "bn": "আসছি",
+      "ro": "aschhi"
+     }
+    ],
+    "answer": 0,
+    "why": "তোমরা এখানে আসছ। (tomra ekhane aschho.). তোমরা (tomra) goes with আসছ (aschho): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "আসছেন (aschhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "আসছে (aschhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "আসছি (aschhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তোমরা বাংলা ___।",
+     "ro": "tomra bangla ___."
+    },
+    "options": [
+     {
+      "bn": "বলেছ",
+      "ro": "bolechho"
+     },
+     {
+      "bn": "বলেছে",
+      "ro": "bolechhe"
+     },
+     {
+      "bn": "বলেছি",
+      "ro": "bolechhi"
+     },
+     {
+      "bn": "বলেছিস",
+      "ro": "bolechhis"
+     }
+    ],
+    "answer": 0,
+    "why": "তোমরা বাংলা বলেছ। (tomra bangla bolechho.). তোমরা (tomra) goes with বলেছ (bolechho): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "বলেছে (bolechhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "বলেছি (bolechhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "বলেছিস (bolechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তোমরা চিঠি ___।",
+     "ro": "tomra chithi ___."
+    },
+    "options": [
+     {
+      "bn": "লিখেছিলে",
+      "ro": "likhechhile"
+     },
+     {
+      "bn": "লিখেছিলাম",
+      "ro": "likhechhilam"
+     },
+     {
+      "bn": "লিখেছিলি",
+      "ro": "likhechhili"
+     },
+     {
+      "bn": "লিখেছিলেন",
+      "ro": "likhechhilen"
+     }
+    ],
+    "answer": 0,
+    "why": "তোমরা চিঠি লিখেছিলে। (tomra chithi likhechhile.). তোমরা (tomra) goes with লিখেছিলে (likhechhile): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "লিখেছিলাম (likhechhilam) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "লিখেছিলি (likhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar).",
+     "লিখেছিলেন (likhechhilen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for তুমি / তোমরা (tumi / tomra: you, familiar)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তারা কাজ ___।",
+     "ro": "tara kaj ___."
+    },
+    "options": [
+     {
+      "bn": "করে",
+      "ro": "kore"
+     },
+     {
+      "bn": "করিস",
+      "ro": "koris"
+     },
+     {
+      "bn": "করো",
+      "ro": "koro"
+     },
+     {
+      "bn": "করেন",
+      "ro": "koren"
+     }
+    ],
+    "answer": 0,
+    "why": "তারা কাজ করে। (tara kaj kore.). তারা (tara) goes with করে (kore): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "করিস (koris) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "করো (koro) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "করেন (koren) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for সে / তারা (she / tara: he, she, they)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তারা ভাত ___।",
+     "ro": "tara bhat ___."
+    },
+    "options": [
+     {
+      "bn": "খাচ্ছে",
+      "ro": "khachchhe"
+     },
+     {
+      "bn": "খাচ্ছ",
+      "ro": "khachchho"
+     },
+     {
+      "bn": "খাচ্ছেন",
+      "ro": "khachchhen"
+     },
+     {
+      "bn": "খাচ্ছি",
+      "ro": "khachchhi"
+     }
+    ],
+    "answer": 0,
+    "why": "তারা ভাত খাচ্ছে। (tara bhat khachchhe.). তারা (tara) goes with খাচ্ছে (khachchhe): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "খাচ্ছ (khachchho) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "খাচ্ছেন (khachchhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "খাচ্ছি (khachchhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for সে / তারা (she / tara: he, she, they)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তারা বাজারে ___।",
+     "ro": "tara bajare ___."
+    },
+    "options": [
+     {
+      "bn": "গিয়েছে",
+      "ro": "giyechhe"
+     },
+     {
+      "bn": "গিয়েছেন",
+      "ro": "giyechhen"
+     },
+     {
+      "bn": "গিয়েছি",
+      "ro": "giyechhi"
+     },
+     {
+      "bn": "গিয়েছিস",
+      "ro": "giyechhis"
+     }
+    ],
+    "answer": 0,
+    "why": "তারা বাজারে গিয়েছে। (tara bajare giyechhe.). তারা (tara) goes with গিয়েছে (giyechhe): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "গিয়েছেন (giyechhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "গিয়েছি (giyechhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "গিয়েছিস (giyechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তারা ছবি ___।",
+     "ro": "tara chhobi ___."
+    },
+    "options": [
+     {
+      "bn": "দেখেছিল",
+      "ro": "dekhechhilo"
+     },
+     {
+      "bn": "দেখেছিলাম",
+      "ro": "dekhechhilam"
+     },
+     {
+      "bn": "দেখেছিলি",
+      "ro": "dekhechhili"
+     },
+     {
+      "bn": "দেখেছিলে",
+      "ro": "dekhechhile"
+     }
+    ],
+    "answer": 0,
+    "why": "তারা ছবি দেখেছিল। (tara chhobi dekhechhilo.). তারা (tara) goes with দেখেছিল (dekhechhilo): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "দেখেছিলাম (dekhechhilam) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "দেখেছিলি (dekhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they).",
+     "দেখেছিলে (dekhechhile) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for সে / তারা (she / tara: he, she, they)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনারা বই ___।",
+     "ro": "apnara boi ___."
+    },
+    "options": [
+     {
+      "bn": "পড়েন",
+      "ro": "poren"
+     },
+     {
+      "bn": "পড়িস",
+      "ro": "poris"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "পড়ে",
+      "ro": "pore"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনারা বই পড়েন। (apnara boi poren.). আপনারা (apnara) goes with পড়েন (poren): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "পড়িস (poris) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "পড়ো (poro) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "পড়ে (pore) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনারা এখানে ___।",
+     "ro": "apnara ekhane ___."
+    },
+    "options": [
+     {
+      "bn": "আসছেন",
+      "ro": "aschhen"
+     },
+     {
+      "bn": "আসছ",
+      "ro": "aschho"
+     },
+     {
+      "bn": "আসছে",
+      "ro": "aschhe"
+     },
+     {
+      "bn": "আসছি",
+      "ro": "aschhi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনারা এখানে আসছেন। (apnara ekhane aschhen.). আপনারা (apnara) goes with আসছেন (aschhen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "আসছ (aschho) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "আসছে (aschhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "আসছি (aschhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনারা বাংলা ___।",
+     "ro": "apnara bangla ___."
+    },
+    "options": [
+     {
+      "bn": "বলেছেন",
+      "ro": "bolechhen"
+     },
+     {
+      "bn": "বলেছে",
+      "ro": "bolechhe"
+     },
+     {
+      "bn": "বলেছি",
+      "ro": "bolechhi"
+     },
+     {
+      "bn": "বলেছিস",
+      "ro": "bolechhis"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনারা বাংলা বলেছেন। (apnara bangla bolechhen.). আপনারা (apnara) goes with বলেছেন (bolechhen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "বলেছে (bolechhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "বলেছি (bolechhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "বলেছিস (bolechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনারা চিঠি ___।",
+     "ro": "apnara chithi ___."
+    },
+    "options": [
+     {
+      "bn": "লিখেছিলেন",
+      "ro": "likhechhilen"
+     },
+     {
+      "bn": "লিখেছিলাম",
+      "ro": "likhechhilam"
+     },
+     {
+      "bn": "লিখেছিলি",
+      "ro": "likhechhili"
+     },
+     {
+      "bn": "লিখেছিলে",
+      "ro": "likhechhile"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনারা চিঠি লিখেছিলেন। (apnara chithi likhechhilen.). আপনারা (apnara) goes with লিখেছিলেন (likhechhilen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "লিখেছিলাম (likhechhilam) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "লিখেছিলি (likhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "লিখেছিলে (likhechhile) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তাঁরা কাজ ___।",
+     "ro": "tanra kaj ___."
+    },
+    "options": [
+     {
+      "bn": "করেন",
+      "ro": "koren"
+     },
+     {
+      "bn": "করিস",
+      "ro": "koris"
+     },
+     {
+      "bn": "করো",
+      "ro": "koro"
+     },
+     {
+      "bn": "করে",
+      "ro": "kore"
+     }
+    ],
+    "answer": 0,
+    "why": "তাঁরা কাজ করেন। (tanra kaj koren.). তাঁরা (tanra) goes with করেন (koren): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "করিস (koris) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "করো (koro) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "করে (kore) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তাঁরা ভাত ___।",
+     "ro": "tanra bhat ___."
+    },
+    "options": [
+     {
+      "bn": "খাচ্ছেন",
+      "ro": "khachchhen"
+     },
+     {
+      "bn": "খাচ্ছ",
+      "ro": "khachchho"
+     },
+     {
+      "bn": "খাচ্ছে",
+      "ro": "khachchhe"
+     },
+     {
+      "bn": "খাচ্ছি",
+      "ro": "khachchhi"
+     }
+    ],
+    "answer": 0,
+    "why": "তাঁরা ভাত খাচ্ছেন। (tanra bhat khachchhen.). তাঁরা (tanra) goes with খাচ্ছেন (khachchhen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "খাচ্ছ (khachchho) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "খাচ্ছে (khachchhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "খাচ্ছি (khachchhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তাঁরা বাজারে ___।",
+     "ro": "tanra bajare ___."
+    },
+    "options": [
+     {
+      "bn": "গিয়েছেন",
+      "ro": "giyechhen"
+     },
+     {
+      "bn": "গিয়েছে",
+      "ro": "giyechhe"
+     },
+     {
+      "bn": "গিয়েছি",
+      "ro": "giyechhi"
+     },
+     {
+      "bn": "গিয়েছিস",
+      "ro": "giyechhis"
+     }
+    ],
+    "answer": 0,
+    "why": "তাঁরা বাজারে গিয়েছেন। (tanra bajare giyechhen.). তাঁরা (tanra) goes with গিয়েছেন (giyechhen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "গিয়েছে (giyechhe) is the verb form for সে / তারা (she / tara: he, she, they). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "গিয়েছি (giyechhi) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "গিয়েছিস (giyechhis) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the verb that fits the pronoun.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তাঁরা ছবি ___।",
+     "ro": "tanra chhobi ___."
+    },
+    "options": [
+     {
+      "bn": "দেখেছিলেন",
+      "ro": "dekhechhilen"
+     },
+     {
+      "bn": "দেখেছিলাম",
+      "ro": "dekhechhilam"
+     },
+     {
+      "bn": "দেখেছিলি",
+      "ro": "dekhechhili"
+     },
+     {
+      "bn": "দেখেছিলে",
+      "ro": "dekhechhile"
+     }
+    ],
+    "answer": 0,
+    "why": "তাঁরা ছবি দেখেছিলেন। (tanra chhobi dekhechhilen.). তাঁরা (tanra) goes with দেখেছিলেন (dekhechhilen): the verb ending follows the person.",
+    "wrong": [
+     "",
+     "দেখেছিলাম (dekhechhilam) is the verb form for আমি / আমরা (ami / amra: I, we). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "দেখেছিলি (dekhechhili) is the verb form for তুই (tui: you, very familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful).",
+     "দেখেছিলে (dekhechhile) is the verb form for তুমি / তোমরা (tumi / tomra: you, familiar). This sentence needs the form for আপনি / তিনি / তাঁরা (apni / tini / tanra: you or he, she, they: respectful)."
+    ],
+    "tag": "Verb ending"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ ভাত খাই।",
+     "ro": "___ bhat khai."
+    },
+    "options": [
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি ভাত খাই। (ami bhat khai.). The verb খাই (khai) is the form for আমি / আমরা (ami / amra), so the doer is আমি (ami).",
+    "wrong": [
+     "",
+     "তুমি (tumi) would take খাও (khao), but the verb here is খাই (khai). The ending does not match.",
+     "আপনি (apni) would take খান (khan), but the verb here is খাই (khai). The ending does not match.",
+     "সে (she) would take খায় (khay), but the verb here is খাই (khai). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বই পড়ছিস।",
+     "ro": "___ boi porchhis."
+    },
+    "options": [
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই বই পড়ছিস। (tui boi porchhis.). The verb পড়ছিস (porchhis) is the form for তুই (tui), so the doer is তুই (tui).",
+    "wrong": [
+     "",
+     "তুমি (tumi) would take পড়ছ (porchho), but the verb here is পড়ছিস (porchhis). The ending does not match.",
+     "আপনি (apni) would take পড়ছেন (porchhen), but the verb here is পড়ছিস (porchhis). The ending does not match.",
+     "সে (she) would take পড়ছে (porchhe), but the verb here is পড়ছিস (porchhis). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ চিঠি লিখেছ।",
+     "ro": "___ chithi likhechho."
+    },
+    "options": [
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি চিঠি লিখেছ। (tumi chithi likhechho.). The verb লিখেছ (likhechho) is the form for তুমি / তোমরা (tumi / tomra), so the doer is তুমি (tumi).",
+    "wrong": [
+     "",
+     "আমি (ami) would take লিখেছি (likhechhi), but the verb here is লিখেছ (likhechho). The ending does not match.",
+     "তুই (tui) would take লিখেছিস (likhechhis), but the verb here is লিখেছ (likhechho). The ending does not match.",
+     "আপনি (apni) would take লিখেছেন (likhechhen), but the verb here is লিখেছ (likhechho). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বাজারে গিয়েছিলেন।",
+     "ro": "___ bajare giyechhilen."
+    },
+    "options": [
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বাজারে গিয়েছিলেন। (apni bajare giyechhilen.). The verb গিয়েছিলেন (giyechhilen) is the form for আপনি / তিনি / তাঁরা (apni / tini / tanra), so the doer is আপনি (apni).",
+    "wrong": [
+     "",
+     "আমরা (amra) would take গিয়েছিলাম (giyechhilam), but the verb here is গিয়েছিলেন (giyechhilen). The ending does not match.",
+     "তুই (tui) would take গিয়েছিলি (giyechhili), but the verb here is গিয়েছিলেন (giyechhilen). The ending does not match.",
+     "তুমি (tumi) would take গিয়েছিলে (giyechhile), but the verb here is গিয়েছিলেন (giyechhilen). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ এখানে আসেন।",
+     "ro": "___ ekhane ashen."
+    },
+    "options": [
+     {
+      "bn": "তিনি",
+      "ro": "tini"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "তিনি এখানে আসেন। (tini ekhane ashen.). The verb আসেন (ashen) is the form for আপনি / তিনি / তাঁরা (apni / tini / tanra), so the doer is তিনি (tini).",
+    "wrong": [
+     "",
+     "তুই (tui) would take আসিস (ashis), but the verb here is আসেন (ashen). The ending does not match.",
+     "তুমি (tumi) would take আসো (asho), but the verb here is আসেন (ashen). The ending does not match.",
+     "সে (she) would take আসে (ashe), but the verb here is আসেন (ashen). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাজ করছে।",
+     "ro": "___ kaj korchhe."
+    },
+    "options": [
+     {
+      "bn": "সে",
+      "ro": "she"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "সে কাজ করছে। (she kaj korchhe.). The verb করছে (korchhe) is the form for সে / তারা (she / tara), so the doer is সে (she).",
+    "wrong": [
+     "",
+     "আমি (ami) would take করছি (korchhi), but the verb here is করছে (korchhe). The ending does not match.",
+     "তুই (tui) would take করছিস (korchhis), but the verb here is করছে (korchhe). The ending does not match.",
+     "তুমি (tumi) would take করছ (korchho), but the verb here is করছে (korchhe). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ ছবি দেখেছি।",
+     "ro": "___ chhobi dekhechhi."
+    },
+    "options": [
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "আমরা ছবি দেখেছি। (amra chhobi dekhechhi.). The verb দেখেছি (dekhechhi) is the form for আমি / আমরা (ami / amra), so the doer is আমরা (amra).",
+    "wrong": [
+     "",
+     "তুমি (tumi) would take দেখেছ (dekhechho), but the verb here is দেখেছি (dekhechhi). The ending does not match.",
+     "আপনি (apni) would take দেখেছেন (dekhechhen), but the verb here is দেখেছি (dekhechhi). The ending does not match.",
+     "সে (she) would take দেখেছে (dekhechhe), but the verb here is দেখেছি (dekhechhi). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বাংলা বলেছিলে।",
+     "ro": "___ bangla bolechhile."
+    },
+    "options": [
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "তোমরা বাংলা বলেছিলে। (tomra bangla bolechhile.). The verb বলেছিলে (bolechhile) is the form for তুমি / তোমরা (tumi / tomra), so the doer is তোমরা (tomra).",
+    "wrong": [
+     "",
+     "তুই (tui) would take বলেছিলি (bolechhili), but the verb here is বলেছিলে (bolechhile). The ending does not match.",
+     "আপনি (apni) would take বলেছিলেন (bolechhilen), but the verb here is বলেছিলে (bolechhile). The ending does not match.",
+     "সে (she) would take বলেছিল (bolechhilo), but the verb here is বলেছিলে (bolechhile). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ ভাত খায়।",
+     "ro": "___ bhat khay."
+    },
+    "options": [
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "তারা ভাত খায়। (tara bhat khay.). The verb খায় (khay) is the form for সে / তারা (she / tara), so the doer is তারা (tara).",
+    "wrong": [
+     "",
+     "আমি (ami) would take খাই (khai), but the verb here is খায় (khay). The ending does not match.",
+     "তুই (tui) would take খাস (khas), but the verb here is খায় (khay). The ending does not match.",
+     "তুমি (tumi) would take খাও (khao), but the verb here is খায় (khay). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বই পড়ছি।",
+     "ro": "___ boi porchhi."
+    },
+    "options": [
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি বই পড়ছি। (ami boi porchhi.). The verb পড়ছি (porchhi) is the form for আমি / আমরা (ami / amra), so the doer is আমি (ami).",
+    "wrong": [
+     "",
+     "তুমি (tumi) would take পড়ছ (porchho), but the verb here is পড়ছি (porchhi). The ending does not match.",
+     "আপনি (apni) would take পড়ছেন (porchhen), but the verb here is পড়ছি (porchhi). The ending does not match.",
+     "সে (she) would take পড়ছে (porchhe), but the verb here is পড়ছি (porchhi). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ চিঠি লিখেছ।",
+     "ro": "___ chithi likhechho."
+    },
+    "options": [
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি চিঠি লিখেছ। (tumi chithi likhechho.). The verb লিখেছ (likhechho) is the form for তুমি / তোমরা (tumi / tomra), so the doer is তুমি (tumi).",
+    "wrong": [
+     "",
+     "তুই (tui) would take লিখেছিস (likhechhis), but the verb here is লিখেছ (likhechho). The ending does not match.",
+     "আপনি (apni) would take লিখেছেন (likhechhen), but the verb here is লিখেছ (likhechho). The ending does not match.",
+     "সে (she) would take লিখেছে (likhechhe), but the verb here is লিখেছ (likhechho). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বাজারে গিয়েছিল।",
+     "ro": "___ bajare giyechhilo."
+    },
+    "options": [
+     {
+      "bn": "সে",
+      "ro": "she"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "সে বাজারে গিয়েছিল। (she bajare giyechhilo.). The verb গিয়েছিল (giyechhilo) is the form for সে / তারা (she / tara), so the doer is সে (she).",
+    "wrong": [
+     "",
+     "আমি (ami) would take গিয়েছিলাম (giyechhilam), but the verb here is গিয়েছিল (giyechhilo). The ending does not match.",
+     "তুই (tui) would take গিয়েছিলি (giyechhili), but the verb here is গিয়েছিল (giyechhilo). The ending does not match.",
+     "তুমি (tumi) would take গিয়েছিলে (giyechhile), but the verb here is গিয়েছিল (giyechhilo). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ এখানে আসেন।",
+     "ro": "___ ekhane ashen."
+    },
+    "options": [
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি এখানে আসেন। (apni ekhane ashen.). The verb আসেন (ashen) is the form for আপনি / তিনি / তাঁরা (apni / tini / tanra), so the doer is আপনি (apni).",
+    "wrong": [
+     "",
+     "আমরা (amra) would take আসি (ashi), but the verb here is আসেন (ashen). The ending does not match.",
+     "তুই (tui) would take আসিস (ashis), but the verb here is আসেন (ashen). The ending does not match.",
+     "তুমি (tumi) would take আসো (asho), but the verb here is আসেন (ashen). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাজ করছিস।",
+     "ro": "___ kaj korchhis."
+    },
+    "options": [
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই কাজ করছিস। (tui kaj korchhis.). The verb করছিস (korchhis) is the form for তুই (tui), so the doer is তুই (tui).",
+    "wrong": [
+     "",
+     "তুমি (tumi) would take করছ (korchho), but the verb here is করছিস (korchhis). The ending does not match.",
+     "আপনি (apni) would take করছেন (korchhen), but the verb here is করছিস (korchhis). The ending does not match.",
+     "সে (she) would take করছে (korchhe), but the verb here is করছিস (korchhis). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ ছবি দেখেছেন।",
+     "ro": "___ chhobi dekhechhen."
+    },
+    "options": [
+     {
+      "bn": "তিনি",
+      "ro": "tini"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "তিনি ছবি দেখেছেন। (tini chhobi dekhechhen.). The verb দেখেছেন (dekhechhen) is the form for আপনি / তিনি / তাঁরা (apni / tini / tanra), so the doer is তিনি (tini).",
+    "wrong": [
+     "",
+     "আমি (ami) would take দেখেছি (dekhechhi), but the verb here is দেখেছেন (dekhechhen). The ending does not match.",
+     "তুই (tui) would take দেখেছিস (dekhechhis), but the verb here is দেখেছেন (dekhechhen). The ending does not match.",
+     "তুমি (tumi) would take দেখেছ (dekhechho), but the verb here is দেখেছেন (dekhechhen). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বাংলা বলেছিলাম।",
+     "ro": "___ bangla bolechhilam."
+    },
+    "options": [
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "আমরা বাংলা বলেছিলাম। (amra bangla bolechhilam.). The verb বলেছিলাম (bolechhilam) is the form for আমি / আমরা (ami / amra), so the doer is আমরা (amra).",
+    "wrong": [
+     "",
+     "তুমি (tumi) would take বলেছিলে (bolechhile), but the verb here is বলেছিলাম (bolechhilam). The ending does not match.",
+     "আপনি (apni) would take বলেছিলেন (bolechhilen), but the verb here is বলেছিলাম (bolechhilam). The ending does not match.",
+     "সে (she) would take বলেছিল (bolechhilo), but the verb here is বলেছিলাম (bolechhilam). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ ভাত খায়।",
+     "ro": "___ bhat khay."
+    },
+    "options": [
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     }
+    ],
+    "answer": 0,
+    "why": "তারা ভাত খায়। (tara bhat khay.). The verb খায় (khay) is the form for সে / তারা (she / tara), so the doer is তারা (tara).",
+    "wrong": [
+     "",
+     "তুই (tui) would take খাস (khas), but the verb here is খায় (khay). The ending does not match.",
+     "তুমি (tumi) would take খাও (khao), but the verb here is খায় (khay). The ending does not match.",
+     "আপনি (apni) would take খান (khan), but the verb here is খায় (khay). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বই পড়ছ।",
+     "ro": "___ boi porchho."
+    },
+    "options": [
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     }
+    ],
+    "answer": 0,
+    "why": "তোমরা বই পড়ছ। (tomra boi porchho.). The verb পড়ছ (porchho) is the form for তুমি / তোমরা (tumi / tomra), so the doer is তোমরা (tomra).",
+    "wrong": [
+     "",
+     "আমি (ami) would take পড়ছি (porchhi), but the verb here is পড়ছ (porchho). The ending does not match.",
+     "তুই (tui) would take পড়ছিস (porchhis), but the verb here is পড়ছ (porchho). The ending does not match.",
+     "আপনি (apni) would take পড়ছেন (porchhen), but the verb here is পড়ছ (porchho). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ চিঠি লিখেছে।",
+     "ro": "___ chithi likhechhe."
+    },
+    "options": [
+     {
+      "bn": "সে",
+      "ro": "she"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     }
+    ],
+    "answer": 0,
+    "why": "সে চিঠি লিখেছে। (she chithi likhechhe.). The verb লিখেছে (likhechhe) is the form for সে / তারা (she / tara), so the doer is সে (she).",
+    "wrong": [
+     "",
+     "আমরা (amra) would take লিখেছি (likhechhi), but the verb here is লিখেছে (likhechhe). The ending does not match.",
+     "তুই (tui) would take লিখেছিস (likhechhis), but the verb here is লিখেছে (likhechhe). The ending does not match.",
+     "তুমি (tumi) would take লিখেছ (likhechho), but the verb here is লিখেছে (likhechhe). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the pronoun that fits the verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বাজারে গিয়েছিলেন।",
+     "ro": "___ bajare giyechhilen."
+    },
+    "options": [
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বাজারে গিয়েছিলেন। (apni bajare giyechhilen.). The verb গিয়েছিলেন (giyechhilen) is the form for আপনি / তিনি / তাঁরা (apni / tini / tanra), so the doer is আপনি (apni).",
+    "wrong": [
+     "",
+     "তুই (tui) would take গিয়েছিলি (giyechhili), but the verb here is গিয়েছিলেন (giyechhilen). The ending does not match.",
+     "তুমি (tumi) would take গিয়েছিলে (giyechhile), but the verb here is গিয়েছিলেন (giyechhilen). The ending does not match.",
+     "সে (she) would take গিয়েছিল (giyechhilo), but the verb here is গিয়েছিলেন (giyechhilen). The ending does not match."
+    ],
+    "tag": "Who is doing it?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে ___ দেখেছিল।",
+     "ro": "she ___ dekhechhilo."
+    },
+    "options": [
+     {
+      "bn": "আমাকে",
+      "ro": "amake"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "আমার",
+      "ro": "amar"
+     }
+    ],
+    "answer": 0,
+    "why": "'He / she saw me': the pronoun is the receiver of the action, so it takes the object form আমাকে (amake).",
+    "wrong": [
+     "",
+     "আমি (ami) is the subject form: the doer. Here the pronoun is the one who gets seen.",
+     "আমার (amar) is the possessive form: it means 'whose'. Here it is not about owning."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "এটা ___ বই।",
+     "ro": "eta ___ boi."
+    },
+    "options": [
+     {
+      "bn": "আমার",
+      "ro": "amar"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "আমাকে",
+      "ro": "amake"
+     }
+    ],
+    "answer": 0,
+    "why": "'This is my book': ownership needs the possessive form আমার (amar).",
+    "wrong": [
+     "",
+     "আমি (ami) is the subject form: the doer. It cannot show who owns a book.",
+     "আমাকে (amake) is the object form: the receiver. To say 'whose' use the possessive."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে ___ দেখেছিল।",
+     "ro": "she ___ dekhechhilo."
+    },
+    "options": [
+     {
+      "bn": "তোকে",
+      "ro": "toke"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তোর",
+      "ro": "tor"
+     }
+    ],
+    "answer": 0,
+    "why": "'He / she saw you (very familiar)': the pronoun is the receiver of the action, so it takes the object form তোকে (toke).",
+    "wrong": [
+     "",
+     "তুই (tui) is the subject form: the doer. Here the pronoun is the one who gets seen.",
+     "তোর (tor) is the possessive form: it means 'whose'. Here it is not about owning."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "এটা ___ বই।",
+     "ro": "eta ___ boi."
+    },
+    "options": [
+     {
+      "bn": "তোর",
+      "ro": "tor"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তোকে",
+      "ro": "toke"
+     }
+    ],
+    "answer": 0,
+    "why": "'This is your (very familiar) book': ownership needs the possessive form তোর (tor).",
+    "wrong": [
+     "",
+     "তুই (tui) is the subject form: the doer. It cannot show who owns a book.",
+     "তোকে (toke) is the object form: the receiver. To say 'whose' use the possessive."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে ___ দেখেছিল।",
+     "ro": "she ___ dekhechhilo."
+    },
+    "options": [
+     {
+      "bn": "তোমাকে",
+      "ro": "tomake"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তোমার",
+      "ro": "tomar"
+     }
+    ],
+    "answer": 0,
+    "why": "'He / she saw you': the pronoun is the receiver of the action, so it takes the object form তোমাকে (tomake).",
+    "wrong": [
+     "",
+     "তুমি (tumi) is the subject form: the doer. Here the pronoun is the one who gets seen.",
+     "তোমার (tomar) is the possessive form: it means 'whose'. Here it is not about owning."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "এটা ___ বই।",
+     "ro": "eta ___ boi."
+    },
+    "options": [
+     {
+      "bn": "তোমার",
+      "ro": "tomar"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তোমাকে",
+      "ro": "tomake"
+     }
+    ],
+    "answer": 0,
+    "why": "'This is your book': ownership needs the possessive form তোমার (tomar).",
+    "wrong": [
+     "",
+     "তুমি (tumi) is the subject form: the doer. It cannot show who owns a book.",
+     "তোমাকে (tomake) is the object form: the receiver. To say 'whose' use the possessive."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে ___ দেখেছিল।",
+     "ro": "she ___ dekhechhilo."
+    },
+    "options": [
+     {
+      "bn": "আপনাকে",
+      "ro": "apnake"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "আপনার",
+      "ro": "apnar"
+     }
+    ],
+    "answer": 0,
+    "why": "'He / she saw you (respectful)': the pronoun is the receiver of the action, so it takes the object form আপনাকে (apnake).",
+    "wrong": [
+     "",
+     "আপনি (apni) is the subject form: the doer. Here the pronoun is the one who gets seen.",
+     "আপনার (apnar) is the possessive form: it means 'whose'. Here it is not about owning."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "এটা ___ বই।",
+     "ro": "eta ___ boi."
+    },
+    "options": [
+     {
+      "bn": "আপনার",
+      "ro": "apnar"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "আপনাকে",
+      "ro": "apnake"
+     }
+    ],
+    "answer": 0,
+    "why": "'This is your (respectful) book': ownership needs the possessive form আপনার (apnar).",
+    "wrong": [
+     "",
+     "আপনি (apni) is the subject form: the doer. It cannot show who owns a book.",
+     "আপনাকে (apnake) is the object form: the receiver. To say 'whose' use the possessive."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে ___ দেখেছিল।",
+     "ro": "she ___ dekhechhilo."
+    },
+    "options": [
+     {
+      "bn": "তাকে",
+      "ro": "take"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     },
+     {
+      "bn": "তার",
+      "ro": "tar"
+     }
+    ],
+    "answer": 0,
+    "why": "'He / she saw him / her': the pronoun is the receiver of the action, so it takes the object form তাকে (take).",
+    "wrong": [
+     "",
+     "সে (she) is the subject form: the doer. Here the pronoun is the one who gets seen.",
+     "তার (tar) is the possessive form: it means 'whose'. Here it is not about owning."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "এটা ___ বই।",
+     "ro": "eta ___ boi."
+    },
+    "options": [
+     {
+      "bn": "তার",
+      "ro": "tar"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     },
+     {
+      "bn": "তাকে",
+      "ro": "take"
+     }
+    ],
+    "answer": 0,
+    "why": "'This is his / her book': ownership needs the possessive form তার (tar).",
+    "wrong": [
+     "",
+     "সে (she) is the subject form: the doer. It cannot show who owns a book.",
+     "তাকে (take) is the object form: the receiver. To say 'whose' use the possessive."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে ___ দেখেছিল।",
+     "ro": "she ___ dekhechhilo."
+    },
+    "options": [
+     {
+      "bn": "তাঁকে",
+      "ro": "tanke"
+     },
+     {
+      "bn": "তিনি",
+      "ro": "tini"
+     },
+     {
+      "bn": "তাঁর",
+      "ro": "tanr"
+     }
+    ],
+    "answer": 0,
+    "why": "'He / she saw him / her (respectful)': the pronoun is the receiver of the action, so it takes the object form তাঁকে (tanke).",
+    "wrong": [
+     "",
+     "তিনি (tini) is the subject form: the doer. Here the pronoun is the one who gets seen.",
+     "তাঁর (tanr) is the possessive form: it means 'whose'. Here it is not about owning."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "এটা ___ বই।",
+     "ro": "eta ___ boi."
+    },
+    "options": [
+     {
+      "bn": "তাঁর",
+      "ro": "tanr"
+     },
+     {
+      "bn": "তিনি",
+      "ro": "tini"
+     },
+     {
+      "bn": "তাঁকে",
+      "ro": "tanke"
+     }
+    ],
+    "answer": 0,
+    "why": "'This is his / her (respectful) book': ownership needs the possessive form তাঁর (tanr).",
+    "wrong": [
+     "",
+     "তিনি (tini) is the subject form: the doer. It cannot show who owns a book.",
+     "তাঁকে (tanke) is the object form: the receiver. To say 'whose' use the possessive."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "এটা ___ বই।",
+     "ro": "eta ___ boi."
+    },
+    "options": [
+     {
+      "bn": "আমাদের",
+      "ro": "amader"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "আমার",
+      "ro": "amar"
+     }
+    ],
+    "answer": 0,
+    "why": "'This is our book': ownership needs আমাদের (amader). For plural pronouns the object and the possessive look the same.",
+    "wrong": [
+     "",
+     "আমরা (amra) is the subject form: the doer. It cannot show who owns the book.",
+     "আমার (amar) is 'my': one person, not a group."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "এটা ___ বই।",
+     "ro": "eta ___ boi."
+    },
+    "options": [
+     {
+      "bn": "তোমাদের",
+      "ro": "tomader"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "আমার",
+      "ro": "amar"
+     }
+    ],
+    "answer": 0,
+    "why": "'This is your (all) book': ownership needs তোমাদের (tomader). For plural pronouns the object and the possessive look the same.",
+    "wrong": [
+     "",
+     "তোমরা (tomra) is the subject form: the doer. It cannot show who owns the book.",
+     "আমার (amar) is 'my': one person, not a group."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "এটা ___ বই।",
+     "ro": "eta ___ boi."
+    },
+    "options": [
+     {
+      "bn": "তাদের",
+      "ro": "tader"
+     },
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     },
+     {
+      "bn": "আমার",
+      "ro": "amar"
+     }
+    ],
+    "answer": 0,
+    "why": "'This is their book': ownership needs তাদের (tader). For plural pronouns the object and the possessive look the same.",
+    "wrong": [
+     "",
+     "তারা (tara) is the subject form: the doer. It cannot show who owns the book.",
+     "আমার (amar) is 'my': one person, not a group."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি বাজারে যাই।",
+      "ro": "ami bajare jai."
+     },
+     {
+      "bn": "আমি বাজারে যাও।",
+      "ro": "ami bajare jao."
+     },
+     {
+      "bn": "আমি বাজারে যান।",
+      "ro": "ami bajare jan."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি বাজারে যাই। (ami bajare jai.): আমি takes the ending of আমি / আমরা (ami / amra).",
+    "wrong": [
+     "",
+     "আমি বাজারে যাও। (ami bajare jao.) mixes the levels: the verb ending belongs to তুমি / তোমরা (tumi / tomra), not to আমি (ami).",
+     "আমি বাজারে যান। (ami bajare jan.) mixes the levels: the verb ending belongs to আপনি / তিনি / তাঁরা (apni / tini / tanra), not to আমি (ami)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুই চিঠি লিখছিস।",
+      "ro": "tui chithi likhchhis."
+     },
+     {
+      "bn": "তুই চিঠি লিখছেন।",
+      "ro": "tui chithi likhchhen."
+     },
+     {
+      "bn": "তুই চিঠি লিখছে।",
+      "ro": "tui chithi likhchhe."
+     }
+    ],
+    "answer": 0,
+    "why": "তুই চিঠি লিখছিস। (tui chithi likhchhis.): তুই takes the ending of তুই (tui).",
+    "wrong": [
+     "",
+     "তুই চিঠি লিখছেন। (tui chithi likhchhen.) mixes the levels: the verb ending belongs to আপনি / তিনি / তাঁরা (apni / tini / tanra), not to তুই (tui).",
+     "তুই চিঠি লিখছে। (tui chithi likhchhe.) mixes the levels: the verb ending belongs to সে / তারা (she / tara), not to তুই (tui)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি বই পড়ো।",
+      "ro": "tumi boi poro."
+     },
+     {
+      "bn": "তুমি বই পড়ে।",
+      "ro": "tumi boi pore."
+     },
+     {
+      "bn": "তুমি বই পড়ি।",
+      "ro": "tumi boi pori."
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি বই পড়ো। (tumi boi poro.): তুমি takes the ending of তুমি / তোমরা (tumi / tomra).",
+    "wrong": [
+     "",
+     "তুমি বই পড়ে। (tumi boi pore.) mixes the levels: the verb ending belongs to সে / তারা (she / tara), not to তুমি (tumi).",
+     "তুমি বই পড়ি। (tumi boi pori.) mixes the levels: the verb ending belongs to আমি / আমরা (ami / amra), not to তুমি (tumi)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি ভাত খাচ্ছেন।",
+      "ro": "apni bhat khachchhen."
+     },
+     {
+      "bn": "আপনি ভাত খাচ্ছি।",
+      "ro": "apni bhat khachchhi."
+     },
+     {
+      "bn": "আপনি ভাত খাচ্ছিস।",
+      "ro": "apni bhat khachchhis."
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি ভাত খাচ্ছেন। (apni bhat khachchhen.): আপনি takes the ending of আপনি / তিনি / তাঁরা (apni / tini / tanra).",
+    "wrong": [
+     "",
+     "আপনি ভাত খাচ্ছি। (apni bhat khachchhi.) mixes the levels: the verb ending belongs to আমি / আমরা (ami / amra), not to আপনি (apni).",
+     "আপনি ভাত খাচ্ছিস। (apni bhat khachchhis.) mixes the levels: the verb ending belongs to তুই (tui), not to আপনি (apni)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তিনি বাংলা বলেন।",
+      "ro": "tini bangla bolen."
+     },
+     {
+      "bn": "তিনি বাংলা বলিস।",
+      "ro": "tini bangla bolis."
+     },
+     {
+      "bn": "তিনি বাংলা বলো।",
+      "ro": "tini bangla bolo."
+     }
+    ],
+    "answer": 0,
+    "why": "তিনি বাংলা বলেন। (tini bangla bolen.): তিনি takes the ending of আপনি / তিনি / তাঁরা (apni / tini / tanra).",
+    "wrong": [
+     "",
+     "তিনি বাংলা বলিস। (tini bangla bolis.) mixes the levels: the verb ending belongs to তুই (tui), not to তিনি (tini).",
+     "তিনি বাংলা বলো। (tini bangla bolo.) mixes the levels: the verb ending belongs to তুমি / তোমরা (tumi / tomra), not to তিনি (tini)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সে ছবি দেখছে।",
+      "ro": "she chhobi dekhchhe."
+     },
+     {
+      "bn": "সে ছবি দেখছ।",
+      "ro": "she chhobi dekhchho."
+     },
+     {
+      "bn": "সে ছবি দেখছেন।",
+      "ro": "she chhobi dekhchhen."
+     }
+    ],
+    "answer": 0,
+    "why": "সে ছবি দেখছে। (she chhobi dekhchhe.): সে takes the ending of সে / তারা (she / tara).",
+    "wrong": [
+     "",
+     "সে ছবি দেখছ। (she chhobi dekhchho.) mixes the levels: the verb ending belongs to তুমি / তোমরা (tumi / tomra), not to সে (she).",
+     "সে ছবি দেখছেন। (she chhobi dekhchhen.) mixes the levels: the verb ending belongs to আপনি / তিনি / তাঁরা (apni / tini / tanra), not to সে (she)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমরা কাজ করি।",
+      "ro": "amra kaj kori."
+     },
+     {
+      "bn": "আমরা কাজ করে।",
+      "ro": "amra kaj kore."
+     },
+     {
+      "bn": "আমরা কাজ করিস।",
+      "ro": "amra kaj koris."
+     }
+    ],
+    "answer": 0,
+    "why": "আমরা কাজ করি। (amra kaj kori.): আমরা takes the ending of আমি / আমরা (ami / amra).",
+    "wrong": [
+     "",
+     "আমরা কাজ করে। (amra kaj kore.) mixes the levels: the verb ending belongs to সে / তারা (she / tara), not to আমরা (amra).",
+     "আমরা কাজ করিস। (amra kaj koris.) mixes the levels: the verb ending belongs to তুই (tui), not to আমরা (amra)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তোমরা এখানে আসছ।",
+      "ro": "tomra ekhane aschho."
+     },
+     {
+      "bn": "তোমরা এখানে আসছি।",
+      "ro": "tomra ekhane aschhi."
+     },
+     {
+      "bn": "তোমরা এখানে আসছিস।",
+      "ro": "tomra ekhane aschhis."
+     }
+    ],
+    "answer": 0,
+    "why": "তোমরা এখানে আসছ। (tomra ekhane aschho.): তোমরা takes the ending of তুমি / তোমরা (tumi / tomra).",
+    "wrong": [
+     "",
+     "তোমরা এখানে আসছি। (tomra ekhane aschhi.) mixes the levels: the verb ending belongs to আমি / আমরা (ami / amra), not to তোমরা (tomra).",
+     "তোমরা এখানে আসছিস। (tomra ekhane aschhis.) mixes the levels: the verb ending belongs to তুই (tui), not to তোমরা (tomra)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তারা বাজারে যায়।",
+      "ro": "tara bajare jay."
+     },
+     {
+      "bn": "তারা বাজারে যাস।",
+      "ro": "tara bajare jas."
+     },
+     {
+      "bn": "তারা বাজারে যাও।",
+      "ro": "tara bajare jao."
+     }
+    ],
+    "answer": 0,
+    "why": "তারা বাজারে যায়। (tara bajare jay.): তারা takes the ending of সে / তারা (she / tara).",
+    "wrong": [
+     "",
+     "তারা বাজারে যাস। (tara bajare jas.) mixes the levels: the verb ending belongs to তুই (tui), not to তারা (tara).",
+     "তারা বাজারে যাও। (tara bajare jao.) mixes the levels: the verb ending belongs to তুমি / তোমরা (tumi / tomra), not to তারা (tara)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনারা চিঠি লিখছেন।",
+      "ro": "apnara chithi likhchhen."
+     },
+     {
+      "bn": "আপনারা চিঠি লিখছ।",
+      "ro": "apnara chithi likhchho."
+     },
+     {
+      "bn": "আপনারা চিঠি লিখছে।",
+      "ro": "apnara chithi likhchhe."
+     }
+    ],
+    "answer": 0,
+    "why": "আপনারা চিঠি লিখছেন। (apnara chithi likhchhen.): আপনারা takes the ending of আপনি / তিনি / তাঁরা (apni / tini / tanra).",
+    "wrong": [
+     "",
+     "আপনারা চিঠি লিখছ। (apnara chithi likhchho.) mixes the levels: the verb ending belongs to তুমি / তোমরা (tumi / tomra), not to আপনারা (apnara).",
+     "আপনারা চিঠি লিখছে। (apnara chithi likhchhe.) mixes the levels: the verb ending belongs to সে / তারা (she / tara), not to আপনারা (apnara)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুই বই পড়িস।",
+      "ro": "tui boi poris."
+     },
+     {
+      "bn": "তুই বই পড়ে।",
+      "ro": "tui boi pore."
+     },
+     {
+      "bn": "তুই বই পড়ি।",
+      "ro": "tui boi pori."
+     }
+    ],
+    "answer": 0,
+    "why": "তুই বই পড়িস। (tui boi poris.): তুই takes the ending of তুই (tui).",
+    "wrong": [
+     "",
+     "তুই বই পড়ে। (tui boi pore.) mixes the levels: the verb ending belongs to সে / তারা (she / tara), not to তুই (tui).",
+     "তুই বই পড়ি। (tui boi pori.) mixes the levels: the verb ending belongs to আমি / আমরা (ami / amra), not to তুই (tui)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence matches the pronoun and the verb. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি ভাত খাচ্ছ।",
+      "ro": "tumi bhat khachchho."
+     },
+     {
+      "bn": "তুমি ভাত খাচ্ছি।",
+      "ro": "tumi bhat khachchhi."
+     },
+     {
+      "bn": "তুমি ভাত খাচ্ছিস।",
+      "ro": "tumi bhat khachchhis."
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি ভাত খাচ্ছ। (tumi bhat khachchho.): তুমি takes the ending of তুমি / তোমরা (tumi / tomra).",
+    "wrong": [
+     "",
+     "তুমি ভাত খাচ্ছি। (tumi bhat khachchhi.) mixes the levels: the verb ending belongs to আমি / আমরা (ami / amra), not to তুমি (tumi).",
+     "তুমি ভাত খাচ্ছিস। (tumi bhat khachchhis.) mixes the levels: the verb ending belongs to তুই (tui), not to তুমি (tumi)."
+    ],
+    "tag": "Spot the mismatch"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the plural.",
+    "q": "What is the plural of আমি (ami)?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "আপনারা",
+      "ro": "apnara"
+     },
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি (ami), 'I', becomes আমরা (amra).",
+    "wrong": [
+     "",
+     "তোমরা (tomra) is the plural of তুমি, not of আমি.",
+     "আপনারা (apnara) is the plural of আপনি, not of আমি.",
+     "তারা (tara) is the plural of সে, not of আমি."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the plural.",
+    "q": "What is the plural of তুই (tui)?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তোরা",
+      "ro": "tora"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "আপনারা",
+      "ro": "apnara"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই (tui), 'you (very familiar)', becomes তোরা (tora).",
+    "wrong": [
+     "",
+     "আমরা (amra) is the plural of আমি, not of তুই.",
+     "তোমরা (tomra) is the plural of তুমি, not of তুই.",
+     "আপনারা (apnara) is the plural of আপনি, not of তুই."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the plural.",
+    "q": "What is the plural of তুমি (tumi)?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "আপনারা",
+      "ro": "apnara"
+     },
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি (tumi), 'you (familiar)', becomes তোমরা (tomra).",
+    "wrong": [
+     "",
+     "আমরা (amra) is the plural of আমি, not of তুমি.",
+     "আপনারা (apnara) is the plural of আপনি, not of তুমি.",
+     "তারা (tara) is the plural of সে, not of তুমি."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the plural.",
+    "q": "What is the plural of আপনি (apni)?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনারা",
+      "ro": "apnara"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি (apni), 'you (respectful)', becomes আপনারা (apnara).",
+    "wrong": [
+     "",
+     "আমরা (amra) is the plural of আমি, not of আপনি.",
+     "তোমরা (tomra) is the plural of তুমি, not of আপনি.",
+     "তারা (tara) is the plural of সে, not of আপনি."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the plural.",
+    "q": "What is the plural of সে (she)?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "আপনারা",
+      "ro": "apnara"
+     }
+    ],
+    "answer": 0,
+    "why": "সে (she), 'he / she', becomes তারা (tara).",
+    "wrong": [
+     "",
+     "আমরা (amra) is the plural of আমি, not of সে.",
+     "তোমরা (tomra) is the plural of তুমি, not of সে.",
+     "আপনারা (apnara) is the plural of আপনি, not of সে."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the plural.",
+    "q": "What is the plural of তিনি (tini)?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তাঁরা",
+      "ro": "tanra"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "আপনারা",
+      "ro": "apnara"
+     }
+    ],
+    "answer": 0,
+    "why": "তিনি (tini), 'he / she (respectful)', becomes তাঁরা (tanra).",
+    "wrong": [
+     "",
+     "আমরা (amra) is the plural of আমি, not of তিনি.",
+     "তোমরা (tomra) is the plural of তুমি, not of তিনি.",
+     "আপনারা (apnara) is the plural of আপনি, not of তিনি."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the true statement.",
+    "q": "Does the verb change between 'I go' and 'we go'?",
+    "sentence": null,
+    "options": [
+     "No. It stays যাই (jai): আমি বাজারে যাই। / আমরা বাজারে যাই।",
+     "Yes. It adds -রা: যাইরা",
+     "Yes. It becomes যাস (jas)"
+    ],
+    "answer": 0,
+    "why": "Bengali verbs do not show number: আমি বাজারে যাই। (ami bajare jai.) and আমরা বাজারে যাই। (amra bajare jai.) use the same verb.",
+    "wrong": [
+     "",
+     "A Bengali verb never takes -রা. Only the pronoun changes to the plural.",
+     "যাস belongs to a different person. The number does not change the verb."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the true statement.",
+    "q": "Does the verb change between 'you (familiar) eat' and 'you all (familiar) eat'?",
+    "sentence": null,
+    "options": [
+     "No. It stays খাও (khao): তুমি ভাত খাও। / তোমরা ভাত খাও।",
+     "Yes. It adds -রা: খাওরা",
+     "Yes. It becomes খান (khan)"
+    ],
+    "answer": 0,
+    "why": "Bengali verbs do not show number: তুমি ভাত খাও। (tumi bhat khao.) and তোমরা ভাত খাও। (tomra bhat khao.) use the same verb.",
+    "wrong": [
+     "",
+     "A Bengali verb never takes -রা. Only the pronoun changes to the plural.",
+     "খান belongs to a different person. The number does not change the verb."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the true statement.",
+    "q": "Does the verb change between 'he / she read' and 'they read'?",
+    "sentence": null,
+    "options": [
+     "No. It stays পড়ে (pore): সে বই পড়ে। / তারা বই পড়ে।",
+     "Yes. It adds -রা: পড়েরা",
+     "Yes. It becomes পড়ি (pori)"
+    ],
+    "answer": 0,
+    "why": "Bengali verbs do not show number: সে বই পড়ে। (she boi pore.) and তারা বই পড়ে। (tara boi pore.) use the same verb.",
+    "wrong": [
+     "",
+     "A Bengali verb never takes -রা. Only the pronoun changes to the plural.",
+     "পড়ি belongs to a different person. The number does not change the verb."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the true statement.",
+    "q": "Does the verb change between 'you (respectful) come' and 'you all (respectful) come'?",
+    "sentence": null,
+    "options": [
+     "No. It stays আসেন (ashen): আপনি এখানে আসেন। / আপনারা এখানে আসেন।",
+     "Yes. It adds -রা: আসেনরা",
+     "Yes. It becomes আসে (ashe)"
+    ],
+    "answer": 0,
+    "why": "Bengali verbs do not show number: আপনি এখানে আসেন। (apni ekhane ashen.) and আপনারা এখানে আসেন। (apnara ekhane ashen.) use the same verb.",
+    "wrong": [
+     "",
+     "A Bengali verb never takes -রা. Only the pronoun changes to the plural.",
+     "আসে belongs to a different person. The number does not change the verb."
+    ],
+    "tag": "Singular and plural"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pointing word.",
+    "q": "Which word means 'this' (near me)?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "এই",
+      "ro": "ei"
+     },
+     {
+      "bn": "ওই",
+      "ro": "oi"
+     },
+     {
+      "bn": "সেই",
+      "ro": "shei"
+     },
+     {
+      "bn": "কোন",
+      "ro": "kon"
+     }
+    ],
+    "answer": 0,
+    "why": "এই (ei) points at something near you.",
+    "wrong": [
+     "",
+     "ওই means 'that over there'.",
+     "সেই means 'that', already mentioned.",
+     "কোন means 'which'."
+    ],
+    "tag": "This, that, which, who"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pointing word.",
+    "q": "Which word means 'that over there' (you can see it)?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "ওই",
+      "ro": "oi"
+     },
+     {
+      "bn": "এই",
+      "ro": "ei"
+     },
+     {
+      "bn": "সেই",
+      "ro": "shei"
+     },
+     {
+      "bn": "যে",
+      "ro": "je"
+     }
+    ],
+    "answer": 0,
+    "why": "ওই (oi) points at something you can see, over there.",
+    "wrong": [
+     "",
+     "এই means 'this', near me.",
+     "সেই is 'that' for something already mentioned, not for pointing.",
+     "যে joins two parts: 'who / which'."
+    ],
+    "tag": "This, that, which, who"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pointing word.",
+    "q": "Which word means 'that' (the one we already talked about)?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সেই",
+      "ro": "shei"
+     },
+     {
+      "bn": "ওই",
+      "ro": "oi"
+     },
+     {
+      "bn": "এই",
+      "ro": "ei"
+     },
+     {
+      "bn": "কোন",
+      "ro": "kon"
+     }
+    ],
+    "answer": 0,
+    "why": "সেই (shei) points back at something already mentioned.",
+    "wrong": [
+     "",
+     "ওই points at something you can see.",
+     "এই means 'this', near me.",
+     "কোন is the question 'which?'"
+    ],
+    "tag": "This, that, which, who"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pointing word.",
+    "q": "Which word means 'which?' in 'Which book is yours?'",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "কোন",
+      "ro": "kon"
+     },
+     {
+      "bn": "যে",
+      "ro": "je"
+     },
+     {
+      "bn": "এই",
+      "ro": "ei"
+     },
+     {
+      "bn": "সেই",
+      "ro": "shei"
+     }
+    ],
+    "answer": 0,
+    "why": "কোন (kon) is the question word 'which'.",
+    "wrong": [
+     "",
+     "যে means 'who / which' joining two parts, not asking.",
+     "এই means 'this'.",
+     "সেই means 'that', already mentioned."
+    ],
+    "tag": "This, that, which, who"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pointing word.",
+    "q": "Which word is 'who' in 'The one who comes will eat'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "যে",
+      "ro": "je"
+     },
+     {
+      "bn": "কোন",
+      "ro": "kon"
+     },
+     {
+      "bn": "ওই",
+      "ro": "oi"
+     },
+     {
+      "bn": "এই",
+      "ro": "ei"
+     }
+    ],
+    "answer": 0,
+    "why": "যে (je) joins two parts: যে আসবে সে খাবে.",
+    "wrong": [
+     "",
+     "কোন asks 'which?'. It does not join two parts.",
+     "ওই is 'that over there'.",
+     "এই is 'this'."
+    ],
+    "tag": "This, that, which, who"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বইটা তোমার?",
+     "ro": "___ boita tomar?"
+    },
+    "options": [
+     {
+      "bn": "কোন",
+      "ro": "kon"
+     },
+     {
+      "bn": "এই",
+      "ro": "ei"
+     },
+     {
+      "bn": "ওই",
+      "ro": "oi"
+     },
+     {
+      "bn": "সেই",
+      "ro": "shei"
+     }
+    ],
+    "answer": 0,
+    "why": "'Which book is yours?' A question needs কোন.",
+    "wrong": [
+     "",
+     "এই (ei) means 'this'. It does not fit here.",
+     "ওই (oi) means 'that over there'. It does not fit here.",
+     "সেই (shei) means 'that (already mentioned)'. It does not fit here."
+    ],
+    "tag": "This, that, which, who"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ ফুলটা সুন্দর।",
+     "ro": "___ phulta shundor."
+    },
+    "options": [
+     {
+      "bn": "এই",
+      "ro": "ei"
+     },
+     {
+      "bn": "কোন",
+      "ro": "kon"
+     },
+     {
+      "bn": "যে",
+      "ro": "je"
+     },
+     {
+      "bn": "ওই",
+      "ro": "oi"
+     }
+    ],
+    "answer": 0,
+    "why": "'This flower is beautiful.' 'This' (near me) is এই.",
+    "wrong": [
+     "",
+     "কোন (kon) means 'which?'. It does not fit here.",
+     "যে (je) means 'who / which (joining two parts)'. It does not fit here.",
+     "ওই (oi) means 'that over there'. It does not fit here."
+    ],
+    "tag": "This, that, which, who"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বাড়িটা অনেক বড়।",
+     "ro": "___ barita onek boro."
+    },
+    "options": [
+     {
+      "bn": "ওই",
+      "ro": "oi"
+     },
+     {
+      "bn": "এই",
+      "ro": "ei"
+     },
+     {
+      "bn": "কোন",
+      "ro": "kon"
+     },
+     {
+      "bn": "যে",
+      "ro": "je"
+     }
+    ],
+    "answer": 0,
+    "why": "'That house over there is very big.' 'That over there' is ওই.",
+    "wrong": [
+     "",
+     "এই (ei) means 'this'. It does not fit here.",
+     "কোন (kon) means 'which?'. It does not fit here.",
+     "যে (je) means 'who / which (joining two parts)'. It does not fit here."
+    ],
+    "tag": "This, that, which, who"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ আসবে সে খাবে।",
+     "ro": "___ ashbe she khabe."
+    },
+    "options": [
+     {
+      "bn": "যে",
+      "ro": "je"
+     },
+     {
+      "bn": "কোন",
+      "ro": "kon"
+     },
+     {
+      "bn": "এই",
+      "ro": "ei"
+     },
+     {
+      "bn": "ওই",
+      "ro": "oi"
+     }
+    ],
+    "answer": 0,
+    "why": "'Whoever comes will eat.' 'Whoever' joining two parts is যে.",
+    "wrong": [
+     "",
+     "কোন (kon) means 'which?'. It does not fit here.",
+     "এই (ei) means 'this'. It does not fit here.",
+     "ওই (oi) means 'that over there'. It does not fit here."
+    ],
+    "tag": "This, that, which, who"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "কাজ করি।",
+     "ro": "kaj kori."
+    },
+    "options": [
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     }
+    ],
+    "answer": 0,
+    "why": "করি (kori) is the verb form for আমি / আমরা (ami / amra): the ending tells you who.",
+    "wrong": [
+     "",
+     "তুমি or তোমরা (tumi or tomra) takes করো (koro), not করি.",
+     "আপনি or তিনি (apni or tini) takes করেন (koren), not করি.",
+     "সে or তারা (she or tara) takes করে (kore), not করি."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "ছবি দেখছ।",
+     "ro": "chhobi dekhchho."
+    },
+    "options": [
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     }
+    ],
+    "answer": 0,
+    "why": "দেখছ (dekhchho) is the verb form for তুমি / তোমরা (tumi / tomra): the ending tells you who.",
+    "wrong": [
+     "",
+     "আপনি or তিনি (apni or tini) takes দেখছেন (dekhchhen), not দেখছ.",
+     "সে or তারা (she or tara) takes দেখছে (dekhchhe), not দেখছ.",
+     "আমি or আমরা (ami or amra) takes দেখছি (dekhchhi), not দেখছ."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "বাংলা বলেছেন।",
+     "ro": "bangla bolechhen."
+    },
+    "options": [
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     }
+    ],
+    "answer": 0,
+    "why": "বলেছেন (bolechhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra): the ending tells you who.",
+    "wrong": [
+     "",
+     "সে or তারা (she or tara) takes বলেছে (bolechhe), not বলেছেন.",
+     "আমি or আমরা (ami or amra) takes বলেছি (bolechhi), not বলেছেন.",
+     "তুই (tui) takes বলেছিস (bolechhis), not বলেছেন."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "ভাত খেয়েছিল।",
+     "ro": "bhat kheyechhilo."
+    },
+    "options": [
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     }
+    ],
+    "answer": 0,
+    "why": "খেয়েছিল (kheyechhilo) is the verb form for সে / তারা (she / tara): the ending tells you who.",
+    "wrong": [
+     "",
+     "আমি or আমরা (ami or amra) takes খেয়েছিলাম (kheyechhilam), not খেয়েছিল.",
+     "তুই (tui) takes খেয়েছিলি (kheyechhili), not খেয়েছিল.",
+     "তুমি or তোমরা (tumi or tomra) takes খেয়েছিলে (kheyechhile), not খেয়েছিল."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "বই পড়িস।",
+     "ro": "boi poris."
+    },
+    "options": [
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     }
+    ],
+    "answer": 0,
+    "why": "পড়িস (poris) is the verb form for তুই (tui): the ending tells you who.",
+    "wrong": [
+     "",
+     "তুমি or তোমরা (tumi or tomra) takes পড়ো (poro), not পড়িস.",
+     "আপনি or তিনি (apni or tini) takes পড়েন (poren), not পড়িস.",
+     "সে or তারা (she or tara) takes পড়ে (pore), not পড়িস."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "চিঠি লিখছি।",
+     "ro": "chithi likhchhi."
+    },
+    "options": [
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     }
+    ],
+    "answer": 0,
+    "why": "লিখছি (likhchhi) is the verb form for আমি / আমরা (ami / amra): the ending tells you who.",
+    "wrong": [
+     "",
+     "আপনি or তিনি (apni or tini) takes লিখছেন (likhchhen), not লিখছি.",
+     "সে or তারা (she or tara) takes লিখছে (likhchhe), not লিখছি.",
+     "তুই (tui) takes লিখছিস (likhchhis), not লিখছি."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "বাজারে গিয়েছ।",
+     "ro": "bajare giyechho."
+    },
+    "options": [
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     }
+    ],
+    "answer": 0,
+    "why": "গিয়েছ (giyechho) is the verb form for তুমি / তোমরা (tumi / tomra): the ending tells you who.",
+    "wrong": [
+     "",
+     "সে or তারা (she or tara) takes গিয়েছে (giyechhe), not গিয়েছ.",
+     "আমি or আমরা (ami or amra) takes গিয়েছি (giyechhi), not গিয়েছ.",
+     "তুই (tui) takes গিয়েছিস (giyechhis), not গিয়েছ."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "এখানে এসেছিলেন।",
+     "ro": "ekhane eshechhilen."
+    },
+    "options": [
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     }
+    ],
+    "answer": 0,
+    "why": "এসেছিলেন (eshechhilen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra): the ending tells you who.",
+    "wrong": [
+     "",
+     "আমি or আমরা (ami or amra) takes এসেছিলাম (eshechhilam), not এসেছিলেন.",
+     "তুই (tui) takes এসেছিলি (eshechhili), not এসেছিলেন.",
+     "তুমি or তোমরা (tumi or tomra) takes এসেছিলে (eshechhile), not এসেছিলেন."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "কাজ করে।",
+     "ro": "kaj kore."
+    },
+    "options": [
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     }
+    ],
+    "answer": 0,
+    "why": "করে (kore) is the verb form for সে / তারা (she / tara): the ending tells you who.",
+    "wrong": [
+     "",
+     "তুই (tui) takes করিস (koris), not করে.",
+     "তুমি or তোমরা (tumi or tomra) takes করো (koro), not করে.",
+     "আপনি or তিনি (apni or tini) takes করেন (koren), not করে."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "ছবি দেখছিস।",
+     "ro": "chhobi dekhchhis."
+    },
+    "options": [
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     }
+    ],
+    "answer": 0,
+    "why": "দেখছিস (dekhchhis) is the verb form for তুই (tui): the ending tells you who.",
+    "wrong": [
+     "",
+     "আপনি or তিনি (apni or tini) takes দেখছেন (dekhchhen), not দেখছিস.",
+     "সে or তারা (she or tara) takes দেখছে (dekhchhe), not দেখছিস.",
+     "আমি or আমরা (ami or amra) takes দেখছি (dekhchhi), not দেখছিস."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "বাংলা বলেছেন।",
+     "ro": "bangla bolechhen."
+    },
+    "options": [
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     }
+    ],
+    "answer": 0,
+    "why": "বলেছেন (bolechhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra): the ending tells you who.",
+    "wrong": [
+     "",
+     "সে or তারা (she or tara) takes বলেছে (bolechhe), not বলেছেন.",
+     "আমি or আমরা (ami or amra) takes বলেছি (bolechhi), not বলেছেন.",
+     "তুই (tui) takes বলেছিস (bolechhis), not বলেছেন."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "ভাত খেয়েছিল।",
+     "ro": "bhat kheyechhilo."
+    },
+    "options": [
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     }
+    ],
+    "answer": 0,
+    "why": "খেয়েছিল (kheyechhilo) is the verb form for সে / তারা (she / tara): the ending tells you who.",
+    "wrong": [
+     "",
+     "আমি or আমরা (ami or amra) takes খেয়েছিলাম (kheyechhilam), not খেয়েছিল.",
+     "তুই (tui) takes খেয়েছিলি (kheyechhili), not খেয়েছিল.",
+     "তুমি or তোমরা (tumi or tomra) takes খেয়েছিলে (kheyechhile), not খেয়েছিল."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "বই পড়ি।",
+     "ro": "boi pori."
+    },
+    "options": [
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     }
+    ],
+    "answer": 0,
+    "why": "পড়ি (pori) is the verb form for আমি / আমরা (ami / amra): the ending tells you who.",
+    "wrong": [
+     "",
+     "তুমি or তোমরা (tumi or tomra) takes পড়ো (poro), not পড়ি.",
+     "আপনি or তিনি (apni or tini) takes পড়েন (poren), not পড়ি.",
+     "সে or তারা (she or tara) takes পড়ে (pore), not পড়ি."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "চিঠি লিখছ।",
+     "ro": "chithi likhchho."
+    },
+    "options": [
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     }
+    ],
+    "answer": 0,
+    "why": "লিখছ (likhchho) is the verb form for তুমি / তোমরা (tumi / tomra): the ending tells you who.",
+    "wrong": [
+     "",
+     "আপনি or তিনি (apni or tini) takes লিখছেন (likhchhen), not লিখছ.",
+     "সে or তারা (she or tara) takes লিখছে (likhchhe), not লিখছ.",
+     "আমি or আমরা (ami or amra) takes লিখছি (likhchhi), not লিখছ."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "বাজারে গিয়েছেন।",
+     "ro": "bajare giyechhen."
+    },
+    "options": [
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     }
+    ],
+    "answer": 0,
+    "why": "গিয়েছেন (giyechhen) is the verb form for আপনি / তিনি / তাঁরা (apni / tini / tanra): the ending tells you who.",
+    "wrong": [
+     "",
+     "সে or তারা (she or tara) takes গিয়েছে (giyechhe), not গিয়েছেন.",
+     "আমি or আমরা (ami or amra) takes গিয়েছি (giyechhi), not গিয়েছেন.",
+     "তুই (tui) takes গিয়েছিস (giyechhis), not গিয়েছেন."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "এখানে এসেছিল।",
+     "ro": "ekhane eshechhilo."
+    },
+    "options": [
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     }
+    ],
+    "answer": 0,
+    "why": "এসেছিল (eshechhilo) is the verb form for সে / তারা (she / tara): the ending tells you who.",
+    "wrong": [
+     "",
+     "আমি or আমরা (ami or amra) takes এসেছিলাম (eshechhilam), not এসেছিল.",
+     "তুই (tui) takes এসেছিলি (eshechhili), not এসেছিল.",
+     "তুমি or তোমরা (tumi or tomra) takes এসেছিলে (eshechhile), not এসেছিল."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "কাজ করো।",
+     "ro": "kaj koro."
+    },
+    "options": [
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     }
+    ],
+    "answer": 0,
+    "why": "করো (koro) is the verb form for তুমি / তোমরা (tumi / tomra): the ending tells you who.",
+    "wrong": [
+     "",
+     "তুই (tui) takes করিস (koris), not করো.",
+     "আপনি or তিনি (apni or tini) takes করেন (koren), not করো.",
+     "সে or তারা (she or tara) takes করে (kore), not করো."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "ছবি দেখছি।",
+     "ro": "chhobi dekhchhi."
+    },
+    "options": [
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "আপনি or তিনি",
+      "ro": "apni or tini"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     }
+    ],
+    "answer": 0,
+    "why": "দেখছি (dekhchhi) is the verb form for আমি / আমরা (ami / amra): the ending tells you who.",
+    "wrong": [
+     "",
+     "আপনি or তিনি (apni or tini) takes দেখছেন (dekhchhen), not দেখছি.",
+     "সে or তারা (she or tara) takes দেখছে (dekhchhe), not দেখছি.",
+     "তুই (tui) takes দেখছিস (dekhchhis), not দেখছি."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "বাংলা বলেছিস।",
+     "ro": "bangla bolechhis."
+    },
+    "options": [
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     }
+    ],
+    "answer": 0,
+    "why": "বলেছিস (bolechhis) is the verb form for তুই (tui): the ending tells you who.",
+    "wrong": [
+     "",
+     "সে or তারা (she or tara) takes বলেছে (bolechhe), not বলেছিস.",
+     "আমি or আমরা (ami or amra) takes বলেছি (bolechhi), not বলেছিস.",
+     "তুমি or তোমরা (tumi or tomra) takes বলেছ (bolechho), not বলেছিস."
+    ],
+    "tag": "Which pronoun is hidden?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the pronoun the ending shows.",
+    "q": "There is no pronoun in this sentence. Who is doing it?",
+    "sentence": {
+     "bn": "ভাত খেয়েছিল।",
+     "ro": "bhat kheyechhilo."
+    },
+    "options": [
+     {
+      "bn": "সে or তারা",
+      "ro": "she or tara"
+     },
+     {
+      "bn": "আমি or আমরা",
+      "ro": "ami or amra"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তুমি or তোমরা",
+      "ro": "tumi or tomra"
+     }
+    ],
+    "answer": 0,
+    "why": "খেয়েছিল (kheyechhilo) is the verb form for সে / তারা (she / tara): the ending tells you who.",
+    "wrong": [
+     "",
+     "আমি or আমরা (ami or amra) takes খেয়েছিলাম (kheyechhilam), not খেয়েছিল.",
+     "তুই (tui) takes খেয়েছিলি (kheyechhili), not খেয়েছিল.",
+     "তুমি or তোমরা (tumi or tomra) takes খেয়েছিলে (kheyechhile), not খেয়েছিল."
+    ],
+    "tag": "Which pronoun is hidden?"
+   }
+  ],
+  "draw": 15
  },
  {
   "id": "kriya",

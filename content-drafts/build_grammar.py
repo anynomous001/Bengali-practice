@@ -52,7 +52,7 @@ export type Block =
   | { t: "table"; title: string | null; head: string[]; rows: Cell[][] }
   | { t: "ex"; title: string | null; items: [string, string, string][] };
 export type ExerciseKind = "pick" | "fill" | "meaning" | "spot" | "change";
-export type Exercise = { kind?: ExerciseKind; inst?: string; q: string; sentence: { bn: string; ro: string } | null; options: Cell[]; answer: number; why: string; /** Per option: why that option is wrong (empty for the right one). */ wrong?: string[] };
+export type Exercise = { kind?: ExerciseKind; inst?: string; q: string; sentence: { bn: string; ro: string } | null; options: Cell[]; answer: number; why: string; /** The kind of question, shown on the card and used to choose kinds. */ tag?: string; /** Per option: why that option is wrong (empty for the right one). */ wrong?: string[] };
 export type GrammarSection = { id: string; title: string; blocks: Block[] };
 export type GrammarTopic = {
   id: string;
@@ -60,6 +60,10 @@ export type GrammarTopic = {
   blurb: string;
   sections: GrammarSection[];
   exercises: Exercise[];
+  /** A bank of extra questions. Each practice round draws a fresh mixed set from the bank and the exercises, so the questions rotate. */
+  pool?: Exercise[];
+  /** How many questions one round draws from the bank (default 15). */
+  draw?: number;
 };
 
 export const GRAMMAR: GrammarTopic[] = '''

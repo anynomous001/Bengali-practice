@@ -1326,3 +1326,11 @@ span.cj-big { cursor:default; color:var(--seg, var(--primary)); }
 
 .drill-tip { margin:10px 0 0; padding:8px 12px; border-left:3px solid var(--seg, #7a5cc2); background:color-mix(in srgb, var(--seg, #7a5cc2) 7%, var(--surface)); border-radius:8px; font-size:.92rem; }
 .drill-tip p { margin:3px 0; }
+
+.pr-h { margin: 16px 0 4px; font-size: 1.05rem; }
+.pr-kinds, .pr-sizes { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+.pr-kind { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); cursor: pointer; font-weight: 600; }
+.pr-kind input { position: absolute; opacity: 0; pointer-events: none; }
+.pr-kind span { display: inline-flex; gap: 8px; align-items: center; } .pr-kind small { color: var(--ink-2); font-weight: 500; }
+.pr-kind.on { background: color-mix(in srgb, var(--seg, var(--primary)) 14%, var(--surface)); border-color: var(--seg, var(--primary)); }
+.pr-kind:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }

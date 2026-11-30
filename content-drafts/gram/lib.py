@@ -166,6 +166,8 @@ def finish(topic):
     for s_ in topic["sections"]:
         for b_ in s_["blocks"]:
             if b_["t"] == "table": b_["head"] = [HEAD_EN.get(h, h) for h in b_["head"]]
+    for q_ in topic.get("pool", []):
+        assert 0 <= q_["answer"] < len(q_["options"]) and q_.get("tag"), (topic["id"], q_["q"])
     ids = [s["id"] for s in topic["sections"]]
     assert len(set(ids)) == len(ids), (topic["id"], "duplicate section ids")
     for s in topic["sections"]:

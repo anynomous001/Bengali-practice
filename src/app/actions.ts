@@ -169,7 +169,8 @@ export async function recordStoryQuiz(storyId: string, score: number) {
   await completeLesson(user.email, dev ? `reading/${storyId}` : `reading/story-${storyId}`);
 }
 
-export async function recordGrammarQuiz(topicId: string, score: number) {
+/** `outOf` is the size of the round when a lesson draws a mixed round from a question bank (5 up to the whole bank). */
+export async function recordGrammarQuiz(topicId: string, score: number, outOf?: number) {
   const user = await getUser();
   const topic = [...GRAMMAR, ...READING_LESSONS].find((t) => t.id === topicId);
   const round = topicId.startsWith("w-") ? WORKOUT.find((r) => `w-${r.id}` === topicId) : undefined;
@@ -177,7 +178,8 @@ export async function recordGrammarQuiz(topicId: string, score: number) {
   const dev = topicId.startsWith("v-dev-") ? DEV_TOPICS.find((t) => `v-${t.id}` === topicId) : undefined;
   const translate = topicId === "translate";
   if (!user?.hasAccess || (!topic && !round && !vocab && !dev && !translate) || !Number.isFinite(score)) return;
-  const total = topic ? topic.exercises.length : round ? round.items.length : translate ? TRANSLATE_LEN : VOCAB_QUIZ_LEN; // vocabulary and devotional rounds
+  const bankSize = topic ? topic.exercises.length + (topic.pool?.length ?? 0) : 0;
+  const total = topic ? (topic.pool && Number.isFinite(outOf) && outOf! >= 5 && outOf! <= bankSize ? Math.floor(outOf!) : topic.exercises.length) : round ? round.items.length : translate ? TRANSLATE_LEN : VOCAB_QUIZ_LEN; // vocabulary and devotional rounds
   const s = Math.max(0, Math.min(total, Math.floor(score)));
   await query(
     `INSERT INTO grammar_progress (email, topic_id, best_score, total, attempts) VALUES ($1, $2, $3, $4, 1)
