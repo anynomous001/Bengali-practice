@@ -1,4 +1,5 @@
 import { query } from "./db";
+import { boardName } from "./names";
 import { getSettings, loadStats } from "./activity";
 import { addDays } from "./streak";
 import { BUDDIES, BUDDY_MAX_REAL } from "@/data/buddies";
@@ -42,8 +43,8 @@ export async function loadLeaderboard(email: string, range: Range): Promise<{ ro
   const def = RANGES.find((r) => r.id === range)!;
   const today = new Date().toISOString().slice(0, 10);
   const from = def.days ? addDays(today, -(def.days - 1)) : "0000-00-00";
-  const students = await query<{ email: string; display_name: string | null; tz: string | null; show_board: boolean | null; daily_goal: number | null; created_at: Date }>(
-    `SELECT s.email, ss.display_name, ss.tz, ss.show_board, ss.daily_goal, s.created_at FROM students s
+  const students = await query<{ email: string; name: string | null; display_name: string | null; tz: string | null; show_board: boolean | null; daily_goal: number | null; created_at: Date }>(
+    `SELECT s.email, s.name, ss.display_name, ss.tz, ss.show_board, ss.daily_goal, s.created_at FROM students s
        LEFT JOIN student_settings ss ON ss.email = s.email
       WHERE s.access_expires_at > now()`,
   );
@@ -57,7 +58,7 @@ export async function loadLeaderboard(email: string, range: Range): Promise<{ ro
     const points = pts.get(s.email) ?? 0;
     const days = def.days ?? Math.min(365, Math.max(7, Math.ceil((Date.now() - s.created_at.getTime()) / 864e5)));
     real.push({
-      name: s.display_name?.trim() || `Student ${100 + Math.floor(seeded(s.email) * 900)}`,
+      name: boardName(s.display_name, s.name, `Student ${100 + Math.floor(seeded(s.email) * 900)}`),
       points, streak: st.current, you: s.email === email, buddy: false,
       tag: tagFor(points, s.daily_goal ?? 40, days, showBuddies),
     });

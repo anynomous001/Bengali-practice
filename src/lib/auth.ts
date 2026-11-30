@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { firstName } from "./names";
 import { SignJWT, jwtVerify } from "jose";
 import { createHash, randomBytes } from "node:crypto";
 import { query } from "./db";
@@ -33,7 +34,7 @@ function secret() {
 
 const hash = (t: string) => createHash("sha256").update(t).digest("hex");
 
-type StudentRow = { email: string; access_expires_at: Date | null };
+type StudentRow = { email: string; access_expires_at: Date | null; name?: string };
 
 /** Who may sign in: admins, and anyone on the student list (even if their access has expired). */
 export async function canSignIn(email: string): Promise<boolean> {
@@ -90,7 +91,7 @@ export async function endSession() {
   (await cookies()).delete("bp_in");
 }
 
-export type User = { email: string; isAdmin: boolean; hasAccess: boolean; expiresAt: Date | null };
+export type User = { email: string; isAdmin: boolean; hasAccess: boolean; expiresAt: Date | null; /** The first name the teacher gave this student, if any. */ name: string | null };
 
 /** Current user, re-checked against the database on every call so revocation is immediate. */
 export async function getUser(): Promise<User | null> {
@@ -105,7 +106,7 @@ export async function getUser(): Promise<User | null> {
   }
   const isAdmin = isAdminEmail(email);
   const rows = await query<StudentRow>(
-    "SELECT email, access_expires_at FROM students WHERE email = $1",
+    "SELECT email, access_expires_at, name FROM students WHERE email = $1",
     [email],
   );
   if (!rows.length && !isAdmin) return null;
@@ -114,6 +115,7 @@ export async function getUser(): Promise<User | null> {
     email,
     isAdmin,
     expiresAt,
+    name: firstName(rows[0]?.name),
     hasAccess: isAdmin || (!!expiresAt && expiresAt.getTime() > Date.now()),
   };
 }

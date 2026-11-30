@@ -41,7 +41,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
           reach your goal every day and you finish above {BUDDIES.filter((b) => b.factor < 1).map((b) => b.name).join(", ")}; push harder to catch {BUDDIES[0].name}. They disappear as more students join.
         </p>
       )}
-      <p className="muted">Students without a display name appear as “Student”. Choose your name or hide yourself in <Link href="/learn/progress">My progress</Link>.</p>
+      <p className="muted">Only first names are shown. Students without a name appear as “Student”. Choose your name or hide yourself in <Link href="/learn/progress">My progress</Link>.</p>
     </main>
   );
 }

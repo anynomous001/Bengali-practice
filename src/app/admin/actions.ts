@@ -28,14 +28,24 @@ export async function addStudent(fd: FormData) {
   const email = emailOf(fd);
   if (!validEmail(email)) done(fd, "students", "That email address doesn't look right.");
   const note = String(fd.get("note") ?? "").slice(0, 200);
+  const name = String(fd.get("name") ?? "").trim().slice(0, 60);
   const grant = fd.get("grant") === "on";
   await query(
-    `INSERT INTO students (email, note, access_expires_at)
-     VALUES ($1, $2, CASE WHEN $3 THEN now() + interval '12 months' END)
+    `INSERT INTO students (email, note, name, access_expires_at)
+     VALUES ($1, $2, $4, CASE WHEN $3 THEN now() + interval '12 months' END)
      ON CONFLICT (email) DO NOTHING`,
-    [email, note, grant],
+    [email, note, grant, name],
   );
   done(fd, "students", `${email} added${grant ? " with 12 months of access" : ""}.`);
+}
+
+/** Sets or changes the name shown in the greeting. Only the first word is shown to other students. */
+export async function setStudentName(fd: FormData) {
+  await requireAdmin();
+  const email = emailOf(fd);
+  const name = String(fd.get("name") ?? "").trim().slice(0, 60);
+  await query("UPDATE students SET name = $2 WHERE email = $1", [email, name]);
+  done(fd, "students", name ? `Name for ${email} saved: ${name}.` : `Name for ${email} cleared.`);
 }
 
 /** Adds 12 months, counted from today or from the current expiry if that is later. */

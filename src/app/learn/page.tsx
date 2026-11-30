@@ -46,7 +46,7 @@ export default async function Dashboard() {
       ))}
       <section className="hero-card">
         <div className="hero-copy">
-          <p className="eyebrow">Welcome back</p>
+          <p className="eyebrow">{user.name ? `Welcome back, ${user.name}` : "Welcome back"}</p>
           <h1><span lang="bn">স্বাগতম</span></h1>
           <p className="hero-sub">
             {user.expiresAt && !user.isAdmin

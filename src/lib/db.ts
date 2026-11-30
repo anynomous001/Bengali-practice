@@ -104,6 +104,7 @@ const SCHEMA = `
     );
     ALTER TABLE orders ADD COLUMN IF NOT EXISTS ref_code text;
     ALTER TABLE students ADD COLUMN IF NOT EXISTS ref_code text;
+    ALTER TABLE students ADD COLUMN IF NOT EXISTS name text NOT NULL DEFAULT '';
     CREATE UNIQUE INDEX IF NOT EXISTS students_ref_code ON students (ref_code);
     CREATE TABLE IF NOT EXISTS referrals (
       referee_email text PRIMARY KEY,

@@ -1336,3 +1336,6 @@ span.cj-big { cursor:default; color:var(--seg, var(--primary)); }
 .pr-kind:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
 
 .g-sentence-en { display:block; margin-top:4px; color:var(--ink-2); font-size:1rem; font-style:normal; }
+
+.adm-name { margin-top: 4px; } .adm-name summary { cursor: pointer; color: var(--ink-2); font-size: .85rem; text-decoration: underline; }
+.adm-name-form { display: flex; gap: 6px; margin-top: 6px; } .adm-name-form input { min-width: 0; flex: 1; }

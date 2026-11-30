@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUser } from "@/lib/auth";
 import { query } from "@/lib/db";
-import { addStudent, grantTrial, grantYear, inviteSomeone, removeStudent, resolveFeedback, revokeAccess, setBuddies } from "./actions";
+import { addStudent, grantTrial, grantYear, inviteSomeone, removeStudent, resolveFeedback, revokeAccess, setBuddies, setStudentName } from "./actions";
 import Icon from "../learn/Icon";
 import Toast from "../Toast";
 import { loadTeacherView } from "@/lib/activity";
@@ -11,7 +11,7 @@ import { GOALS } from "@/data/paths";
 import { buddiesOn } from "@/lib/leaderboard";
 import { BUDDIES, BUDDY_MAX_REAL } from "@/data/buddies";
 
-type Row = { email: string; note: string; access_expires_at: Date | null; created_at: Date };
+type Row = { email: string; name: string; note: string; access_expires_at: Date | null; created_at: Date };
 const fmt = (d: Date) => d.toLocaleDateString("en-GB", { dateStyle: "medium" });
 const fmtDay = (d: string | null) => (d ? fmt(new Date(d + "T00:00:00Z")) : "Never");
 
@@ -31,7 +31,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   if (!user?.isAdmin) notFound();
   const tab: TabId = TABS.some((t) => t.id === tabParam) ? (tabParam as TabId) : "overview";
 
-  const students = await query<Row>("SELECT email, note, access_expires_at, created_at FROM students ORDER BY created_at DESC");
+  const students = await query<Row>("SELECT email, name, note, access_expires_at, created_at FROM students ORDER BY created_at DESC");
   const activity = new Map((await loadTeacherView()).map((a) => [a.email, a]));
   const orders = await query<{ email: string; amount: number; currency: string; payment_id: string; paid_at: Date }>(
     "SELECT email, amount, currency, payment_id, paid_at FROM orders WHERE status = 'paid' ORDER BY paid_at DESC LIMIT 50",
@@ -141,6 +141,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <form action={addStudent} className="adm-card stack">
               <h2>Add a student</h2>
               <input name="email" type="email" required placeholder="student@example.com" aria-label="Student email" />
+              <input name="name" placeholder="Name (optional, e.g. Pritam Chakraborty)" maxLength={60} aria-label="Student name" />
               <input name="note" placeholder="Note (optional, e.g. paid via PayPal)" maxLength={200} aria-label="Note" />
               <label className="adm-check"><input type="checkbox" name="grant" defaultChecked /> Give 12 months of access from today</label>
               <button className="btn">Add student</button>
@@ -173,7 +174,17 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 const active = isActive(s);
                 return (
                   <div key={s.email} className="adm-tr" role="row">
-                    <span role="cell" className="adm-who"><b>{s.email}</b>{s.note && <small className="muted">{s.note}</small>}</span>
+                    <span role="cell" className="adm-who">
+                      <b>{s.name || s.email}</b>{s.name && <small className="muted">{s.email}</small>}{s.note && <small className="muted">{s.note}</small>}
+                      <details className="adm-name">
+                        <summary>{s.name ? "Change name" : "Add name"}</summary>
+                        <form action={setStudentName} className="adm-name-form">
+                          <input type="hidden" name="tab" value="students" /><input type="hidden" name="email" value={s.email} />
+                          <input name="name" defaultValue={s.name} placeholder="Name" maxLength={60} aria-label={`Name for ${s.email}`} />
+                          <button className="btn small">Save</button>
+                        </form>
+                      </details>
+                    </span>
                     <span role="cell"><span className={"chip " + (active ? "ok" : "bad")}>{active ? `Until ${fmt(s.access_expires_at!)}` : s.access_expires_at ? `Expired ${fmt(s.access_expires_at)}` : "No access"}</span></span>
                     <span role="cell" className="adm-prac">
                       <span><b>{a?.current ?? 0}</b>-day streak · {a?.weekPoints ?? 0} pts this week</span>

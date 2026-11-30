@@ -19,8 +19,8 @@ export default function SettingsForm({ settings }: { settings: S }) {
           ))}
         </div>
       </fieldset>
-      <label className="field">Display name on the class board
-        <input name="name" defaultValue={settings.name ?? ""} maxLength={24} placeholder="Leave empty to appear as “Student”" autoComplete="nickname" />
+      <label className="field">Name on the class board (only your first name is shown)
+        <input name="name" defaultValue={settings.name ?? ""} maxLength={24} placeholder="Leave empty to use the name your teacher gave you" autoComplete="nickname" />
       </label>
       <label className="check"><input type="checkbox" name="showBoard" defaultChecked={settings.showBoard} /> Show me on the class leaderboard</label>
       <label className="check"><input type="checkbox" name="remind" defaultChecked={settings.remind} /> Email me a reminder in the evening if I have not practised yet</label>
