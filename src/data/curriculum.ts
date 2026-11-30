@@ -182,7 +182,7 @@ export const COURSES: Course[] = [
       "Translate both ways and test yourself in a timed exam",
     ],
     modules: [
-      { id: "foundations", title: "Foundations", blurb: "Who is speaking and who is spoken to, and the verb at the heart of the sentence.", lessons: [topic("purush"), topic("kriya")] },
+      { id: "foundations", title: "Foundations", blurb: "Who is speaking and who is spoken to, and the verb at the heart of the sentence.", lessons: [topic("purush"), topic("kriya"), topic("helper")] },
       { id: "tenses", title: "Tenses", blurb: "The nine tenses in depth: the big picture, present, past and future, verb tables, and ten practice rounds.", lessons: [
         topic("kal"), topic("tense-present"), topic("tense-past"), topic("tense-future"), topic("tense-tables"),
         ...WORKOUT.map((r, i): Lesson => ({ id: `grammar/w-${r.id}`, title: `Practice round ${i + 1}: ${r.title}`, blurb: r.mode === "check" ? `${r.items.length} items, checked for you` : `${r.items.length} items, write then check`, href: `/learn/grammar/workout/${r.id}`, kind: "Practice" })),

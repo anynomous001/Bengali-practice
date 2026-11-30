@@ -46,3 +46,16 @@ test("questions that came with a lesson are 'Mixed review'; a lesson without a b
   const own = drawRound(questionBank(kriya.exercises, kriya.pool), [], 10, seeded(3));
   assert.equal(own.length, 10);
 });
+
+test("helper verbs lesson: base questions and a bank in several kinds, all with reasons for wrong options", () => {
+  const h = GRAMMAR.find((t) => t.id === "helper")!;
+  assert.ok(h.exercises.length >= 20 && (h.pool?.length ?? 0) >= 100);
+  assert.ok(kinds(questionBank(h.exercises, h.pool)).length >= 10);
+  for (const q of h.pool!) {
+    assert.equal(q.wrong?.length, q.options.length, q.q);
+    q.options.forEach((_, i) => { if (i !== q.answer) assert.ok(q.wrong![i].length > 10, `${q.q} option ${i}`); });
+  }
+  for (const q of h.exercises) if (q.wrong) q.options.forEach((_, i) => { if (i !== q.answer) assert.ok(q.wrong![i].length > 5, `${q.q} option ${i}`); });
+  const r = drawRound(questionBank(h.exercises, h.pool), [], 15, seeded(5));
+  assert.equal(r.length, 15);
+});

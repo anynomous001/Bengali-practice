@@ -62,6 +62,7 @@ for key, (bn, ro, en, stem, sro) in {
     "thaka": ("থাকা", "thaka", "to stay / live", "থাক", "thak"), "bosha": ("বসা", "bosha", "to sit", "বস", "bosh"),
     "khela": ("খেলা", "khela", "to play", "খেল", "khel"), "hata": ("হাঁটা", "hata", "to walk", "হাঁট", "hat"),
     "dhora": ("ধরা", "dhora", "to hold / catch", "ধর", "dhor"), "rakha": ("রাখা", "rakha", "to put / keep", "রাখ", "rakh"),
+    "phela": ("ফেলা", "phela", "to throw / finish off", "ফেল", "phel"),
 }.items():
     VERBS[key] = _reg(bn, ro, en, stem, sro)
 finalize_verbs()

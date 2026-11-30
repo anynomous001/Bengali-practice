@@ -11656,6 +11656,6963 @@
   ]
  },
  {
+  "id": "helper",
+  "title": [
+   "সাহায্যকারী ক্রিয়া",
+   "Shahajjokari kriya",
+   "Helper verbs"
+  ],
+  "blurb": "Bengali has no little words like 'can' or 'want to'. It adds a second verb instead: পারা (can), পাওয়া (can see or hear), চাওয়া (want to), হবে (have to), and the -এ helpers নেওয়া, দেওয়া, যাওয়া, পড়া and ফেলা. How they work, how they change, how to make them negative, and practice.",
+  "sections": [
+   {
+    "id": "what",
+    "title": "What is a helper verb?",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Sometimes Bengali uses two verbs together. The main verb says what the action is (hear, do, eat, go). The helper verb adds an extra idea: can, want to, have to, for someone, completely. English does the same with little words like 'can', 'want to' and 'have to'. Bengali has no such little words, so it adds a second verb."
+     },
+     {
+      "t": "table",
+      "title": "English words become a second verb",
+      "head": [
+       "English",
+       "Bengali",
+       "Main verb + helper"
+      ],
+      "rows": [
+       [
+        "I can speak",
+        {
+         "bn": "আমি বলতে পারি",
+         "ro": "ami bolte pari"
+        },
+        "বলতে + পারি (bolte + pari)"
+       ],
+       [
+        "I want to go",
+        {
+         "bn": "আমি যেতে চাই",
+         "ro": "ami jete chai"
+        },
+        "যেতে + চাই (jete + chai)"
+       ],
+       [
+        "I have to buy",
+        {
+         "bn": "আমাকে কিনতে হবে",
+         "ro": "amake kinte hobe"
+        },
+        "কিনতে + হবে (kinte + hobe)"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "text": "Compare: আমি বলি (ami boli) means 'I speak'. আমি বলতে পারি (ami bolte pari) means 'I can speak'. The first verb carries the meaning; the second one carries the extra idea."
+     },
+     {
+      "t": "h",
+      "text": "Two patterns"
+     },
+     {
+      "t": "p",
+      "text": "There are two ways to join a helper to a main verb. The difference is the ending of the main verb."
+     },
+     {
+      "t": "table",
+      "title": "The two patterns",
+      "head": [
+       "",
+       "Pattern 1",
+       "Pattern 2"
+      ],
+      "rows": [
+       [
+        "Main verb takes",
+        {
+         "bn": "-তে (to …)",
+         "ro": "-te"
+        },
+        {
+         "bn": "-এ (having …)",
+         "ro": "-e"
+        }
+       ],
+       [
+        "Example",
+        {
+         "bn": "বলতে পারি",
+         "ro": "bolte pari"
+        },
+        {
+         "bn": "খেয়ে নাও",
+         "ro": "kheye nao"
+        }
+       ],
+       [
+        "Helpers",
+        "পারা, পাওয়া, চাওয়া, হবে / হয়, শুরু করা, থাকা, দেওয়া, লাগা",
+        "নেওয়া, দেওয়া, যাওয়া, পড়া, ফেলা"
+       ],
+       [
+        "What the helper adds",
+        "an idea: can, want to, have to, start, keep on, let",
+        "a feeling: for yourself, for someone, change, sudden, completely"
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "The two forms of the main verb"
+     },
+     {
+      "t": "table",
+      "title": "Main verbs in their -তে and -এ forms",
+      "head": [
+       "Main verb",
+       "-তে form (to …)",
+       "-এ form (having …)"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "বলা (say, speak)",
+         "ro": "bola"
+        },
+        {
+         "bn": "বলতে",
+         "ro": "bolte"
+        },
+        {
+         "bn": "বলে",
+         "ro": "bole"
+        }
+       ],
+       [
+        {
+         "bn": "করা (do)",
+         "ro": "kora"
+        },
+        {
+         "bn": "করতে",
+         "ro": "korte"
+        },
+        {
+         "bn": "করে",
+         "ro": "kore"
+        }
+       ],
+       [
+        {
+         "bn": "খাওয়া (eat)",
+         "ro": "khaoya"
+        },
+        {
+         "bn": "খেতে",
+         "ro": "khete"
+        },
+        {
+         "bn": "খেয়ে",
+         "ro": "kheye"
+        }
+       ],
+       [
+        {
+         "bn": "যাওয়া (go)",
+         "ro": "jaoya"
+        },
+        {
+         "bn": "যেতে",
+         "ro": "jete"
+        },
+        {
+         "bn": "গিয়ে",
+         "ro": "giye"
+        }
+       ],
+       [
+        {
+         "bn": "দেখা (see, watch)",
+         "ro": "dekha"
+        },
+        {
+         "bn": "দেখতে",
+         "ro": "dekhte"
+        },
+        {
+         "bn": "দেখে",
+         "ro": "dekhe"
+        }
+       ],
+       [
+        {
+         "bn": "শোনা (hear, listen)",
+         "ro": "shona"
+        },
+        {
+         "bn": "শুনতে",
+         "ro": "shunte"
+        },
+        {
+         "bn": "শুনে",
+         "ro": "shune"
+        }
+       ],
+       [
+        {
+         "bn": "আসা (come)",
+         "ro": "asha"
+        },
+        {
+         "bn": "আসতে",
+         "ro": "aste"
+        },
+        {
+         "bn": "এসে",
+         "ro": "eshe"
+        }
+       ],
+       [
+        {
+         "bn": "লেখা (write)",
+         "ro": "lekha"
+        },
+        {
+         "bn": "লিখতে",
+         "ro": "likhte"
+        },
+        {
+         "bn": "লিখে",
+         "ro": "likhe"
+        }
+       ],
+       [
+        {
+         "bn": "পড়া (read)",
+         "ro": "pora"
+        },
+        {
+         "bn": "পড়তে",
+         "ro": "porte"
+        },
+        {
+         "bn": "পড়ে",
+         "ro": "pore"
+        }
+       ],
+       [
+        {
+         "bn": "বোঝা (understand)",
+         "ro": "bojha"
+        },
+        {
+         "bn": "বুঝতে",
+         "ro": "bujhte"
+        },
+        {
+         "bn": "বুঝে",
+         "ro": "bujhe"
+        }
+       ],
+       [
+        {
+         "bn": "কেনা (buy)",
+         "ro": "kena"
+        },
+        {
+         "bn": "কিনতে",
+         "ro": "kinte"
+        },
+        {
+         "bn": "কিনে",
+         "ro": "kine"
+        }
+       ],
+       [
+        {
+         "bn": "ঘোরা (look around, roam)",
+         "ro": "ghora"
+        },
+        {
+         "bn": "ঘুরতে",
+         "ro": "ghurte"
+        },
+        {
+         "bn": "ঘুরে",
+         "ro": "ghure"
+        }
+       ],
+       [
+        {
+         "bn": "চালানো (drive)",
+         "ro": "chalano"
+        },
+        {
+         "bn": "চালাতে",
+         "ro": "chalate"
+        },
+        {
+         "bn": "চালিয়ে",
+         "ro": "chaliye"
+        }
+       ],
+       [
+        {
+         "bn": "ভোলা (forget)",
+         "ro": "bhola"
+        },
+        {
+         "bn": "ভুলতে",
+         "ro": "bhulte"
+        },
+        {
+         "bn": "ভুলে",
+         "ro": "bhule"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "text": "You have already used some of these: আমি একটু একটু বাংলা পারি, শুনতে পাচ্ছেন?, আমাকে কিনতে হবে, দিতে পারো."
+     }
+    ]
+   },
+   {
+    "id": "rule",
+    "title": "The most important rule",
+    "blocks": [
+     {
+      "t": "rule",
+      "title": "The main verb never changes. Only the helper changes.",
+      "text": "The main verb stays in the same form for every person and tense. The helper takes the person ending and the tense, just like any other verb. Everything you learned about verb endings applies to the helper.",
+      "items": [
+       [
+        "আমি বলতে পারি।",
+        "ami bolte pari.",
+        "I can speak."
+       ],
+       [
+        "তুমি বলতে পারো।",
+        "tumi bolte paro.",
+        "You can speak."
+       ],
+       [
+        "সে বলতে পারে।",
+        "she bolte pare.",
+        "He / she can speak."
+       ]
+      ]
+     },
+     {
+      "t": "table",
+      "title": "One main verb, five helpers",
+      "head": [
+       "Person",
+       "Main verb (stays the same)",
+       "Helper (changes)",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আমি",
+         "ro": "ami",
+         "en": "I / we"
+        },
+        {
+         "bn": "বলতে",
+         "ro": "bolte"
+        },
+        {
+         "bn": "পারি",
+         "ro": "pari"
+        },
+        "I can speak"
+       ],
+       [
+        {
+         "bn": "তুই",
+         "ro": "tui",
+         "en": "you (very familiar)"
+        },
+        {
+         "bn": "বলতে",
+         "ro": "bolte"
+        },
+        {
+         "bn": "পারিস",
+         "ro": "paris"
+        },
+        "you can speak (very familiar)"
+       ],
+       [
+        {
+         "bn": "তুমি",
+         "ro": "tumi",
+         "en": "you (familiar)"
+        },
+        {
+         "bn": "বলতে",
+         "ro": "bolte"
+        },
+        {
+         "bn": "পারো",
+         "ro": "paro"
+        },
+        "you can speak"
+       ],
+       [
+        {
+         "bn": "আপনি / তিনি",
+         "ro": "apni / tini",
+         "en": "you / he, she (respectful)"
+        },
+        {
+         "bn": "বলতে",
+         "ro": "bolte"
+        },
+        {
+         "bn": "পারেন",
+         "ro": "paren"
+        },
+        "you / Ma can speak (respectful)"
+       ],
+       [
+        {
+         "bn": "সে",
+         "ro": "she",
+         "en": "he / she / they"
+        },
+        {
+         "bn": "বলতে",
+         "ro": "bolte"
+        },
+        {
+         "bn": "পারে",
+         "ro": "pare"
+        },
+        "he / she can speak"
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "The helper changes for tense, too"
+     },
+     {
+      "t": "table",
+      "title": "Tenses of the helper",
+      "head": [
+       "",
+       "Bengali",
+       "Romanized",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        "now",
+        {
+         "bn": "আমি বলতে পারি",
+         "ro": "ami bolte pari"
+        },
+        "",
+        "I can speak"
+       ],
+       [
+        "right now",
+        {
+         "bn": "আমি বলতে পারছি",
+         "ro": "ami bolte parchhi"
+        },
+        "",
+        "I am able to speak (now)"
+       ],
+       [
+        "past",
+        {
+         "bn": "আমি বলতে পারলাম",
+         "ro": "ami bolte parlam"
+        },
+        "",
+        "I could speak"
+       ],
+       [
+        "future",
+        {
+         "bn": "আমি বলতে পারব",
+         "ro": "ami bolte parbo"
+        },
+        "",
+        "I will be able to speak"
+       ],
+       [
+        "negative",
+        {
+         "bn": "আমি বলতে পারি না",
+         "ro": "ami bolte pari na"
+        },
+        "",
+        "I can't speak"
+       ]
+      ]
+     },
+     {
+      "t": "list",
+      "title": "Building a sentence",
+      "ordered": true,
+      "items": [
+       "Find the main verb and put it in its -তে form (or -এ form for pattern 2).",
+       "Choose the helper that carries the idea you want.",
+       "Give the helper the ending for the person and tense. Do not change the main verb.",
+       "For the negative, put না after the helper."
+      ]
+     },
+     {
+      "t": "mistakes",
+      "title": "The helper agrees with the person",
+      "items": [
+       [
+        "তুমি বলতে পারি।",
+        "tumi bolte pari.",
+        "তুমি বলতে পারো।",
+        "tumi bolte paro.",
+        "The helper takes the ending of the person: তুমি takes পারো, not পারি."
+       ],
+       [
+        "আমি বলে পারি।",
+        "ami bole pari.",
+        "আমি বলতে পারি।",
+        "ami bolte pari.",
+        "পারা is pattern 1: the main verb takes -তে (বলতে), not -এ (বলে)."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "para",
+    "title": "পারা: can, be able to",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "পারা (para) means 'can' or 'be able to'. It is for skills and ability: speak, cook, drive, read. The main verb takes -তে."
+     },
+     {
+      "t": "table",
+      "title": "পারা in every person",
+      "head": [
+       "Person",
+       "now (present)",
+       "right now (-ছ-)",
+       "will (future)",
+       "could (past)"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আমি",
+         "ro": "ami",
+         "en": "I / we"
+        },
+        {
+         "bn": "পারি",
+         "ro": "pari"
+        },
+        {
+         "bn": "পারছি",
+         "ro": "parchhi"
+        },
+        {
+         "bn": "পারব",
+         "ro": "parbo"
+        },
+        {
+         "bn": "পারলাম",
+         "ro": "parlam"
+        }
+       ],
+       [
+        {
+         "bn": "তুই",
+         "ro": "tui",
+         "en": "you (very familiar)"
+        },
+        {
+         "bn": "পারিস",
+         "ro": "paris"
+        },
+        {
+         "bn": "পারছিস",
+         "ro": "parchhis"
+        },
+        {
+         "bn": "পারবি",
+         "ro": "parbi"
+        },
+        {
+         "bn": "পারলি",
+         "ro": "parli"
+        }
+       ],
+       [
+        {
+         "bn": "তুমি",
+         "ro": "tumi",
+         "en": "you (familiar)"
+        },
+        {
+         "bn": "পারো",
+         "ro": "paro"
+        },
+        {
+         "bn": "পারছ",
+         "ro": "parchho"
+        },
+        {
+         "bn": "পারবে",
+         "ro": "parbe"
+        },
+        {
+         "bn": "পারলে",
+         "ro": "parle"
+        }
+       ],
+       [
+        {
+         "bn": "আপনি / তিনি",
+         "ro": "apni / tini",
+         "en": "you / he, she (respectful)"
+        },
+        {
+         "bn": "পারেন",
+         "ro": "paren"
+        },
+        {
+         "bn": "পারছেন",
+         "ro": "parchhen"
+        },
+        {
+         "bn": "পারবেন",
+         "ro": "parben"
+        },
+        {
+         "bn": "পারলেন",
+         "ro": "parlen"
+        }
+       ],
+       [
+        {
+         "bn": "সে",
+         "ro": "she",
+         "en": "he / she / they"
+        },
+        {
+         "bn": "পারে",
+         "ro": "pare"
+        },
+        {
+         "bn": "পারছে",
+         "ro": "parchhe"
+        },
+        {
+         "bn": "পারবে",
+         "ro": "parbe"
+        },
+        {
+         "bn": "পারল",
+         "ro": "parlo"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Examples"
+     },
+     {
+      "t": "ex",
+      "title": "Can, and could",
+      "items": [
+       [
+        "আমি বাংলা বলতে পারি।",
+        "ami bangla bolte pari.",
+        "I can speak Bengali."
+       ],
+       [
+        "আপনি এখানে আসতে পারেন।",
+        "apni ekhane aste paren.",
+        "You can come here."
+       ],
+       [
+        "তুমি গাড়ি চালাতে পারো।",
+        "tumi gari chalate paro.",
+        "You can drive a car."
+       ],
+       [
+        "সে বই পড়তে পারে।",
+        "she boi porte pare.",
+        "He / she can read a book."
+       ],
+       [
+        "আমি বুঝতে পারলাম না।",
+        "ami bujhte parlam na.",
+        "I could not understand."
+       ],
+       [
+        "আমি আর খেতে পারব না!",
+        "ami ar khete parbo na!",
+        "I can't eat any more!"
+       ],
+       [
+        "আপনি একটু সাহায্য করতে পারেন?",
+        "apni ektu shahajyo korte paren?",
+        "Can you help a little?"
+       ],
+       [
+        "আমি কি যেতে পারি?",
+        "ami ki jete pari?",
+        "May I go?"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "text": "'May I …?' is also আমি কি … পারি?: 'Can I go?' asks both for ability and for permission."
+     },
+     {
+      "t": "h",
+      "text": "Questions"
+     },
+     {
+      "t": "ex",
+      "title": "Can you …?",
+      "items": [
+       [
+        "তুমি ভাত খেতে পারো?",
+        "tumi bhat khete paro?",
+        "Can you eat rice?"
+       ],
+       [
+        "আপনি চিঠি লিখতে পারেন?",
+        "apni chithi likhte paren?",
+        "Can you write a letter?"
+       ],
+       [
+        "তুমি বাজারে যেতে পারো?",
+        "tumi bajare jete paro?",
+        "Can you go to the market?"
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Many verbs with পারি"
+     },
+     {
+      "t": "table",
+      "title": "One helper, twelve jobs",
+      "head": [
+       "Main verb (-তে)",
+       "I can …",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "বলতে",
+         "ro": "bolte"
+        },
+        {
+         "bn": "আমি বাংলা বলতে পারি।",
+         "ro": "ami bangla bolte pari."
+        },
+        "I can speak Bengali."
+       ],
+       [
+        {
+         "bn": "খেতে",
+         "ro": "khete"
+        },
+        {
+         "bn": "আমি ভাত খেতে পারি।",
+         "ro": "ami bhat khete pari."
+        },
+        "I can eat rice."
+       ],
+       [
+        {
+         "bn": "পড়তে",
+         "ro": "porte"
+        },
+        {
+         "bn": "আমি বই পড়তে পারি।",
+         "ro": "ami boi porte pari."
+        },
+        "I can read a book."
+       ],
+       [
+        {
+         "bn": "লিখতে",
+         "ro": "likhte"
+        },
+        {
+         "bn": "আমি চিঠি লিখতে পারি।",
+         "ro": "ami chithi likhte pari."
+        },
+        "I can write a letter."
+       ],
+       [
+        {
+         "bn": "দেখতে",
+         "ro": "dekhte"
+        },
+        {
+         "bn": "আমি ছবি দেখতে পারি।",
+         "ro": "ami chhobi dekhte pari."
+        },
+        "I can watch a film."
+       ],
+       [
+        {
+         "bn": "শুনতে",
+         "ro": "shunte"
+        },
+        {
+         "bn": "আমি গান শুনতে পারি।",
+         "ro": "ami gan shunte pari."
+        },
+        "I can listen to a song."
+       ],
+       [
+        {
+         "bn": "যেতে",
+         "ro": "jete"
+        },
+        {
+         "bn": "আমি বাজারে যেতে পারি।",
+         "ro": "ami bajare jete pari."
+        },
+        "I can go to the market."
+       ],
+       [
+        {
+         "bn": "আসতে",
+         "ro": "aste"
+        },
+        {
+         "bn": "আমি এখানে আসতে পারি।",
+         "ro": "ami ekhane aste pari."
+        },
+        "I can come here."
+       ],
+       [
+        {
+         "bn": "কিনতে",
+         "ro": "kinte"
+        },
+        {
+         "bn": "আমি বই কিনতে পারি।",
+         "ro": "ami boi kinte pari."
+        },
+        "I can buy a book."
+       ],
+       [
+        {
+         "bn": "চালাতে",
+         "ro": "chalate"
+        },
+        {
+         "bn": "আমি গাড়ি চালাতে পারি।",
+         "ro": "ami gari chalate pari."
+        },
+        "I can drive a car."
+       ],
+       [
+        {
+         "bn": "ঘুরতে",
+         "ro": "ghurte"
+        },
+        {
+         "bn": "আমি আগরতলা ঘুরতে পারি।",
+         "ro": "ami agartala ghurte pari."
+        },
+        "I can look around Agartala."
+       ],
+       [
+        {
+         "bn": "করতে",
+         "ro": "korte"
+        },
+        {
+         "bn": "আমি কাজ করতে পারি।",
+         "ro": "ami kaj korte pari."
+        },
+        "I can do the work."
+       ]
+      ]
+     },
+     {
+      "t": "mistakes",
+      "title": "Ability or sense?",
+      "items": [
+       [
+        "আমি দেখতে পারি।",
+        "ami dekhte pari.",
+        "আমি দেখতে পাচ্ছি।",
+        "ami dekhte pachchhi.",
+        "For seeing and hearing right now, use পাওয়া, not পারা (see the next section)."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "paoa",
+    "title": "পাওয়া: can see, can hear",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "For the senses, Bengali uses পাওয়া (paoa), not পারা. It means 'I am able to hear or see it', as if the sound or the sight 'reaches' you. It is mostly used in the present continuous (পাচ্ছি) because it is about what you can hear or see right now."
+     },
+     {
+      "t": "table",
+      "title": "Can hear, can see",
+      "head": [
+       "Bengali",
+       "Romanized",
+       "English"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "শুনতে পাচ্ছেন?",
+         "ro": "shunte pachchhen?"
+        },
+        "shunte pachchhen?",
+        "Can you hear me? (on the phone)"
+       ],
+       [
+        {
+         "bn": "আমি শুনতে পাচ্ছি না।",
+         "ro": "ami shunte pachchhi na."
+        },
+        "ami shunte pachchhi na.",
+        "I can't hear you."
+       ],
+       [
+        {
+         "bn": "আমি দেখতে পাচ্ছি।",
+         "ro": "ami dekhte pachchhi."
+        },
+        "ami dekhte pachchhi.",
+        "I can see it."
+       ],
+       [
+        {
+         "bn": "পাহাড়টা দেখতে পাচ্ছ?",
+         "ro": "pahar-ta dekhte pachchho?"
+        },
+        "pahar-ta dekhte pachchho?",
+        "Can you see the hill?"
+       ]
+      ]
+     },
+     {
+      "t": "table",
+      "title": "পাওয়া in every person",
+      "head": [
+       "Person",
+       "now (present)",
+       "right now (-ছ-)",
+       "will (future)",
+       "could (past)"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আমি",
+         "ro": "ami",
+         "en": "I / we"
+        },
+        {
+         "bn": "পাই",
+         "ro": "pai"
+        },
+        {
+         "bn": "পাচ্ছি",
+         "ro": "pachchhi"
+        },
+        {
+         "bn": "পাব",
+         "ro": "pabo"
+        },
+        {
+         "bn": "পেলাম",
+         "ro": "pelam"
+        }
+       ],
+       [
+        {
+         "bn": "তুই",
+         "ro": "tui",
+         "en": "you (very familiar)"
+        },
+        {
+         "bn": "পাস",
+         "ro": "pas"
+        },
+        {
+         "bn": "পাচ্ছিস",
+         "ro": "pachchhis"
+        },
+        {
+         "bn": "পাবি",
+         "ro": "pabi"
+        },
+        {
+         "bn": "পেলি",
+         "ro": "peli"
+        }
+       ],
+       [
+        {
+         "bn": "তুমি",
+         "ro": "tumi",
+         "en": "you (familiar)"
+        },
+        {
+         "bn": "পাও",
+         "ro": "pao"
+        },
+        {
+         "bn": "পাচ্ছ",
+         "ro": "pachchho"
+        },
+        {
+         "bn": "পাবে",
+         "ro": "pabe"
+        },
+        {
+         "bn": "পেলে",
+         "ro": "pele"
+        }
+       ],
+       [
+        {
+         "bn": "আপনি / তিনি",
+         "ro": "apni / tini",
+         "en": "you / he, she (respectful)"
+        },
+        {
+         "bn": "পান",
+         "ro": "pan"
+        },
+        {
+         "bn": "পাচ্ছেন",
+         "ro": "pachchhen"
+        },
+        {
+         "bn": "পাবেন",
+         "ro": "paben"
+        },
+        {
+         "bn": "পেলেন",
+         "ro": "pelen"
+        }
+       ],
+       [
+        {
+         "bn": "সে",
+         "ro": "she",
+         "en": "he / she / they"
+        },
+        {
+         "bn": "পায়",
+         "ro": "pay"
+        },
+        {
+         "bn": "পাচ্ছে",
+         "ro": "pachchhe"
+        },
+        {
+         "bn": "পাবে",
+         "ro": "pabe"
+        },
+        {
+         "bn": "পেল",
+         "ro": "pelo"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "list",
+      "title": "Tip: পারা or পাওয়া?",
+      "ordered": false,
+      "items": [
+       "পারা is for skills and ability: speak, cook, drive.",
+       "পাওয়া is for what you can hear or see right now.",
+       "Use the present continuous with পাওয়া: শুনতে পাচ্ছি, দেখতে পাচ্ছি."
+      ]
+     },
+     {
+      "t": "ex",
+      "title": "More examples",
+      "items": [
+       [
+        "আমি কিছু দেখতে পাচ্ছি না।",
+        "ami kichhu dekhte pachchhi na.",
+        "I can't see anything."
+       ],
+       [
+        "মা, শুনতে পাচ্ছেন?",
+        "ma, shunte pachchhen?",
+        "Ma, can you hear me?"
+       ],
+       [
+        "তুমি গান শুনতে পাচ্ছ?",
+        "tumi gan shunte pachchho?",
+        "Can you hear the song?"
+       ],
+       [
+        "সে কিছুই শুনতে পাচ্ছে না।",
+        "she kichhui shunte pachchhe na.",
+        "He / she can't hear a thing."
+       ]
+      ]
+     },
+     {
+      "t": "mistakes",
+      "title": "Senses use পাওয়া",
+      "items": [
+       [
+        "আমি শুনতে পারি না।",
+        "ami shunte pari na.",
+        "আমি শুনতে পাচ্ছি না।",
+        "ami shunte pachchhi na.",
+        "'I can't hear you (right now)' uses পাওয়া in the continuous. পারি না would mean 'I am unable to listen' as a skill."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "chaoa",
+    "title": "চাওয়া: want to",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "চাওয়া (chaoa) means 'want'. With a main verb in its -তে form it means 'want to do something'. The main verb stays the same; চাওয়া takes the person ending."
+     },
+     {
+      "t": "table",
+      "title": "চাওয়া in every person",
+      "head": [
+       "Person",
+       "now (present)",
+       "right now (-ছ-)",
+       "will (future)"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আমি",
+         "ro": "ami",
+         "en": "I / we"
+        },
+        {
+         "bn": "চাই",
+         "ro": "chai"
+        },
+        {
+         "bn": "চাইছি",
+         "ro": "chaichhi"
+        },
+        {
+         "bn": "চাইব",
+         "ro": "chaibo"
+        }
+       ],
+       [
+        {
+         "bn": "তুই",
+         "ro": "tui",
+         "en": "you (very familiar)"
+        },
+        {
+         "bn": "চাস",
+         "ro": "chas"
+        },
+        {
+         "bn": "চাইছিস",
+         "ro": "chaichhis"
+        },
+        {
+         "bn": "চাইবি",
+         "ro": "chaibi"
+        }
+       ],
+       [
+        {
+         "bn": "তুমি",
+         "ro": "tumi",
+         "en": "you (familiar)"
+        },
+        {
+         "bn": "চাও",
+         "ro": "chao"
+        },
+        {
+         "bn": "চাইছ",
+         "ro": "chaichho"
+        },
+        {
+         "bn": "চাইবে",
+         "ro": "chaibe"
+        }
+       ],
+       [
+        {
+         "bn": "আপনি / তিনি",
+         "ro": "apni / tini",
+         "en": "you / he, she (respectful)"
+        },
+        {
+         "bn": "চান",
+         "ro": "chan"
+        },
+        {
+         "bn": "চাইছেন",
+         "ro": "chaichhen"
+        },
+        {
+         "bn": "চাইবেন",
+         "ro": "chaiben"
+        }
+       ],
+       [
+        {
+         "bn": "সে",
+         "ro": "she",
+         "en": "he / she / they"
+        },
+        {
+         "bn": "চায়",
+         "ro": "chay"
+        },
+        {
+         "bn": "চাইছে",
+         "ro": "chaichhe"
+        },
+        {
+         "bn": "চাইবে",
+         "ro": "chaibe"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Examples"
+     },
+     {
+      "t": "ex",
+      "title": "Want to",
+      "items": [
+       [
+        "আমি আগরতলা ঘুরতে চাই।",
+        "ami agartala ghurte chai.",
+        "I want to look around Agartala."
+       ],
+       [
+        "সে চিঠি লিখতে চায়।",
+        "she chithi likhte chay.",
+        "He / she want(s) to write a letter."
+       ],
+       [
+        "আমি ভাত খেতে চাই।",
+        "ami bhat khete chai.",
+        "I want to eat rice."
+       ],
+       [
+        "আপনি বাজারে যেতে চান।",
+        "apni bajare jete chan.",
+        "You want to go to the market."
+       ],
+       [
+        "মা তোমার সাথে কথা বলতে চান।",
+        "ma tomar shathe kotha bolte chan.",
+        "Ma wants to talk with you."
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Not wanting"
+     },
+     {
+      "t": "ex",
+      "title": "Put না after the helper",
+      "items": [
+       [
+        "আমি ভাত খেতে চাই না।",
+        "ami bhat khete chai na.",
+        "I do not want to eat rice."
+       ],
+       [
+        "তুমি বাজারে যেতে চাও না।",
+        "tumi bajare jete chao na.",
+        "You do not want to go to the market."
+       ],
+       [
+        "সে বাংলা বলতে চায় না।",
+        "she bangla bolte chay na.",
+        "He / she does not want to speak Bengali."
+       ],
+       [
+        "আমি এখন খেতে চাই না।",
+        "ami ekhon khete chai na.",
+        "I don't want to eat now."
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Questions"
+     },
+     {
+      "t": "ex",
+      "title": "Do you want to …?",
+      "items": [
+       [
+        "তুমি গান শুনতে চাও?",
+        "tumi gan shunte chao?",
+        "Do you want to listen to a song?"
+       ],
+       [
+        "আপনি বই কিনতে চান?",
+        "apni boi kinte chan?",
+        "Do you want to buy a book?"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hobe",
+    "title": "হবে / হয়: have to, must",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "To say you 'have to' do something, Bengali uses the main verb in its -তে form with হবে (will have to) or হয় (always has to). This pattern is special: the person is in the -কে form (আমাকে, তোমাকে), not আমি or তুমি. The helper itself does not change for person: it is হবে or হয় for everybody."
+     },
+     {
+      "t": "table",
+      "title": "Who has to? The -কে form",
+      "head": [
+       "Person",
+       "-কে form",
+       "Example",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আমি",
+         "ro": "ami",
+         "en": "I / we"
+        },
+        {
+         "bn": "আমাকে",
+         "ro": "amake"
+        },
+        {
+         "bn": "আমাকে কাল যেতে হবে।",
+         "ro": "amake kal jete hobe."
+        },
+        "I have to go tomorrow"
+       ],
+       [
+        {
+         "bn": "তুই",
+         "ro": "tui",
+         "en": "you (very familiar)"
+        },
+        {
+         "bn": "তোকে",
+         "ro": "toke"
+        },
+        {
+         "bn": "তোকে কাল যেতে হবে।",
+         "ro": "toke kal jete hobe."
+        },
+        "you have to go tomorrow (very familiar)"
+       ],
+       [
+        {
+         "bn": "তুমি",
+         "ro": "tumi",
+         "en": "you (familiar)"
+        },
+        {
+         "bn": "তোমাকে",
+         "ro": "tomake"
+        },
+        {
+         "bn": "তোমাকে কাল যেতে হবে।",
+         "ro": "tomake kal jete hobe."
+        },
+        "you have to go tomorrow"
+       ],
+       [
+        {
+         "bn": "আপনি / তিনি",
+         "ro": "apni / tini",
+         "en": "you / he, she (respectful)"
+        },
+        {
+         "bn": "আপনাকে",
+         "ro": "apnake"
+        },
+        {
+         "bn": "আপনাকে কাল যেতে হবে।",
+         "ro": "apnake kal jete hobe."
+        },
+        "you have to go tomorrow (respectful)"
+       ],
+       [
+        {
+         "bn": "সে",
+         "ro": "she",
+         "en": "he / she / they"
+        },
+        {
+         "bn": "তাকে",
+         "ro": "take"
+        },
+        {
+         "bn": "তাকে কাল যেতে হবে।",
+         "ro": "take kal jete hobe."
+        },
+        "he / she has to go tomorrow"
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "হবে, হয় and the past"
+     },
+     {
+      "t": "table",
+      "title": "Three forms",
+      "head": [
+       "Helper",
+       "Use",
+       "Example",
+       "English"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "হবে",
+         "ro": "hobe"
+        },
+        "will have to, must (a one-time need)",
+        {
+         "bn": "আমাকে টিকিট কিনতে হবে।",
+         "ro": "amake tikit kinte hobe."
+        },
+        "I have to buy a ticket."
+       ],
+       [
+        {
+         "bn": "হয়",
+         "ro": "hoy"
+        },
+        "always has to (a regular need)",
+        {
+         "bn": "আমাকে রোজ অফিস যেতে হয়।",
+         "ro": "amake roj office jete hoy."
+        },
+        "I have to go to the office every day."
+       ],
+       [
+        {
+         "bn": "হয়েছিল",
+         "ro": "hoyechhilo"
+        },
+        "had to (past)",
+        {
+         "bn": "আমাকে কাল যেতে হয়েছিল।",
+         "ro": "amake kal jete hoyechhilo."
+        },
+        "I had to go yesterday."
+       ]
+      ]
+     },
+     {
+      "t": "ex",
+      "title": "Have to",
+      "items": [
+       [
+        "আমাকে টিকিট কিনতে হবে।",
+        "amake tikit kinte hobe.",
+        "I have to buy a ticket."
+       ],
+       [
+        "তোমাকে কাল যেতে হবে।",
+        "tomake kal jete hobe.",
+        "You have to go tomorrow."
+       ],
+       [
+        "আমাকে রোজ অফিস যেতে হয়।",
+        "amake roj office jete hoy.",
+        "I have to go to the office every day."
+       ],
+       [
+        "আপনাকে একটু অপেক্ষা করতে হবে।",
+        "apnake ektu opekkha korte hobe.",
+        "You will have to wait a little."
+       ],
+       [
+        "মাকে ওষুধ খেতে হবে।",
+        "make oshudh khete hobe.",
+        "Ma has to take the medicine."
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Not having to"
+     },
+     {
+      "t": "ex",
+      "title": "Put না after হবে",
+      "items": [
+       [
+        "আমাকে কাল যেতে হবে না।",
+        "amake kal jete hobe na.",
+        "I won't have to go tomorrow."
+       ],
+       [
+        "তোমাকে আসতে হবে না।",
+        "tomake aste hobe na.",
+        "You don't have to come."
+       ]
+      ]
+     },
+     {
+      "t": "mistakes",
+      "title": "Who has to?",
+      "items": [
+       [
+        "আমি কাল যেতে হবে।",
+        "ami kal jete hobe.",
+        "আমাকে কাল যেতে হবে।",
+        "amake kal jete hobe.",
+        "With হবে, the person takes the -কে form: আমাকে, not আমি."
+       ],
+       [
+        "আমাকে কাল যেতে হব।",
+        "amake kal jete hobo.",
+        "আমাকে কাল যেতে হবে।",
+        "amake kal jete hobe.",
+        "The helper is always হবে here, for every person. It does not take the আমি ending."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "others",
+    "title": "More helpers you will hear (pattern 1)",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "These helpers also take the -তে form of the main verb. You will hear them all the time, so learn them as set phrases."
+     },
+     {
+      "t": "table",
+      "title": "Other pattern 1 helpers",
+      "head": [
+       "Helper",
+       "Meaning",
+       "Example",
+       "English"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "শুরু করা",
+         "ro": "shuru kora"
+        },
+        "start",
+        {
+         "bn": "আমি খেতে শুরু করলাম।",
+         "ro": "ami khete shuru korlam."
+        },
+        "I started eating."
+       ],
+       [
+        {
+         "bn": "থাকা",
+         "ro": "thaka"
+        },
+        "keep on",
+        {
+         "bn": "বলতে থাকো।",
+         "ro": "bolte thako."
+        },
+        "Keep talking."
+       ],
+       [
+        {
+         "bn": "দেওয়া",
+         "ro": "deoa"
+        },
+        "let",
+        {
+         "bn": "আমাকে যেতে দাও।",
+         "ro": "amake jete dao."
+        },
+        "Let me go."
+       ],
+       [
+        {
+         "bn": "লাগা",
+         "ro": "laga"
+        },
+        "feel (a taste, a liking)",
+        {
+         "bn": "খেতে ভালো লাগে।",
+         "ro": "khete bhalo lage."
+        },
+        "It tastes good."
+       ],
+       [
+        {
+         "bn": "ভালোবাসা",
+         "ro": "bhalobasha"
+        },
+        "love to",
+        {
+         "bn": "আমি মাছ খেতে ভালোবাসি।",
+         "ro": "ami machh khete bhalobashi."
+        },
+        "I love eating fish."
+       ]
+      ]
+     },
+     {
+      "t": "ex",
+      "title": "Start, keep, let, feel, love",
+      "items": [
+       [
+        "আমি খেতে শুরু করলাম।",
+        "ami khete shuru korlam.",
+        "I started eating."
+       ],
+       [
+        "বলতে থাকো।",
+        "bolte thako.",
+        "Keep talking."
+       ],
+       [
+        "আমাকে যেতে দাও।",
+        "amake jete dao.",
+        "Let me go."
+       ],
+       [
+        "খেতে ভালো লাগে।",
+        "khete bhalo lage.",
+        "It tastes good."
+       ],
+       [
+        "আমি মাছ খেতে ভালোবাসি।",
+        "ami machh khete bhalobashi.",
+        "I love eating fish."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pattern2",
+    "title": "Pattern 2: main verb + -এ + helper",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "In pattern 2 the main verb takes the -এ ending (খেয়ে, করে, বলে, দেখে, এসে), and the helper adds a feeling: done for yourself, done for someone, a change, something sudden, or 'all of it, completely'. This is what makes you sound natural."
+     },
+     {
+      "t": "table",
+      "title": "Five helpers that add a feeling",
+      "head": [
+       "Helper",
+       "What it adds",
+       "Example",
+       "English"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "নেওয়া",
+         "ro": "neoa"
+        },
+        "for yourself / finish it off",
+        {
+         "bn": "খেয়ে নাও",
+         "ro": "kheye nao"
+        },
+        "go ahead and eat"
+       ],
+       [
+        {
+         "bn": "নেওয়া",
+         "ro": "neoa"
+        },
+        "for yourself / finish it off",
+        {
+         "bn": "দেখে নিচ্ছি",
+         "ro": "dekhe nichchhi"
+        },
+        "I'm just checking"
+       ],
+       [
+        {
+         "bn": "দেওয়া",
+         "ro": "deoa"
+        },
+        "for someone else",
+        {
+         "bn": "করে দিচ্ছি",
+         "ro": "kore dichchhi"
+        },
+        "I'll do it for you"
+       ],
+       [
+        {
+         "bn": "দেওয়া",
+         "ro": "deoa"
+        },
+        "for someone else",
+        {
+         "bn": "বলে দাও",
+         "ro": "bole dao"
+        },
+        "tell them"
+       ],
+       [
+        {
+         "bn": "যাওয়া",
+         "ro": "jaoa"
+        },
+        "change / completely",
+        {
+         "bn": "ভুলে গেছি",
+         "ro": "bhule gechhi"
+        },
+        "I've forgotten"
+       ],
+       [
+        {
+         "bn": "যাওয়া",
+         "ro": "jaoa"
+        },
+        "change / completely",
+        {
+         "bn": "পেট ভরে গেছে",
+         "ro": "pet bhore gechhe"
+        },
+        "I'm full"
+       ],
+       [
+        {
+         "bn": "পড়া",
+         "ro": "poa"
+        },
+        "suddenly / just now",
+        {
+         "bn": "এসে পড়েছি",
+         "ro": "eshe porechhi"
+        },
+        "we've arrived!"
+       ],
+       [
+        {
+         "bn": "ফেলা",
+         "ro": "phela"
+        },
+        "completely / done",
+        {
+         "bn": "খেয়ে ফেলেছি",
+         "ro": "kheye phelechhi"
+        },
+        "I've eaten it all up"
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Why use them?"
+     },
+     {
+      "t": "p",
+      "text": "আমি খেলাম and আমি খেয়ে ফেললাম can both be translated 'I ate', but the second adds 'all of it, done'. A mother says খেয়ে নাও! instead of just খাও! because it sounds warmer and more natural. These helpers make you sound like a native speaker rather than a textbook."
+     },
+     {
+      "t": "h",
+      "text": "Look at the pairs"
+     },
+     {
+      "t": "table",
+      "title": "Plain and natural",
+      "head": [
+       "Plain",
+       "With a helper",
+       "The helper adds"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "খাও",
+         "ro": "khao"
+        },
+        {
+         "bn": "খেয়ে নাও",
+         "ro": "kheye nao"
+        },
+        "warm, 'go ahead'"
+       ],
+       [
+        {
+         "bn": "বলো",
+         "ro": "bolo"
+        },
+        {
+         "bn": "বলে দাও",
+         "ro": "bole dao"
+        },
+        "do it for someone: tell them for me"
+       ],
+       [
+        {
+         "bn": "ভুলেছি",
+         "ro": "bhulechhi"
+        },
+        {
+         "bn": "ভুলে গেছি",
+         "ro": "bhule gechhi"
+        },
+        "it has changed: gone from my mind"
+       ],
+       [
+        {
+         "bn": "খেয়েছি",
+         "ro": "kheyechhi"
+        },
+        {
+         "bn": "খেয়ে ফেলেছি",
+         "ro": "kheye phelechhi"
+        },
+        "all of it, completely"
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "The helper takes the person and tense"
+     },
+     {
+      "t": "table",
+      "title": "The main verb stays; the helper changes",
+      "head": [
+       "Person",
+       "খেয়ে + নেওয়া",
+       "করে + দেওয়া",
+       "খেয়ে + ফেলা"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আমি",
+         "ro": "ami",
+         "en": "I / we"
+        },
+        {
+         "bn": "খেয়ে নিচ্ছি",
+         "ro": "kheye nichchhi"
+        },
+        {
+         "bn": "করে দিচ্ছি",
+         "ro": "kore dichchhi"
+        },
+        {
+         "bn": "খেয়ে ফেলেছি",
+         "ro": "kheye phelechhi"
+        }
+       ],
+       [
+        {
+         "bn": "তুই",
+         "ro": "tui",
+         "en": "you (very familiar)"
+        },
+        {
+         "bn": "খেয়ে নিচ্ছিস",
+         "ro": "kheye nichchhis"
+        },
+        {
+         "bn": "করে দিচ্ছিস",
+         "ro": "kore dichchhis"
+        },
+        {
+         "bn": "খেয়ে ফেলেছিস",
+         "ro": "kheye phelechhis"
+        }
+       ],
+       [
+        {
+         "bn": "তুমি",
+         "ro": "tumi",
+         "en": "you (familiar)"
+        },
+        {
+         "bn": "খেয়ে নিচ্ছ",
+         "ro": "kheye nichchho"
+        },
+        {
+         "bn": "করে দিচ্ছ",
+         "ro": "kore dichchho"
+        },
+        {
+         "bn": "খেয়ে ফেলেছ",
+         "ro": "kheye phelechho"
+        }
+       ],
+       [
+        {
+         "bn": "আপনি / তিনি",
+         "ro": "apni / tini",
+         "en": "you / he, she (respectful)"
+        },
+        {
+         "bn": "খেয়ে নিচ্ছেন",
+         "ro": "kheye nichchhen"
+        },
+        {
+         "bn": "করে দিচ্ছেন",
+         "ro": "kore dichchhen"
+        },
+        {
+         "bn": "খেয়ে ফেলেছেন",
+         "ro": "kheye phelechhen"
+        }
+       ],
+       [
+        {
+         "bn": "সে",
+         "ro": "she",
+         "en": "he / she / they"
+        },
+        {
+         "bn": "খেয়ে নিচ্ছে",
+         "ro": "kheye nichchhe"
+        },
+        {
+         "bn": "করে দিচ্ছে",
+         "ro": "kore dichchhe"
+        },
+        {
+         "bn": "খেয়ে ফেলেছে",
+         "ro": "kheye phelechhe"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "text": "You have already used some of these: পেট ভরে গেছে, খেয়ে নেবেন, শিখিয়ে দেব."
+     }
+    ]
+   },
+   {
+    "id": "negative",
+    "title": "Making helper verbs negative",
+    "blocks": [
+     {
+      "t": "rule",
+      "title": "Put না after the helper",
+      "text": "Put না (na) after the helper verb. The main verb does not change.",
+      "items": [
+       [
+        "আমি বলতে পারি না।",
+        "ami bolte pari na.",
+        "I can't speak."
+       ],
+       [
+        "আমি যেতে চাই না।",
+        "ami jete chai na.",
+        "I don't want to go."
+       ]
+      ]
+     },
+     {
+      "t": "table",
+      "title": "The negative of a helper",
+      "head": [
+       "Positive",
+       "Negative"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "বলতে পারি",
+         "ro": "bolte pari"
+        },
+        {
+         "bn": "বলতে পারি না",
+         "ro": "bolte pari na"
+        }
+       ],
+       [
+        {
+         "bn": "শুনতে পাচ্ছি",
+         "ro": "shunte pachchhi"
+        },
+        {
+         "bn": "শুনতে পাচ্ছি না",
+         "ro": "shunte pachchhi na"
+        }
+       ],
+       [
+        {
+         "bn": "যেতে চাই",
+         "ro": "jete chai"
+        },
+        {
+         "bn": "যেতে চাই না",
+         "ro": "jete chai na"
+        }
+       ],
+       [
+        {
+         "bn": "বুঝতে পারলাম",
+         "ro": "bujhte parlam"
+        },
+        {
+         "bn": "বুঝতে পারলাম না",
+         "ro": "bujhte parlam na"
+        }
+       ],
+       [
+        {
+         "bn": "যেতে হবে",
+         "ro": "jete hobe"
+        },
+        {
+         "bn": "যেতে হবে না",
+         "ro": "jete hobe na"
+        }
+       ],
+       [
+        {
+         "bn": "খেতে পারব",
+         "ro": "khete parbo"
+        },
+        {
+         "bn": "খেতে পারব না",
+         "ro": "khete parbo na"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Person by person: বলতে পারি না"
+     },
+     {
+      "t": "table",
+      "title": "পারা, negative: বলতে + helper + না",
+      "head": [
+       "Person",
+       "now",
+       "will"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আমি",
+         "ro": "ami",
+         "en": "I / we"
+        },
+        {
+         "bn": "পারি না",
+         "ro": "pari na"
+        },
+        {
+         "bn": "পারব না",
+         "ro": "parbo na"
+        }
+       ],
+       [
+        {
+         "bn": "তুই",
+         "ro": "tui",
+         "en": "you (very familiar)"
+        },
+        {
+         "bn": "পারিস না",
+         "ro": "paris na"
+        },
+        {
+         "bn": "পারবি না",
+         "ro": "parbi na"
+        }
+       ],
+       [
+        {
+         "bn": "তুমি",
+         "ro": "tumi",
+         "en": "you (familiar)"
+        },
+        {
+         "bn": "পারো না",
+         "ro": "paro na"
+        },
+        {
+         "bn": "পারবে না",
+         "ro": "parbe na"
+        }
+       ],
+       [
+        {
+         "bn": "আপনি / তিনি",
+         "ro": "apni / tini",
+         "en": "you / he, she (respectful)"
+        },
+        {
+         "bn": "পারেন না",
+         "ro": "paren na"
+        },
+        {
+         "bn": "পারবেন না",
+         "ro": "parben na"
+        }
+       ],
+       [
+        {
+         "bn": "সে",
+         "ro": "she",
+         "en": "he / she / they"
+        },
+        {
+         "bn": "পারে না",
+         "ro": "pare na"
+        },
+        {
+         "bn": "পারবে না",
+         "ro": "parbe na"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "ex",
+      "title": "Negative sentences",
+      "items": [
+       [
+        "আমি বাংলা বলতে পারি না।",
+        "ami bangla bolte pari na.",
+        "I cannot speak Bengali."
+       ],
+       [
+        "তুমি ভাত খেতে পারো না।",
+        "tumi bhat khete paro na.",
+        "You cannot eat rice."
+       ],
+       [
+        "সে বাজারে যেতে পারে না।",
+        "she bajare jete pare na.",
+        "He / she cannot go to the market."
+       ],
+       [
+        "আপনি গাড়ি চালাতে পারেন না।",
+        "apni gari chalate paren na.",
+        "You cannot drive a car."
+       ],
+       [
+        "আমি ভাত খেতে পারব না।",
+        "ami bhat khete parbo na.",
+        "I will not be able to eat rice."
+       ],
+       [
+        "তুমি বাজারে যেতে পারবে না।",
+        "tumi bajare jete parbe na.",
+        "You will not be able to go to the market."
+       ]
+      ]
+     },
+     {
+      "t": "mistakes",
+      "title": "Where does না go?",
+      "items": [
+       [
+        "আমি বলতে না পারি।",
+        "ami bolte na pari.",
+        "আমি বলতে পারি না।",
+        "ami bolte pari na.",
+        "না goes after the helper, not before it."
+       ],
+       [
+        "আমি বলি না পারি।",
+        "ami boli na pari.",
+        "আমি বলতে পারি না।",
+        "ami bolte pari na.",
+        "Keep the main verb in its -তে form. না comes at the end."
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "state",
+    "title": "Another helper: -এ + আছি (a state)",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "You can also join a main verb in its -এ form with আছি / আছ / আছেন / আছে to describe a state: the result of an action that is still going on. The main verb stays the same; আছি takes the person ending."
+     },
+     {
+      "t": "table",
+      "title": "A state with আছি",
+      "head": [
+       "Bengali",
+       "Romanized",
+       "English"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আমি বসে আছি।",
+         "ro": "ami boshe achhi."
+        },
+        "ami boshe achhi.",
+        "I am sitting."
+       ],
+       [
+        {
+         "bn": "সে ঘুমিয়ে আছে।",
+         "ro": "she ghumiye achhe."
+        },
+        "she ghumiye achhe.",
+        "He / she is asleep."
+       ],
+       [
+        {
+         "bn": "তুমি দাঁড়িয়ে আছ।",
+         "ro": "tumi dnariye achho."
+        },
+        "tumi dnariye achho.",
+        "You are standing."
+       ],
+       [
+        {
+         "bn": "আপনি জেগে আছেন?",
+         "ro": "apni jege achhen?"
+        },
+        "apni jege achhen?",
+        "Are you awake?"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "text": "Compare with the future perfect from the tenses lesson: করে থাকব uses the same idea, with থাকা in the future: -এ form + helper."
+     }
+    ]
+   },
+   {
+    "id": "useful",
+    "title": "Useful sentences for Tripura",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "These sentences use the helpers you have just learned. They are the ones you will say most often when you visit."
+     },
+     {
+      "t": "table",
+      "title": "Useful sentences",
+      "head": [
+       "Bengali",
+       "English"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আমি একটু একটু বাংলা বলতে পারি।",
+         "ro": "ami ektu ektu bangla bolte pari."
+        },
+        "I can speak a little Bengali."
+       ],
+       [
+        {
+         "bn": "আমি বুঝতে পারছি না, একটু আস্তে বলবেন?",
+         "ro": "ami bujhte parchhi na, ektu aste bolben?"
+        },
+        "I don't understand, could you speak slowly?"
+       ],
+       [
+        {
+         "bn": "মা, শুনতে পাচ্ছেন?",
+         "ro": "ma, shunte pachchhen?"
+        },
+        "Ma, can you hear me?"
+       ],
+       [
+        {
+         "bn": "আমি আর খেতে পারব না!",
+         "ro": "ami ar khete parbo na!"
+        },
+        "I can't eat any more!"
+       ],
+       [
+        {
+         "bn": "আমি মাছ খেতে ভালোবাসি।",
+         "ro": "ami machh khete bhalobashi."
+        },
+        "I love eating fish."
+       ],
+       [
+        {
+         "bn": "আমি আপনার জন্য কিছু করে দিতে পারি?",
+         "ro": "ami apnar jonno kichhu kore dite pari?"
+        },
+        "Can I do something for you?"
+       ],
+       [
+        {
+         "bn": "আমি নাম ভুলে গেছি!",
+         "ro": "ami nam bhule gechhi!"
+        },
+        "I've forgotten the name!"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "summary",
+    "title": "Summary",
+    "blocks": [
+     {
+      "t": "table",
+      "title": "Helper verbs at a glance",
+      "head": [
+       "Helper",
+       "Main verb takes",
+       "Idea",
+       "Example"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "পারা",
+         "ro": "para"
+        },
+        "-তে",
+        "can (skill, ability)",
+        {
+         "bn": "বলতে পারি",
+         "ro": "bolte pari"
+        }
+       ],
+       [
+        {
+         "bn": "পাওয়া",
+         "ro": "paoa"
+        },
+        "-তে",
+        "can see / hear",
+        {
+         "bn": "শুনতে পাচ্ছি",
+         "ro": "shunte pachchhi"
+        }
+       ],
+       [
+        {
+         "bn": "চাওয়া",
+         "ro": "chaoa"
+        },
+        "-তে",
+        "want to",
+        {
+         "bn": "যেতে চাই",
+         "ro": "jete chai"
+        }
+       ],
+       [
+        {
+         "bn": "হবে / হয়",
+         "ro": "hobe / hoy"
+        },
+        "-তে (person in -কে)",
+        "have to",
+        {
+         "bn": "আমাকে যেতে হবে",
+         "ro": "amake jete hobe"
+        }
+       ],
+       [
+        {
+         "bn": "নেওয়া",
+         "ro": "neoa"
+        },
+        "-এ",
+        "for yourself",
+        {
+         "bn": "খেয়ে নাও",
+         "ro": "kheye nao"
+        }
+       ],
+       [
+        {
+         "bn": "দেওয়া",
+         "ro": "deoa"
+        },
+        "-এ",
+        "for someone",
+        {
+         "bn": "করে দিচ্ছি",
+         "ro": "kore dichchhi"
+        }
+       ],
+       [
+        {
+         "bn": "যাওয়া",
+         "ro": "jaoa"
+        },
+        "-এ",
+        "change / completely",
+        {
+         "bn": "ভুলে গেছি",
+         "ro": "bhule gechhi"
+        }
+       ],
+       [
+        {
+         "bn": "পড়া",
+         "ro": "poa"
+        },
+        "-এ",
+        "suddenly",
+        {
+         "bn": "এসে পড়েছি",
+         "ro": "eshe porechhi"
+        }
+       ],
+       [
+        {
+         "bn": "ফেলা",
+         "ro": "phela"
+        },
+        "-এ",
+        "all of it, done",
+        {
+         "bn": "খেয়ে ফেলেছি",
+         "ro": "kheye phelechhi"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "list",
+      "title": "Remember",
+      "ordered": false,
+      "items": [
+       "The main verb never changes for person or tense. The helper changes.",
+       "For the negative, put না after the helper.",
+       "পারা is for skills; পাওয়া is for what you can see or hear now.",
+       "With হবে / হয় the person takes the -কে form."
+      ]
+     }
+    ]
+   }
+  ],
+  "exercises": [
+   {
+    "kind": "pick",
+    "inst": "Choose the meaning.",
+    "q": "What is a helper verb?",
+    "sentence": null,
+    "options": [
+     "a second verb that adds an idea like can, want to or have to",
+     "a verb that helps you spell",
+     "a verb that only comes at the start"
+    ],
+    "answer": 0,
+    "why": "A helper verb comes with a main verb and adds an extra idea: can, want to, have to, for someone, completely.",
+    "wrong": [
+     "",
+     "Helper verbs have nothing to do with spelling.",
+     "A helper verb comes after the main verb, not at the start."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper.",
+    "q": "In আমি বলতে পারি, which verb is the helper?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বলতে",
+      "ro": "bolte"
+     },
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     }
+    ],
+    "answer": 1,
+    "why": "পারি (pari) is the helper: it adds 'can'. বলতে is the main verb.",
+    "wrong": [
+     "বলতে (bolte) is the main verb: it says what the action is.",
+     "",
+     "আমি (ami) is the pronoun, not a verb."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the rule.",
+    "q": "Which is the most important rule about helper verbs?",
+    "sentence": null,
+    "options": [
+     "The main verb never changes; only the helper changes",
+     "The helper never changes; only the main verb changes",
+     "Both verbs change for person"
+    ],
+    "answer": 0,
+    "why": "The main verb stays the same (বলতে). The helper takes the person ending (পারি, পারো, পারেন).",
+    "wrong": [
+     "",
+     "It is the other way round: the helper changes.",
+     "Only the helper takes the person ending."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper.",
+    "q": "Which helper means 'can, be able to'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     },
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     }
+    ],
+    "answer": 0,
+    "why": "পারা (para) means 'can' for skills and ability.",
+    "wrong": [
+     "",
+     "চাওয়া (chaoa) means 'want to'.",
+     "পাওয়া (paoa) is for what you can see or hear."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper.",
+    "q": "Which helper do you use for 'Can you hear me?'",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     }
+    ],
+    "answer": 0,
+    "why": "For the senses use পাওয়া: শুনতে পাচ্ছেন? (shunte pachchhen?).",
+    "wrong": [
+     "",
+     "পারা is for skills, not for hearing right now.",
+     "চাওয়া means 'want to'."
+    ]
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি বাংলা বলতে পারি।",
+      "ro": "ami bangla bolte pari."
+     },
+     {
+      "bn": "আমি বাংলা বলে পারি।",
+      "ro": "ami bangla bole pari."
+     },
+     {
+      "bn": "আমি বাংলা বলতে চাই পারি।",
+      "ro": "ami bangla bolte chai pari."
+     }
+    ],
+    "answer": 0,
+    "why": "পারা takes the main verb in -তে: বলতে পারি.",
+    "wrong": [
+     "",
+     "বলে is the -এ form. পারা needs -তে.",
+     "Two helpers together make no sense. Use one."
+    ]
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি বাংলা বলতে ___।",
+     "ro": "tumi bangla bolte ___."
+    },
+    "options": [
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     },
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     },
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি takes পারো.",
+    "wrong": [
+     "",
+     "পারি (pari) goes with আমি.",
+     "পারেন (paren) goes with আপনি."
+    ]
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি একটু সাহায্য করতে ___?",
+     "ro": "apni ektu shahajyo korte ___?"
+    },
+    "options": [
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     },
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     },
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি takes পারেন.",
+    "wrong": [
+     "",
+     "পারো (paro) goes with তুমি.",
+     "পারি (pari) goes with আমি."
+    ]
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "মা তোমার সাথে কথা বলতে ___।",
+     "ro": "ma tomar shathe kotha bolte ___."
+    },
+    "options": [
+     {
+      "bn": "চান",
+      "ro": "chan"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     }
+    ],
+    "answer": 0,
+    "why": "মা is respectful, so the helper is চান.",
+    "wrong": [
+     "",
+     "চাই (chai) goes with আমি.",
+     "চাও (chao) goes with তুমি."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say 'I want to go'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি যেতে চাই।",
+      "ro": "ami jete chai."
+     },
+     {
+      "bn": "আমি যেতে পারি।",
+      "ro": "ami jete pari."
+     },
+     {
+      "bn": "আমি যেতে হবে।",
+      "ro": "ami jete hobe."
+     }
+    ],
+    "answer": 0,
+    "why": "'Want to' is চাওয়া: যেতে চাই.",
+    "wrong": [
+     "",
+     "যেতে পারি means 'I can go'.",
+     "যেতে হবে is 'have to' and needs আমাকে, not আমি."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say 'I have to buy a ticket'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমাকে টিকিট কিনতে হবে।",
+      "ro": "amake tikit kinte hobe."
+     },
+     {
+      "bn": "আমি টিকিট কিনতে হবে।",
+      "ro": "ami tikit kinte hobe."
+     },
+     {
+      "bn": "আমি টিকিট কিনতে চাই।",
+      "ro": "ami tikit kinte chai."
+     }
+    ],
+    "answer": 0,
+    "why": "With হবে the person takes the -কে form: আমাকে.",
+    "wrong": [
+     "",
+     "আমি cannot go with হবে. Use আমাকে.",
+     "কিনতে চাই means 'want to buy'."
+    ]
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাল যেতে হবে।",
+     "ro": "___ kal jete hobe."
+    },
+    "options": [
+     {
+      "bn": "তোমাকে",
+      "ro": "tomake"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তোমার",
+      "ro": "tomar"
+     }
+    ],
+    "answer": 0,
+    "why": "'You have to go' needs the -কে form: তোমাকে.",
+    "wrong": [
+     "",
+     "তুমি (tumi) is the subject form. With হবে use -কে.",
+     "তোমার (tomar) means 'your'."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the rule.",
+    "q": "How do you make a helper sentence negative?",
+    "sentence": null,
+    "options": [
+     "Put না after the helper: বলতে পারি না",
+     "Put না before the main verb: না বলতে পারি",
+     "Put না between the two verbs: বলতে না পারি"
+    ],
+    "answer": 0,
+    "why": "Put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "না does not go before the main verb.",
+     "না does not go between the two verbs."
+    ]
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি যেতে চাই না।",
+      "ro": "ami jete chai na."
+     },
+     {
+      "bn": "আমি যেতে না চাই।",
+      "ro": "ami jete na chai."
+     },
+     {
+      "bn": "আমি না যেতে চাই।",
+      "ro": "ami na jete chai."
+     }
+    ],
+    "answer": 0,
+    "why": "না goes after the helper: চাই না.",
+    "wrong": [
+     "",
+     "না is between the verbs. It belongs after the helper.",
+     "না is before the main verb. It belongs after the helper."
+    ]
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "I could not understand.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি বুঝতে পারলাম না।",
+      "ro": "ami bujhte parlam na."
+     },
+     {
+      "bn": "আমি বুঝতে চাইলাম না।",
+      "ro": "ami bujhte chailam na."
+     },
+     {
+      "bn": "আমি বুঝতে পাচ্ছি না।",
+      "ro": "ami bujhte pachchhi na."
+     }
+    ],
+    "answer": 0,
+    "why": "'Could not' is the past of পারা, with না after: পারলাম না.",
+    "wrong": [
+     "",
+     "চাইলাম means 'wanted': 'I did not want to understand'.",
+     "পাচ্ছি না means 'I can't (see or hear) right now'. It is not for understanding."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper.",
+    "q": "Which helper in pattern 2 means 'for someone else'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "দেওয়া",
+      "ro": "deoa"
+     },
+     {
+      "bn": "নেওয়া",
+      "ro": "neoa"
+     },
+     {
+      "bn": "ফেলা",
+      "ro": "phela"
+     }
+    ],
+    "answer": 0,
+    "why": "দেওয়া adds 'for someone else': করে দিচ্ছি (I'll do it for you).",
+    "wrong": [
+     "",
+     "নেওয়া adds 'for yourself'.",
+     "ফেলা adds 'completely, all of it'."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the meaning.",
+    "q": "What does খেয়ে ফেলেছি mean?",
+    "sentence": null,
+    "options": [
+     "I've eaten it all up",
+     "I'll eat it for you",
+     "I'm about to eat"
+    ],
+    "answer": 0,
+    "why": "ফেলা adds 'completely, done': 'I've eaten it all up'.",
+    "wrong": [
+     "",
+     "'For you' is দেওয়া.",
+     "That is a different idea. ফেলেছি is finished."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the reason.",
+    "q": "In খেয়ে নাও, why is the main verb in its -এ form?",
+    "sentence": null,
+    "options": [
+     "Pattern 2 helpers (নেওয়া, দেওয়া, যাওয়া, পড়া, ফেলা) take -এ",
+     "Because it is a question",
+     "Because it is the past"
+    ],
+    "answer": 0,
+    "why": "Pattern 2: main verb + -এ + helper.",
+    "wrong": [
+     "",
+     "It is a command, not a question.",
+     "It is not about the past."
+    ]
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "I've forgotten the name.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি নাম ভুলে গেছি।",
+      "ro": "ami nam bhule gechhi."
+     },
+     {
+      "bn": "আমি নাম ভুলতে গেছি।",
+      "ro": "ami nam bhulte gechhi."
+     },
+     {
+      "bn": "আমি নাম ভুলে দিচ্ছি।",
+      "ro": "ami nam bhule dichchhi."
+     }
+    ],
+    "answer": 0,
+    "why": "যাওয়া adds 'change': ভুলে গেছি.",
+    "wrong": [
+     "",
+     "ভুলতে is -তে. The pattern-2 helper যাওয়া needs -এ.",
+     "দিচ্ছি means 'giving for someone'."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which is correct for 'I can't see anything'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি কিছু দেখতে পাচ্ছি না।",
+      "ro": "ami kichhu dekhte pachchhi na."
+     },
+     {
+      "bn": "আমি কিছু দেখতে পারি না।",
+      "ro": "ami kichhu dekhte pari na."
+     },
+     {
+      "bn": "আমি কিছু দেখতে চাই না।",
+      "ro": "ami kichhu dekhte chai na."
+     }
+    ],
+    "answer": 0,
+    "why": "Seeing uses পাওয়া in the present continuous: পাচ্ছি না.",
+    "wrong": [
+     "",
+     "পারি না is about ability, not about seeing right now.",
+     "চাই না means 'I don't want to see'."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper.",
+    "q": "Which helper do you use for 'I love eating fish'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "ভালোবাসা",
+      "ro": "bhalobasha"
+     },
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "দেওয়া",
+      "ro": "deoa"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি মাছ খেতে ভালোবাসি: ভালোবাসা after the -তে form.",
+    "wrong": [
+     "",
+     "পাওয়া is for what you can see or hear.",
+     "দেওয়া means 'let' or 'for someone'."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the meaning.",
+    "q": "What does আমাকে যেতে দাও mean?",
+    "sentence": null,
+    "options": [
+     "Let me go",
+     "Give me a go",
+     "I want to go"
+    ],
+    "answer": 0,
+    "why": "দেওয়া after -তে means 'let': আমাকে যেতে দাও.",
+    "wrong": [
+     "",
+     "It is not 'give'. With the -তে form it means 'let'.",
+     "'I want to go' is আমি যেতে চাই."
+    ]
+   }
+  ],
+  "pool": [
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'can': a skill like speaking or cooking?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     },
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     }
+    ],
+    "answer": 0,
+    "why": "পারা (para) means 'can: a skill or ability'.",
+    "wrong": [
+     "",
+     "পাওয়া (paoa) means 'can see or hear right now', not can': a skill like speaking or cooking.",
+     "চাওয়া (chaoa) means 'want to', not can': a skill like speaking or cooking.",
+     "হবে / হয় (hobe / hoy) means 'have to, must', not can': a skill like speaking or cooking."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'can hear' or 'can see' right now?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     },
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     }
+    ],
+    "answer": 0,
+    "why": "পাওয়া (paoa) means 'can see or hear right now'.",
+    "wrong": [
+     "",
+     "পারা (para) means 'can: a skill or ability', not can hear' or 'can see' right now.",
+     "চাওয়া (chaoa) means 'want to', not can hear' or 'can see' right now.",
+     "হবে / হয় (hobe / hoy) means 'have to, must', not can hear' or 'can see' right now."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'want to'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     },
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     }
+    ],
+    "answer": 0,
+    "why": "চাওয়া (chaoa) means 'want to'.",
+    "wrong": [
+     "",
+     "পারা (para) means 'can: a skill or ability', not want to.",
+     "পাওয়া (paoa) means 'can see or hear right now', not want to.",
+     "হবে / হয় (hobe / hoy) means 'have to, must', not want to."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'have to' or 'must'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     },
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     }
+    ],
+    "answer": 0,
+    "why": "হবে / হয় (hobe / hoy) means 'have to, must'.",
+    "wrong": [
+     "",
+     "পারা (para) means 'can: a skill or ability', not have to' or 'must.",
+     "পাওয়া (paoa) means 'can see or hear right now', not have to' or 'must.",
+     "চাওয়া (chaoa) means 'want to', not have to' or 'must."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'I can speak Bengali'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     },
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     }
+    ],
+    "answer": 0,
+    "why": "পারা (para) means 'can: a skill or ability'.",
+    "wrong": [
+     "",
+     "পাওয়া (paoa) means 'can see or hear right now', not I can speak Bengali.",
+     "চাওয়া (chaoa) means 'want to', not I can speak Bengali.",
+     "হবে / হয় (hobe / hoy) means 'have to, must', not I can speak Bengali."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'Can you hear me?'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     },
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     }
+    ],
+    "answer": 0,
+    "why": "পাওয়া (paoa) means 'can see or hear right now'.",
+    "wrong": [
+     "",
+     "পারা (para) means 'can: a skill or ability', not Can you hear me?.",
+     "চাওয়া (chaoa) means 'want to', not Can you hear me?.",
+     "হবে / হয় (hobe / hoy) means 'have to, must', not Can you hear me?."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'I want to go home'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     },
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     }
+    ],
+    "answer": 0,
+    "why": "চাওয়া (chaoa) means 'want to'.",
+    "wrong": [
+     "",
+     "পারা (para) means 'can: a skill or ability', not I want to go home.",
+     "পাওয়া (paoa) means 'can see or hear right now', not I want to go home.",
+     "হবে / হয় (hobe / hoy) means 'have to, must', not I want to go home."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'I have to buy a ticket'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     },
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     }
+    ],
+    "answer": 0,
+    "why": "হবে / হয় (hobe / hoy) means 'have to, must'.",
+    "wrong": [
+     "",
+     "পারা (para) means 'can: a skill or ability', not I have to buy a ticket.",
+     "পাওয়া (paoa) means 'can see or hear right now', not I have to buy a ticket.",
+     "চাওয়া (chaoa) means 'want to', not I have to buy a ticket."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'I can't eat any more'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     },
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     }
+    ],
+    "answer": 0,
+    "why": "পারা (para) means 'can: a skill or ability'.",
+    "wrong": [
+     "",
+     "পাওয়া (paoa) means 'can see or hear right now', not I can't eat any more.",
+     "চাওয়া (chaoa) means 'want to', not I can't eat any more.",
+     "হবে / হয় (hobe / hoy) means 'have to, must', not I can't eat any more."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper verb.",
+    "q": "Which helper verb goes with 'I can't see the hill'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পাওয়া",
+      "ro": "paoa"
+     },
+     {
+      "bn": "পারা",
+      "ro": "para"
+     },
+     {
+      "bn": "চাওয়া",
+      "ro": "chaoa"
+     },
+     {
+      "bn": "হবে / হয়",
+      "ro": "hobe / hoy"
+     }
+    ],
+    "answer": 0,
+    "why": "পাওয়া (paoa) means 'can see or hear right now'.",
+    "wrong": [
+     "",
+     "পারা (para) means 'can: a skill or ability', not I can't see the hill.",
+     "চাওয়া (chaoa) means 'want to', not I can't see the hill.",
+     "হবে / হয় (hobe / hoy) means 'have to, must', not I can't see the hill."
+    ],
+    "tag": "Which helper?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “Can you see the hill?”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি পাহাড়টা দেখতে পাচ্ছ?",
+      "ro": "tumi pahar-ta dekhte pachchho?"
+     },
+     {
+      "bn": "তুমি পাহাড়টা দেখতে পারো?",
+      "ro": "tumi pahar-ta dekhte paro?"
+     },
+     {
+      "bn": "তুমি পাহাড়টা দেখতে চাও?",
+      "ro": "tumi pahar-ta dekhte chao?"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি পাহাড়টা দেখতে পাচ্ছ? (tumi pahar-ta dekhte pachchho?): senses (see, hear) use পাওয়া, usually in the present continuous.",
+    "wrong": [
+     "",
+     "তুমি পাহাড়টা দেখতে পারো? (tumi pahar-ta dekhte paro?) uses the wrong helper. পারা is for skills, not for what you can see or hear right now.",
+     "তুমি পাহাড়টা দেখতে চাও? (tumi pahar-ta dekhte chao?) means 'want to', not 'can'."
+    ],
+    "tag": "Skill or sense?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “Can you hear me?”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি শুনতে পাচ্ছ?",
+      "ro": "tumi shunte pachchho?"
+     },
+     {
+      "bn": "তুমি শুনতে পারো?",
+      "ro": "tumi shunte paro?"
+     },
+     {
+      "bn": "তুমি শুনতে চাও?",
+      "ro": "tumi shunte chao?"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি শুনতে পাচ্ছ? (tumi shunte pachchho?): senses (see, hear) use পাওয়া, usually in the present continuous.",
+    "wrong": [
+     "",
+     "তুমি শুনতে পারো? (tumi shunte paro?) uses the wrong helper. পারা is for skills, not for what you can see or hear right now.",
+     "তুমি শুনতে চাও? (tumi shunte chao?) means 'want to', not 'can'."
+    ],
+    "tag": "Skill or sense?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “I can't see anything.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি কিছু দেখতে পাচ্ছি না।",
+      "ro": "ami kichhu dekhte pachchhi na."
+     },
+     {
+      "bn": "আমি কিছু দেখতে পারি না।",
+      "ro": "ami kichhu dekhte pari na."
+     },
+     {
+      "bn": "আমি কিছু দেখতে চাই।",
+      "ro": "ami kichhu dekhte chai."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি কিছু দেখতে পাচ্ছি না। (ami kichhu dekhte pachchhi na.): senses (see, hear) use পাওয়া, usually in the present continuous.",
+    "wrong": [
+     "",
+     "আমি কিছু দেখতে পারি না। (ami kichhu dekhte pari na.) uses the wrong helper. পারা is for skills, not for what you can see or hear right now.",
+     "আমি কিছু দেখতে চাই। (ami kichhu dekhte chai.) means 'want to', not 'can'."
+    ],
+    "tag": "Skill or sense?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “Can you hear the song?”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি গান শুনতে পাচ্ছ?",
+      "ro": "tumi gan shunte pachchho?"
+     },
+     {
+      "bn": "তুমি গান শুনতে পারো?",
+      "ro": "tumi gan shunte paro?"
+     },
+     {
+      "bn": "তুমি গান শুনতে চাও?",
+      "ro": "tumi gan shunte chao?"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি গান শুনতে পাচ্ছ? (tumi gan shunte pachchho?): senses (see, hear) use পাওয়া, usually in the present continuous.",
+    "wrong": [
+     "",
+     "তুমি গান শুনতে পারো? (tumi gan shunte paro?) uses the wrong helper. পারা is for skills, not for what you can see or hear right now.",
+     "তুমি গান শুনতে চাও? (tumi gan shunte chao?) means 'want to', not 'can'."
+    ],
+    "tag": "Skill or sense?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “I can cook.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি রান্না করতে পারি।",
+      "ro": "ami ranna korte pari."
+     },
+     {
+      "bn": "আমি রান্না করতে পাচ্ছি।",
+      "ro": "ami ranna korte pachchhi."
+     },
+     {
+      "bn": "আমি রান্না করতে চাই।",
+      "ro": "ami ranna korte chai."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি রান্না করতে পারি। (ami ranna korte pari.): a skill uses পারা.",
+    "wrong": [
+     "",
+     "আমি রান্না করতে পাচ্ছি। (ami ranna korte pachchhi.) uses the wrong helper. পাওয়া is for what you can see or hear right now, not for a skill.",
+     "আমি রান্না করতে চাই। (ami ranna korte chai.) means 'want to', not 'can'."
+    ],
+    "tag": "Skill or sense?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “Can you drive?”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি গাড়ি চালাতে পারো?",
+      "ro": "tumi gari chalate paro?"
+     },
+     {
+      "bn": "তুমি গাড়ি চালাতে পাচ্ছ?",
+      "ro": "tumi gari chalate pachchho?"
+     },
+     {
+      "bn": "তুমি গাড়ি চালাতে চাও?",
+      "ro": "tumi gari chalate chao?"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি গাড়ি চালাতে পারো? (tumi gari chalate paro?): a skill uses পারা.",
+    "wrong": [
+     "",
+     "তুমি গাড়ি চালাতে পাচ্ছ? (tumi gari chalate pachchho?) uses the wrong helper. পাওয়া is for what you can see or hear right now, not for a skill.",
+     "তুমি গাড়ি চালাতে চাও? (tumi gari chalate chao?) means 'want to', not 'can'."
+    ],
+    "tag": "Skill or sense?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “I can speak Bengali.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি বাংলা বলতে পারি।",
+      "ro": "ami bangla bolte pari."
+     },
+     {
+      "bn": "আমি বাংলা বলতে পাচ্ছি।",
+      "ro": "ami bangla bolte pachchhi."
+     },
+     {
+      "bn": "আমি বাংলা বলতে চাই।",
+      "ro": "ami bangla bolte chai."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি বাংলা বলতে পারি। (ami bangla bolte pari.): a skill uses পারা.",
+    "wrong": [
+     "",
+     "আমি বাংলা বলতে পাচ্ছি। (ami bangla bolte pachchhi.) uses the wrong helper. পাওয়া is for what you can see or hear right now, not for a skill.",
+     "আমি বাংলা বলতে চাই। (ami bangla bolte chai.) means 'want to', not 'can'."
+    ],
+    "tag": "Skill or sense?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “I can write a letter.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি চিঠি লিখতে পারি।",
+      "ro": "ami chithi likhte pari."
+     },
+     {
+      "bn": "আমি চিঠি লিখতে পাচ্ছি।",
+      "ro": "ami chithi likhte pachchhi."
+     },
+     {
+      "bn": "আমি চিঠি লিখতে চাই।",
+      "ro": "ami chithi likhte chai."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি চিঠি লিখতে পারি। (ami chithi likhte pari.): a skill uses পারা.",
+    "wrong": [
+     "",
+     "আমি চিঠি লিখতে পাচ্ছি। (ami chithi likhte pachchhi.) uses the wrong helper. পাওয়া is for what you can see or hear right now, not for a skill.",
+     "আমি চিঠি লিখতে চাই। (ami chithi likhte chai.) means 'want to', not 'can'."
+    ],
+    "tag": "Skill or sense?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি ভাত খেতে ___।",
+     "ro": "ami bhat khete ___."
+    },
+    "options": [
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     },
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     },
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     },
+     {
+      "bn": "পারে",
+      "ro": "pare"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি ভাত খেতে পারি। (ami bhat khete pari.) means 'I can eat rice.' The main verb stays the same; the helper পারি (pari) takes the ending for আমি.",
+    "wrong": [
+     "",
+     "পারো (paro) is the helper for তুমি / তোমরা, not for আমি. The helper takes the person's ending.",
+     "পারেন (paren) is the helper for আপনি / তিনি, not for আমি. The helper takes the person's ending.",
+     "পারে (pare) is the helper for সে / তারা, not for আমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুই বাজারে যেতে ___।",
+     "ro": "tui bajare jete ___."
+    },
+    "options": [
+     {
+      "bn": "পারিস",
+      "ro": "paris"
+     },
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     },
+     {
+      "bn": "পারে",
+      "ro": "pare"
+     },
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই বাজারে যেতে পারিস। (tui bajare jete paris.) means 'You can go to the market.' The main verb stays the same; the helper পারিস (paris) takes the ending for তুই.",
+    "wrong": [
+     "",
+     "পারেন (paren) is the helper for আপনি / তিনি, not for তুই. The helper takes the person's ending.",
+     "পারে (pare) is the helper for সে / তারা, not for তুই. The helper takes the person's ending.",
+     "পারি (pari) is the helper for আমি / আমরা, not for তুই. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি কাজ করতে ___।",
+     "ro": "tumi kaj korte ___."
+    },
+    "options": [
+     {
+      "bn": "পারছ",
+      "ro": "parchho"
+     },
+     {
+      "bn": "পারছে",
+      "ro": "parchhe"
+     },
+     {
+      "bn": "পারছি",
+      "ro": "parchhi"
+     },
+     {
+      "bn": "পারছিস",
+      "ro": "parchhis"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি কাজ করতে পারছ। (tumi kaj korte parchho.) means 'You are able to do the work.' The main verb stays the same; the helper পারছ (parchho) takes the ending for তুমি.",
+    "wrong": [
+     "",
+     "পারছে (parchhe) is the helper for সে / তারা, not for তুমি. The helper takes the person's ending.",
+     "পারছি (parchhi) is the helper for আমি / আমরা, not for তুমি. The helper takes the person's ending.",
+     "পারছিস (parchhis) is the helper for তুই, not for তুমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি ছবি দেখতে ___।",
+     "ro": "apni chhobi dekhte ___."
+    },
+    "options": [
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     },
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     },
+     {
+      "bn": "পারিস",
+      "ro": "paris"
+     },
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি ছবি দেখতে পারেন। (apni chhobi dekhte paren.) means 'You can watch a film.' The main verb stays the same; the helper পারেন (paren) takes the ending for আপনি.",
+    "wrong": [
+     "",
+     "পারি (pari) is the helper for আমি / আমরা, not for আপনি. The helper takes the person's ending.",
+     "পারিস (paris) is the helper for তুই, not for আপনি. The helper takes the person's ending.",
+     "পারো (paro) is the helper for তুমি / তোমরা, not for আপনি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে গাড়ি চালাতে ___।",
+     "ro": "she gari chalate ___."
+    },
+    "options": [
+     {
+      "bn": "পারে",
+      "ro": "pare"
+     },
+     {
+      "bn": "পারিস",
+      "ro": "paris"
+     },
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     },
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     }
+    ],
+    "answer": 0,
+    "why": "সে গাড়ি চালাতে পারে। (she gari chalate pare.) means 'He / she can drive a car.' The main verb stays the same; the helper পারে (pare) takes the ending for সে.",
+    "wrong": [
+     "",
+     "পারিস (paris) is the helper for তুই, not for সে. The helper takes the person's ending.",
+     "পারো (paro) is the helper for তুমি / তোমরা, not for সে. The helper takes the person's ending.",
+     "পারেন (paren) is the helper for আপনি / তিনি, not for সে. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি বই পড়তে ___।",
+     "ro": "tumi boi porte ___."
+    },
+    "options": [
+     {
+      "bn": "পারছ",
+      "ro": "parchho"
+     },
+     {
+      "bn": "পারছেন",
+      "ro": "parchhen"
+     },
+     {
+      "bn": "পারছে",
+      "ro": "parchhe"
+     },
+     {
+      "bn": "পারছি",
+      "ro": "parchhi"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি বই পড়তে পারছ। (tumi boi porte parchho.) means 'You are able to read a book.' The main verb stays the same; the helper পারছ (parchho) takes the ending for তুমি.",
+    "wrong": [
+     "",
+     "পারছেন (parchhen) is the helper for আপনি / তিনি, not for তুমি. The helper takes the person's ending.",
+     "পারছে (parchhe) is the helper for সে / তারা, not for তুমি. The helper takes the person's ending.",
+     "পারছি (parchhi) is the helper for আমি / আমরা, not for তুমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি এখানে আসতে ___।",
+     "ro": "ami ekhane aste ___."
+    },
+    "options": [
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     },
+     {
+      "bn": "পারে",
+      "ro": "pare"
+     },
+     {
+      "bn": "পারিস",
+      "ro": "paris"
+     },
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি এখানে আসতে পারি। (ami ekhane aste pari.) means 'I can come here.' The main verb stays the same; the helper পারি (pari) takes the ending for আমি.",
+    "wrong": [
+     "",
+     "পারে (pare) is the helper for সে / তারা, not for আমি. The helper takes the person's ending.",
+     "পারিস (paris) is the helper for তুই, not for আমি. The helper takes the person's ending.",
+     "পারো (paro) is the helper for তুমি / তোমরা, not for আমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি বাংলা বলতে ___।",
+     "ro": "apni bangla bolte ___."
+    },
+    "options": [
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     },
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     },
+     {
+      "bn": "পারিস",
+      "ro": "paris"
+     },
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বাংলা বলতে পারেন। (apni bangla bolte paren.) means 'You can speak Bengali.' The main verb stays the same; the helper পারেন (paren) takes the ending for আপনি.",
+    "wrong": [
+     "",
+     "পারি (pari) is the helper for আমি / আমরা, not for আপনি. The helper takes the person's ending.",
+     "পারিস (paris) is the helper for তুই, not for আপনি. The helper takes the person's ending.",
+     "পারো (paro) is the helper for তুমি / তোমরা, not for আপনি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে গান শুনতে ___।",
+     "ro": "she gan shunte ___."
+    },
+    "options": [
+     {
+      "bn": "পারছে",
+      "ro": "parchhe"
+     },
+     {
+      "bn": "পারছিস",
+      "ro": "parchhis"
+     },
+     {
+      "bn": "পারছ",
+      "ro": "parchho"
+     },
+     {
+      "bn": "পারছেন",
+      "ro": "parchhen"
+     }
+    ],
+    "answer": 0,
+    "why": "সে গান শুনতে পারছে। (she gan shunte parchhe.) means 'He / she is able to listen to a song.' The main verb stays the same; the helper পারছে (parchhe) takes the ending for সে.",
+    "wrong": [
+     "",
+     "পারছিস (parchhis) is the helper for তুই, not for সে. The helper takes the person's ending.",
+     "পারছ (parchho) is the helper for তুমি / তোমরা, not for সে. The helper takes the person's ending.",
+     "পারছেন (parchhen) is the helper for আপনি / তিনি, not for সে. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুই আগরতলা ঘুরতে ___।",
+     "ro": "tui agartala ghurte ___."
+    },
+    "options": [
+     {
+      "bn": "পারিস",
+      "ro": "paris"
+     },
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     },
+     {
+      "bn": "পারে",
+      "ro": "pare"
+     },
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই আগরতলা ঘুরতে পারিস। (tui agartala ghurte paris.) means 'You can look around Agartala.' The main verb stays the same; the helper পারিস (paris) takes the ending for তুই.",
+    "wrong": [
+     "",
+     "পারেন (paren) is the helper for আপনি / তিনি, not for তুই. The helper takes the person's ending.",
+     "পারে (pare) is the helper for সে / তারা, not for তুই. The helper takes the person's ending.",
+     "পারি (pari) is the helper for আমি / আমরা, not for তুই. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি চিঠি লিখতে ___।",
+     "ro": "tumi chithi likhte ___."
+    },
+    "options": [
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     },
+     {
+      "bn": "পারে",
+      "ro": "pare"
+     },
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     },
+     {
+      "bn": "পারিস",
+      "ro": "paris"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি চিঠি লিখতে পারো। (tumi chithi likhte paro.) means 'You can write a letter.' The main verb stays the same; the helper পারো (paro) takes the ending for তুমি.",
+    "wrong": [
+     "",
+     "পারে (pare) is the helper for সে / তারা, not for তুমি. The helper takes the person's ending.",
+     "পারি (pari) is the helper for আমি / আমরা, not for তুমি. The helper takes the person's ending.",
+     "পারিস (paris) is the helper for তুই, not for তুমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি বই কিনতে ___।",
+     "ro": "apni boi kinte ___."
+    },
+    "options": [
+     {
+      "bn": "পারছেন",
+      "ro": "parchhen"
+     },
+     {
+      "bn": "পারছি",
+      "ro": "parchhi"
+     },
+     {
+      "bn": "পারছিস",
+      "ro": "parchhis"
+     },
+     {
+      "bn": "পারছ",
+      "ro": "parchho"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বই কিনতে পারছেন। (apni boi kinte parchhen.) means 'You are able to buy a book.' The main verb stays the same; the helper পারছেন (parchhen) takes the ending for আপনি.",
+    "wrong": [
+     "",
+     "পারছি (parchhi) is the helper for আমি / আমরা, not for আপনি. The helper takes the person's ending.",
+     "পারছিস (parchhis) is the helper for তুই, not for আপনি. The helper takes the person's ending.",
+     "পারছ (parchho) is the helper for তুমি / তোমরা, not for আপনি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি ভাত খেতে ___।",
+     "ro": "ami bhat khete ___."
+    },
+    "options": [
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     },
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     },
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     },
+     {
+      "bn": "পারে",
+      "ro": "pare"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি ভাত খেতে পারি। (ami bhat khete pari.) means 'I can eat rice.' The main verb stays the same; the helper পারি (pari) takes the ending for আমি.",
+    "wrong": [
+     "",
+     "পারো (paro) is the helper for তুমি / তোমরা, not for আমি. The helper takes the person's ending.",
+     "পারেন (paren) is the helper for আপনি / তিনি, not for আমি. The helper takes the person's ending.",
+     "পারে (pare) is the helper for সে / তারা, not for আমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে বাজারে যেতে ___।",
+     "ro": "she bajare jete ___."
+    },
+    "options": [
+     {
+      "bn": "পারে",
+      "ro": "pare"
+     },
+     {
+      "bn": "পারো",
+      "ro": "paro"
+     },
+     {
+      "bn": "পারেন",
+      "ro": "paren"
+     },
+     {
+      "bn": "পারি",
+      "ro": "pari"
+     }
+    ],
+    "answer": 0,
+    "why": "সে বাজারে যেতে পারে। (she bajare jete pare.) means 'He / she can go to the market.' The main verb stays the same; the helper পারে (pare) takes the ending for সে.",
+    "wrong": [
+     "",
+     "পারো (paro) is the helper for তুমি / তোমরা, not for সে. The helper takes the person's ending.",
+     "পারেন (paren) is the helper for আপনি / তিনি, not for সে. The helper takes the person's ending.",
+     "পারি (pari) is the helper for আমি / আমরা, not for সে. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি কাজ করতে ___।",
+     "ro": "ami kaj korte ___."
+    },
+    "options": [
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     },
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি কাজ করতে চাই। (ami kaj korte chai.) means 'I want to do the work.' The main verb stays the same; the helper চাই (chai) takes the ending for আমি.",
+    "wrong": [
+     "",
+     "চায় (chay) is the helper for সে / তারা, not for আমি. The helper takes the person's ending.",
+     "চাস (chas) is the helper for তুই, not for আমি. The helper takes the person's ending.",
+     "চাও (chao) is the helper for তুমি / তোমরা, not for আমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুই ছবি দেখতে ___।",
+     "ro": "tui chhobi dekhte ___."
+    },
+    "options": [
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     },
+     {
+      "bn": "চান",
+      "ro": "chan"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই ছবি দেখতে চাস। (tui chhobi dekhte chas.) means 'You want to watch a film.' The main verb stays the same; the helper চাস (chas) takes the ending for তুই.",
+    "wrong": [
+     "",
+     "চাই (chai) is the helper for আমি / আমরা, not for তুই. The helper takes the person's ending.",
+     "চাও (chao) is the helper for তুমি / তোমরা, not for তুই. The helper takes the person's ending.",
+     "চান (chan) is the helper for আপনি / তিনি, not for তুই. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি গাড়ি চালাতে ___।",
+     "ro": "tumi gari chalate ___."
+    },
+    "options": [
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     },
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     },
+     {
+      "bn": "চান",
+      "ro": "chan"
+     },
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি গাড়ি চালাতে চাও। (tumi gari chalate chao.) means 'You want to drive a car.' The main verb stays the same; the helper চাও (chao) takes the ending for তুমি.",
+    "wrong": [
+     "",
+     "চাস (chas) is the helper for তুই, not for তুমি. The helper takes the person's ending.",
+     "চান (chan) is the helper for আপনি / তিনি, not for তুমি. The helper takes the person's ending.",
+     "চায় (chay) is the helper for সে / তারা, not for তুমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি বই পড়তে ___।",
+     "ro": "apni boi porte ___."
+    },
+    "options": [
+     {
+      "bn": "চান",
+      "ro": "chan"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     },
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বই পড়তে চান। (apni boi porte chan.) means 'You want to read a book.' The main verb stays the same; the helper চান (chan) takes the ending for আপনি.",
+    "wrong": [
+     "",
+     "চাও (chao) is the helper for তুমি / তোমরা, not for আপনি. The helper takes the person's ending.",
+     "চায় (chay) is the helper for সে / তারা, not for আপনি. The helper takes the person's ending.",
+     "চাই (chai) is the helper for আমি / আমরা, not for আপনি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে এখানে আসতে ___।",
+     "ro": "she ekhane aste ___."
+    },
+    "options": [
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     },
+     {
+      "bn": "চান",
+      "ro": "chan"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     }
+    ],
+    "answer": 0,
+    "why": "সে এখানে আসতে চায়। (she ekhane aste chay.) means 'He / she want(s) to come here.' The main verb stays the same; the helper চায় (chay) takes the ending for সে.",
+    "wrong": [
+     "",
+     "চান (chan) is the helper for আপনি / তিনি, not for সে. The helper takes the person's ending.",
+     "চাই (chai) is the helper for আমি / আমরা, not for সে. The helper takes the person's ending.",
+     "চাস (chas) is the helper for তুই, not for সে. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি বাংলা বলতে ___।",
+     "ro": "tumi bangla bolte ___."
+    },
+    "options": [
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     },
+     {
+      "bn": "চান",
+      "ro": "chan"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি বাংলা বলতে চাও। (tumi bangla bolte chao.) means 'You want to speak Bengali.' The main verb stays the same; the helper চাও (chao) takes the ending for তুমি.",
+    "wrong": [
+     "",
+     "চাই (chai) is the helper for আমি / আমরা, not for তুমি. The helper takes the person's ending.",
+     "চাস (chas) is the helper for তুই, not for তুমি. The helper takes the person's ending.",
+     "চান (chan) is the helper for আপনি / তিনি, not for তুমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি গান শুনতে ___।",
+     "ro": "ami gan shunte ___."
+    },
+    "options": [
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     },
+     {
+      "bn": "চান",
+      "ro": "chan"
+     },
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি গান শুনতে চাই। (ami gan shunte chai.) means 'I want to listen to a song.' The main verb stays the same; the helper চাই (chai) takes the ending for আমি.",
+    "wrong": [
+     "",
+     "চাও (chao) is the helper for তুমি / তোমরা, not for আমি. The helper takes the person's ending.",
+     "চান (chan) is the helper for আপনি / তিনি, not for আমি. The helper takes the person's ending.",
+     "চায় (chay) is the helper for সে / তারা, not for আমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি আগরতলা ঘুরতে ___।",
+     "ro": "apni agartala ghurte ___."
+    },
+    "options": [
+     {
+      "bn": "চান",
+      "ro": "chan"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     },
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি আগরতলা ঘুরতে চান। (apni agartala ghurte chan.) means 'You want to look around Agartala.' The main verb stays the same; the helper চান (chan) takes the ending for আপনি.",
+    "wrong": [
+     "",
+     "চাও (chao) is the helper for তুমি / তোমরা, not for আপনি. The helper takes the person's ending.",
+     "চায় (chay) is the helper for সে / তারা, not for আপনি. The helper takes the person's ending.",
+     "চাই (chai) is the helper for আমি / আমরা, not for আপনি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে চিঠি লিখতে ___।",
+     "ro": "she chithi likhte ___."
+    },
+    "options": [
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     },
+     {
+      "bn": "চান",
+      "ro": "chan"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     }
+    ],
+    "answer": 0,
+    "why": "সে চিঠি লিখতে চায়। (she chithi likhte chay.) means 'He / she want(s) to write a letter.' The main verb stays the same; the helper চায় (chay) takes the ending for সে.",
+    "wrong": [
+     "",
+     "চান (chan) is the helper for আপনি / তিনি, not for সে. The helper takes the person's ending.",
+     "চাই (chai) is the helper for আমি / আমরা, not for সে. The helper takes the person's ending.",
+     "চাস (chas) is the helper for তুই, not for সে. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুই বই কিনতে ___।",
+     "ro": "tui boi kinte ___."
+    },
+    "options": [
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     },
+     {
+      "bn": "চান",
+      "ro": "chan"
+     }
+    ],
+    "answer": 0,
+    "why": "তুই বই কিনতে চাস। (tui boi kinte chas.) means 'You want to buy a book.' The main verb stays the same; the helper চাস (chas) takes the ending for তুই.",
+    "wrong": [
+     "",
+     "চাই (chai) is the helper for আমি / আমরা, not for তুই. The helper takes the person's ending.",
+     "চাও (chao) is the helper for তুমি / তোমরা, not for তুই. The helper takes the person's ending.",
+     "চান (chan) is the helper for আপনি / তিনি, not for তুই. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি ভাত খেতে ___।",
+     "ro": "tumi bhat khete ___."
+    },
+    "options": [
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     },
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     },
+     {
+      "bn": "চান",
+      "ro": "chan"
+     },
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি ভাত খেতে চাও। (tumi bhat khete chao.) means 'You want to eat rice.' The main verb stays the same; the helper চাও (chao) takes the ending for তুমি.",
+    "wrong": [
+     "",
+     "চাস (chas) is the helper for তুই, not for তুমি. The helper takes the person's ending.",
+     "চান (chan) is the helper for আপনি / তিনি, not for তুমি. The helper takes the person's ending.",
+     "চায় (chay) is the helper for সে / তারা, not for তুমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি বাজারে যেতে ___।",
+     "ro": "apni bajare jete ___."
+    },
+    "options": [
+     {
+      "bn": "চান",
+      "ro": "chan"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     },
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বাজারে যেতে চান। (apni bajare jete chan.) means 'You want to go to the market.' The main verb stays the same; the helper চান (chan) takes the ending for আপনি.",
+    "wrong": [
+     "",
+     "চাও (chao) is the helper for তুমি / তোমরা, not for আপনি. The helper takes the person's ending.",
+     "চায় (chay) is the helper for সে / তারা, not for আপনি. The helper takes the person's ending.",
+     "চাই (chai) is the helper for আমি / আমরা, not for আপনি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি কাজ করতে ___।",
+     "ro": "ami kaj korte ___."
+    },
+    "options": [
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     },
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি কাজ করতে চাই। (ami kaj korte chai.) means 'I want to do the work.' The main verb stays the same; the helper চাই (chai) takes the ending for আমি.",
+    "wrong": [
+     "",
+     "চায় (chay) is the helper for সে / তারা, not for আমি. The helper takes the person's ending.",
+     "চাস (chas) is the helper for তুই, not for আমি. The helper takes the person's ending.",
+     "চাও (chao) is the helper for তুমি / তোমরা, not for আমি. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the helper that fits the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে ছবি দেখতে ___।",
+     "ro": "she chhobi dekhte ___."
+    },
+    "options": [
+     {
+      "bn": "চায়",
+      "ro": "chay"
+     },
+     {
+      "bn": "চাই",
+      "ro": "chai"
+     },
+     {
+      "bn": "চাস",
+      "ro": "chas"
+     },
+     {
+      "bn": "চাও",
+      "ro": "chao"
+     }
+    ],
+    "answer": 0,
+    "why": "সে ছবি দেখতে চায়। (she chhobi dekhte chay.) means 'He / she want(s) to watch a film.' The main verb stays the same; the helper চায় (chay) takes the ending for সে.",
+    "wrong": [
+     "",
+     "চাই (chai) is the helper for আমি / আমরা, not for সে. The helper takes the person's ending.",
+     "চাস (chas) is the helper for তুই, not for সে. The helper takes the person's ending.",
+     "চাও (chao) is the helper for তুমি / তোমরা, not for সে. The helper takes the person's ending."
+    ],
+    "tag": "Add the helper"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি আগরতলা ___ পারি।",
+     "ro": "ami agartala ___ pari."
+    },
+    "options": [
+     {
+      "bn": "ঘুরতে",
+      "ro": "ghurte"
+     },
+     {
+      "bn": "ঘুরে",
+      "ro": "ghure"
+     },
+     {
+      "bn": "ঘুরি",
+      "ro": "ghuri"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি আগরতলা ঘুরতে পারি। (ami agartala ghurte pari.) means 'I can look around Agartala.' With পারা, চাওয়া and হবে the main verb takes -তে (ঘুরতে), and it never changes for person.",
+    "wrong": [
+     "",
+     "ঘুরে (ghure) is the -এ form ('having done'). With পারি the main verb needs -তে.",
+     "ঘুরি (ghuri) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি গান ___ পারো।",
+     "ro": "tumi gan ___ paro."
+    },
+    "options": [
+     {
+      "bn": "শুনতে",
+      "ro": "shunte"
+     },
+     {
+      "bn": "শুনে",
+      "ro": "shune"
+     },
+     {
+      "bn": "শুনি",
+      "ro": "shuni"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি গান শুনতে পারো। (tumi gan shunte paro.) means 'You can listen to a song.' With পারা, চাওয়া and হবে the main verb takes -তে (শুনতে), and it never changes for person.",
+    "wrong": [
+     "",
+     "শুনে (shune) is the -এ form ('having done'). With পারো the main verb needs -তে.",
+     "শুনি (shuni) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি বাংলা ___ পারেন।",
+     "ro": "apni bangla ___ paren."
+    },
+    "options": [
+     {
+      "bn": "বলতে",
+      "ro": "bolte"
+     },
+     {
+      "bn": "বলে",
+      "ro": "bole"
+     },
+     {
+      "bn": "বলি",
+      "ro": "boli"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বাংলা বলতে পারেন। (apni bangla bolte paren.) means 'You can speak Bengali.' With পারা, চাওয়া and হবে the main verb takes -তে (বলতে), and it never changes for person.",
+    "wrong": [
+     "",
+     "বলে (bole) is the -এ form ('having done'). With পারেন the main verb needs -তে.",
+     "বলি (boli) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে এখানে ___ পারে।",
+     "ro": "she ekhane ___ pare."
+    },
+    "options": [
+     {
+      "bn": "আসতে",
+      "ro": "aste"
+     },
+     {
+      "bn": "এসে",
+      "ro": "eshe"
+     },
+     {
+      "bn": "আসি",
+      "ro": "ashi"
+     }
+    ],
+    "answer": 0,
+    "why": "সে এখানে আসতে পারে। (she ekhane aste pare.) means 'He / she can come here.' With পারা, চাওয়া and হবে the main verb takes -তে (আসতে), and it never changes for person.",
+    "wrong": [
+     "",
+     "এসে (eshe) is the -এ form ('having done'). With পারে the main verb needs -তে.",
+     "আসি (ashi) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি বই ___ চাই।",
+     "ro": "ami boi ___ chai."
+    },
+    "options": [
+     {
+      "bn": "পড়তে",
+      "ro": "porte"
+     },
+     {
+      "bn": "পড়ে",
+      "ro": "pore"
+     },
+     {
+      "bn": "পড়ি",
+      "ro": "pori"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি বই পড়তে চাই। (ami boi porte chai.) means 'I want to read a book.' With পারা, চাওয়া and হবে the main verb takes -তে (পড়তে), and it never changes for person.",
+    "wrong": [
+     "",
+     "পড়ে (pore) is the -এ form ('having done'). With চাই the main verb needs -তে.",
+     "পড়ি (pori) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "তুমি গাড়ি ___ চাও।",
+     "ro": "tumi gari ___ chao."
+    },
+    "options": [
+     {
+      "bn": "চালাতে",
+      "ro": "chalate"
+     },
+     {
+      "bn": "চালিয়ে",
+      "ro": "chaliye"
+     },
+     {
+      "bn": "চালাই",
+      "ro": "chalai"
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি গাড়ি চালাতে চাও। (tumi gari chalate chao.) means 'You want to drive a car.' With পারা, চাওয়া and হবে the main verb takes -তে (চালাতে), and it never changes for person.",
+    "wrong": [
+     "",
+     "চালিয়ে (chaliye) is the -এ form ('having done'). With চাও the main verb needs -তে.",
+     "চালাই (chalai) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি ছবি ___ চান।",
+     "ro": "apni chhobi ___ chan."
+    },
+    "options": [
+     {
+      "bn": "দেখতে",
+      "ro": "dekhte"
+     },
+     {
+      "bn": "দেখে",
+      "ro": "dekhe"
+     },
+     {
+      "bn": "দেখি",
+      "ro": "dekhi"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি ছবি দেখতে চান। (apni chhobi dekhte chan.) means 'You want to watch a film.' With পারা, চাওয়া and হবে the main verb takes -তে (দেখতে), and it never changes for person.",
+    "wrong": [
+     "",
+     "দেখে (dekhe) is the -এ form ('having done'). With চান the main verb needs -তে.",
+     "দেখি (dekhi) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি কাজ ___ পারব।",
+     "ro": "ami kaj ___ parbo."
+    },
+    "options": [
+     {
+      "bn": "করতে",
+      "ro": "korte"
+     },
+     {
+      "bn": "করে",
+      "ro": "kore"
+     },
+     {
+      "bn": "করি",
+      "ro": "kori"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি কাজ করতে পারব। (ami kaj korte parbo.) means 'I will be able to do the work.' With পারা, চাওয়া and হবে the main verb takes -তে (করতে), and it never changes for person.",
+    "wrong": [
+     "",
+     "করে (kore) is the -এ form ('having done'). With পারব the main verb needs -তে.",
+     "করি (kori) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আপনি বাজারে ___ পারবেন।",
+     "ro": "apni bajare ___ parben."
+    },
+    "options": [
+     {
+      "bn": "যেতে",
+      "ro": "jete"
+     },
+     {
+      "bn": "গিয়ে",
+      "ro": "giye"
+     },
+     {
+      "bn": "যাই",
+      "ro": "jai"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি বাজারে যেতে পারবেন। (apni bajare jete parben.) means 'You will be able to go to the market.' With পারা, চাওয়া and হবে the main verb takes -তে (যেতে), and it never changes for person.",
+    "wrong": [
+     "",
+     "গিয়ে (giye) is the -এ form ('having done'). With পারবেন the main verb needs -তে.",
+     "যাই (jai) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "ভাত ___ নাও।",
+     "ro": "bhat ___ nao."
+    },
+    "options": [
+     {
+      "bn": "খেয়ে",
+      "ro": "kheye"
+     },
+     {
+      "bn": "খেতে",
+      "ro": "khete"
+     },
+     {
+      "bn": "খাই",
+      "ro": "khai"
+     }
+    ],
+    "answer": 0,
+    "why": "'Go ahead and eat the rice.' This is pattern 2: the main verb takes -এ (খেয়ে), then the helper.",
+    "wrong": [
+     "",
+     "খেতে (khete) is not the -এ form. Helpers like নেওয়া, দেওয়া, যাওয়া and ফেলা need the main verb in -এ.",
+     "খাই (khai) is not the -এ form. Helpers like নেওয়া, দেওয়া, যাওয়া and ফেলা need the main verb in -এ."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "কাজটা ___ দিচ্ছি।",
+     "ro": "kajta ___ dichchhi."
+    },
+    "options": [
+     {
+      "bn": "করে",
+      "ro": "kore"
+     },
+     {
+      "bn": "করতে",
+      "ro": "korte"
+     },
+     {
+      "bn": "করি",
+      "ro": "kori"
+     }
+    ],
+    "answer": 0,
+    "why": "'I'll do the work for you.' This is pattern 2: the main verb takes -এ (করে), then the helper.",
+    "wrong": [
+     "",
+     "করতে (korte) is not the -এ form. Helpers like নেওয়া, দেওয়া, যাওয়া and ফেলা need the main verb in -এ.",
+     "করি (kori) is not the -এ form. Helpers like নেওয়া, দেওয়া, যাওয়া and ফেলা need the main verb in -এ."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সব ___ ফেলেছি।",
+     "ro": "shob ___ phelechhi."
+    },
+    "options": [
+     {
+      "bn": "খেয়ে",
+      "ro": "kheye"
+     },
+     {
+      "bn": "খেতে",
+      "ro": "khete"
+     },
+     {
+      "bn": "খাই",
+      "ro": "khai"
+     }
+    ],
+    "answer": 0,
+    "why": "'I've eaten it all up.' This is pattern 2: the main verb takes -এ (খেয়ে), then the helper.",
+    "wrong": [
+     "",
+     "খেতে (khete) is not the -এ form. Helpers like নেওয়া, দেওয়া, যাওয়া and ফেলা need the main verb in -এ.",
+     "খাই (khai) is not the -এ form. Helpers like নেওয়া, দেওয়া, যাওয়া and ফেলা need the main verb in -এ."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the main verb.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "আমি নাম ___ গেছি।",
+     "ro": "ami nam ___ gechhi."
+    },
+    "options": [
+     {
+      "bn": "ভুলে",
+      "ro": "bhule"
+     },
+     {
+      "bn": "ভুলতে",
+      "ro": "bhulte"
+     },
+     {
+      "bn": "ভুলি",
+      "ro": "bhuli"
+     }
+    ],
+    "answer": 0,
+    "why": "'I've forgotten the name.' This is pattern 2: the main verb takes -এ (ভুলে), then the helper.",
+    "wrong": [
+     "",
+     "ভুলতে (bhulte) is not the -এ form. Helpers like নেওয়া, দেওয়া, যাওয়া and ফেলা need the main verb in -এ.",
+     "ভুলি (bhuli) is not the -এ form. Helpers like নেওয়া, দেওয়া, যাওয়া and ফেলা need the main verb in -এ."
+    ],
+    "tag": "Which form of the main verb?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাল কাজ করতে হবে।",
+     "ro": "___ kal kaj korte hobe."
+    },
+    "options": [
+     {
+      "bn": "আমাকে",
+      "ro": "amake"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "আমার",
+      "ro": "amar"
+     }
+    ],
+    "answer": 0,
+    "why": "আমাকে কাল কাজ করতে হবে। (amake kal kaj korte hobe.) means 'I have to do the work tomorrow.' With হবে / হয় the person takes the -কে form: আমাকে (amake).",
+    "wrong": [
+     "",
+     "আমি (ami) is the subject form. With হবে (have to) the person takes the -কে form.",
+     "আমার (amar) is 'whose'. It does not say who has to do it."
+    ],
+    "tag": "Who has to?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাল বাজারে যেতে হবে।",
+     "ro": "___ kal bajare jete hobe."
+    },
+    "options": [
+     {
+      "bn": "তোমাকে",
+      "ro": "tomake"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তোমার",
+      "ro": "tomar"
+     }
+    ],
+    "answer": 0,
+    "why": "তোমাকে কাল বাজারে যেতে হবে। (tomake kal bajare jete hobe.) means 'You have to go to the market tomorrow.' With হবে / হয় the person takes the -কে form: তোমাকে (tomake).",
+    "wrong": [
+     "",
+     "তুমি (tumi) is the subject form. With হবে (have to) the person takes the -কে form.",
+     "তোমার (tomar) is 'whose'. It does not say who has to do it."
+    ],
+    "tag": "Who has to?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাল আগরতলা ঘুরতে হবে।",
+     "ro": "___ kal agartala ghurte hobe."
+    },
+    "options": [
+     {
+      "bn": "আপনাকে",
+      "ro": "apnake"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "আপনার",
+      "ro": "apnar"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনাকে কাল আগরতলা ঘুরতে হবে। (apnake kal agartala ghurte hobe.) means 'You (respectful) have to look around Agartala tomorrow.' With হবে / হয় the person takes the -কে form: আপনাকে (apnake).",
+    "wrong": [
+     "",
+     "আপনি (apni) is the subject form. With হবে (have to) the person takes the -কে form.",
+     "আপনার (apnar) is 'whose'. It does not say who has to do it."
+    ],
+    "tag": "Who has to?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাল বই পড়তে হবে।",
+     "ro": "___ kal boi porte hobe."
+    },
+    "options": [
+     {
+      "bn": "তাকে",
+      "ro": "take"
+     },
+     {
+      "bn": "সে",
+      "ro": "she"
+     },
+     {
+      "bn": "তার",
+      "ro": "tar"
+     }
+    ],
+    "answer": 0,
+    "why": "তাকে কাল বই পড়তে হবে। (take kal boi porte hobe.) means 'He / she has to read a book tomorrow.' With হবে / হয় the person takes the -কে form: তাকে (take).",
+    "wrong": [
+     "",
+     "সে (she) is the subject form. With হবে (have to) the person takes the -কে form.",
+     "তার (tar) is 'whose'. It does not say who has to do it."
+    ],
+    "tag": "Who has to?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাল বাজারে যেতে হবে।",
+     "ro": "___ kal bajare jete hobe."
+    },
+    "options": [
+     {
+      "bn": "তোকে",
+      "ro": "toke"
+     },
+     {
+      "bn": "তুই",
+      "ro": "tui"
+     },
+     {
+      "bn": "তোর",
+      "ro": "tor"
+     }
+    ],
+    "answer": 0,
+    "why": "তোকে কাল বাজারে যেতে হবে। (toke kal bajare jete hobe.) means 'You (very familiar) have to go to the market tomorrow.' With হবে / হয় the person takes the -কে form: তোকে (toke).",
+    "wrong": [
+     "",
+     "তুই (tui) is the subject form. With হবে (have to) the person takes the -কে form.",
+     "তোর (tor) is 'whose'. It does not say who has to do it."
+    ],
+    "tag": "Who has to?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাল ছবি দেখতে হবে।",
+     "ro": "___ kal chhobi dekhte hobe."
+    },
+    "options": [
+     {
+      "bn": "আমাকে",
+      "ro": "amake"
+     },
+     {
+      "bn": "আমি",
+      "ro": "ami"
+     },
+     {
+      "bn": "আমার",
+      "ro": "amar"
+     }
+    ],
+    "answer": 0,
+    "why": "আমাকে কাল ছবি দেখতে হবে। (amake kal chhobi dekhte hobe.) means 'I have to watch a film tomorrow.' With হবে / হয় the person takes the -কে form: আমাকে (amake).",
+    "wrong": [
+     "",
+     "আমি (ami) is the subject form. With হবে (have to) the person takes the -কে form.",
+     "আমার (amar) is 'whose'. It does not say who has to do it."
+    ],
+    "tag": "Who has to?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাল কাজ করতে হবে।",
+     "ro": "___ kal kaj korte hobe."
+    },
+    "options": [
+     {
+      "bn": "তোমাকে",
+      "ro": "tomake"
+     },
+     {
+      "bn": "তুমি",
+      "ro": "tumi"
+     },
+     {
+      "bn": "তোমার",
+      "ro": "tomar"
+     }
+    ],
+    "answer": 0,
+    "why": "তোমাকে কাল কাজ করতে হবে। (tomake kal kaj korte hobe.) means 'You have to do the work tomorrow.' With হবে / হয় the person takes the -কে form: তোমাকে (tomake).",
+    "wrong": [
+     "",
+     "তুমি (tumi) is the subject form. With হবে (have to) the person takes the -কে form.",
+     "তোমার (tomar) is 'whose'. It does not say who has to do it."
+    ],
+    "tag": "Who has to?"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form of the person.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ কাল চিঠি লিখতে হবে।",
+     "ro": "___ kal chithi likhte hobe."
+    },
+    "options": [
+     {
+      "bn": "আপনাকে",
+      "ro": "apnake"
+     },
+     {
+      "bn": "আপনি",
+      "ro": "apni"
+     },
+     {
+      "bn": "আপনার",
+      "ro": "apnar"
+     }
+    ],
+    "answer": 0,
+    "why": "আপনাকে কাল চিঠি লিখতে হবে। (apnake kal chithi likhte hobe.) means 'You (respectful) have to write a letter tomorrow.' With হবে / হয় the person takes the -কে form: আপনাকে (apnake).",
+    "wrong": [
+     "",
+     "আপনি (apni) is the subject form. With হবে (have to) the person takes the -কে form.",
+     "আপনার (apnar) is 'whose'. It does not say who has to do it."
+    ],
+    "tag": "Who has to?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “I cannot speak Bengali.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি বাংলা বলতে পারি না।",
+      "ro": "ami bangla bolte pari na."
+     },
+     {
+      "bn": "আমি বাংলা বলতে না পারি।",
+      "ro": "ami bangla bolte na pari."
+     },
+     {
+      "bn": "আমি বাংলা না বলতে পারি।",
+      "ro": "ami bangla na bolte pari."
+     },
+     {
+      "bn": "আমি বাংলা বলতে পারি।",
+      "ro": "ami bangla bolte pari."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি বাংলা বলতে পারি না। (ami bangla bolte pari na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "আমি বাংলা বলতে না পারি। puts না between the main verb and the helper. না belongs after the helper.",
+     "আমি বাংলা না বলতে পারি। puts না before the main verb. না belongs after the helper.",
+     "আমি বাংলা বলতে পারি। (ami bangla bolte pari.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “You cannot eat rice.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি ভাত খেতে পারো না।",
+      "ro": "tumi bhat khete paro na."
+     },
+     {
+      "bn": "তুমি ভাত খেতে না পারো।",
+      "ro": "tumi bhat khete na paro."
+     },
+     {
+      "bn": "তুমি ভাত না খেতে পারো।",
+      "ro": "tumi bhat na khete paro."
+     },
+     {
+      "bn": "তুমি ভাত খেতে পারো।",
+      "ro": "tumi bhat khete paro."
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি ভাত খেতে পারো না। (tumi bhat khete paro na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "তুমি ভাত খেতে না পারো। puts না between the main verb and the helper. না belongs after the helper.",
+     "তুমি ভাত না খেতে পারো। puts না before the main verb. না belongs after the helper.",
+     "তুমি ভাত খেতে পারো। (tumi bhat khete paro.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “I do not want to go to the market.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি বাজারে যেতে চাই না।",
+      "ro": "ami bajare jete chai na."
+     },
+     {
+      "bn": "আমি বাজারে যেতে না চাই।",
+      "ro": "ami bajare jete na chai."
+     },
+     {
+      "bn": "আমি বাজারে না যেতে চাই।",
+      "ro": "ami bajare na jete chai."
+     },
+     {
+      "bn": "আমি বাজারে যেতে চাই।",
+      "ro": "ami bajare jete chai."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি বাজারে যেতে চাই না। (ami bajare jete chai na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "আমি বাজারে যেতে না চাই। puts না between the main verb and the helper. না belongs after the helper.",
+     "আমি বাজারে না যেতে চাই। puts না before the main verb. না belongs after the helper.",
+     "আমি বাজারে যেতে চাই। (ami bajare jete chai.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “I will not be able to eat rice.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি ভাত খেতে পারব না।",
+      "ro": "ami bhat khete parbo na."
+     },
+     {
+      "bn": "আমি ভাত খেতে না পারব।",
+      "ro": "ami bhat khete na parbo."
+     },
+     {
+      "bn": "আমি ভাত না খেতে পারব।",
+      "ro": "ami bhat na khete parbo."
+     },
+     {
+      "bn": "আমি ভাত খেতে পারব।",
+      "ro": "ami bhat khete parbo."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি ভাত খেতে পারব না। (ami bhat khete parbo na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "আমি ভাত খেতে না পারব। puts না between the main verb and the helper. না belongs after the helper.",
+     "আমি ভাত না খেতে পারব। puts না before the main verb. না belongs after the helper.",
+     "আমি ভাত খেতে পারব। (ami bhat khete parbo.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “He / she does not want to speak Bengali.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সে বাংলা বলতে চায় না।",
+      "ro": "she bangla bolte chay na."
+     },
+     {
+      "bn": "সে বাংলা বলতে না চায়।",
+      "ro": "she bangla bolte na chay."
+     },
+     {
+      "bn": "সে বাংলা না বলতে চায়।",
+      "ro": "she bangla na bolte chay."
+     },
+     {
+      "bn": "সে বাংলা বলতে চায়।",
+      "ro": "she bangla bolte chay."
+     }
+    ],
+    "answer": 0,
+    "why": "সে বাংলা বলতে চায় না। (she bangla bolte chay na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "সে বাংলা বলতে না চায়। puts না between the main verb and the helper. না belongs after the helper.",
+     "সে বাংলা না বলতে চায়। puts না before the main verb. না belongs after the helper.",
+     "সে বাংলা বলতে চায়। (she bangla bolte chay.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “You are not able to drive a car.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি গাড়ি চালাতে পারছেন না।",
+      "ro": "apni gari chalate parchhen na."
+     },
+     {
+      "bn": "আপনি গাড়ি চালাতে না পারছেন।",
+      "ro": "apni gari chalate na parchhen."
+     },
+     {
+      "bn": "আপনি গাড়ি না চালাতে পারছেন।",
+      "ro": "apni gari na chalate parchhen."
+     },
+     {
+      "bn": "আপনি গাড়ি চালাতে পারছেন।",
+      "ro": "apni gari chalate parchhen."
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি গাড়ি চালাতে পারছেন না। (apni gari chalate parchhen na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "আপনি গাড়ি চালাতে না পারছেন। puts না between the main verb and the helper. না belongs after the helper.",
+     "আপনি গাড়ি না চালাতে পারছেন। puts না before the main verb. না belongs after the helper.",
+     "আপনি গাড়ি চালাতে পারছেন। (apni gari chalate parchhen.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “You cannot come here.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি এখানে আসতে পারেন না।",
+      "ro": "apni ekhane aste paren na."
+     },
+     {
+      "bn": "আপনি এখানে আসতে না পারেন।",
+      "ro": "apni ekhane aste na paren."
+     },
+     {
+      "bn": "আপনি এখানে না আসতে পারেন।",
+      "ro": "apni ekhane na aste paren."
+     },
+     {
+      "bn": "আপনি এখানে আসতে পারেন।",
+      "ro": "apni ekhane aste paren."
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি এখানে আসতে পারেন না। (apni ekhane aste paren na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "আপনি এখানে আসতে না পারেন। puts না between the main verb and the helper. না belongs after the helper.",
+     "আপনি এখানে না আসতে পারেন। puts না before the main verb. না belongs after the helper.",
+     "আপনি এখানে আসতে পারেন। (apni ekhane aste paren.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “You do not want to read a book.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি বই পড়তে চাও না।",
+      "ro": "tumi boi porte chao na."
+     },
+     {
+      "bn": "তুমি বই পড়তে না চাও।",
+      "ro": "tumi boi porte na chao."
+     },
+     {
+      "bn": "তুমি বই না পড়তে চাও।",
+      "ro": "tumi boi na porte chao."
+     },
+     {
+      "bn": "তুমি বই পড়তে চাও।",
+      "ro": "tumi boi porte chao."
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি বই পড়তে চাও না। (tumi boi porte chao na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "তুমি বই পড়তে না চাও। puts না between the main verb and the helper. না belongs after the helper.",
+     "তুমি বই না পড়তে চাও। puts না before the main verb. না belongs after the helper.",
+     "তুমি বই পড়তে চাও। (tumi boi porte chao.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “You will not be able to write a letter.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি চিঠি লিখতে পারবেন না।",
+      "ro": "apni chithi likhte parben na."
+     },
+     {
+      "bn": "আপনি চিঠি লিখতে না পারবেন।",
+      "ro": "apni chithi likhte na parben."
+     },
+     {
+      "bn": "আপনি চিঠি না লিখতে পারবেন।",
+      "ro": "apni chithi na likhte parben."
+     },
+     {
+      "bn": "আপনি চিঠি লিখতে পারবেন।",
+      "ro": "apni chithi likhte parben."
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি চিঠি লিখতে পারবেন না। (apni chithi likhte parben na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "আপনি চিঠি লিখতে না পারবেন। puts না between the main verb and the helper. না belongs after the helper.",
+     "আপনি চিঠি না লিখতে পারবেন। puts না before the main verb. না belongs after the helper.",
+     "আপনি চিঠি লিখতে পারবেন। (apni chithi likhte parben.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "Which sentence means “He / she cannot listen to a song.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সে গান শুনতে পারে না।",
+      "ro": "she gan shunte pare na."
+     },
+     {
+      "bn": "সে গান শুনতে না পারে।",
+      "ro": "she gan shunte na pare."
+     },
+     {
+      "bn": "সে গান না শুনতে পারে।",
+      "ro": "she gan na shunte pare."
+     },
+     {
+      "bn": "সে গান শুনতে পারে।",
+      "ro": "she gan shunte pare."
+     }
+    ],
+    "answer": 0,
+    "why": "সে গান শুনতে পারে না। (she gan shunte pare na.): put না after the helper. The main verb does not change.",
+    "wrong": [
+     "",
+     "সে গান শুনতে না পারে। puts না between the main verb and the helper. না belongs after the helper.",
+     "সে গান না শুনতে পারে। puts না before the main verb. না belongs after the helper.",
+     "সে গান শুনতে পারে। (she gan shunte pare.) has no না, so it is positive."
+    ],
+    "tag": "Make it negative"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমি বাংলা বলতে পারি।",
+     "ro": "ami bangla bolte pari."
+    },
+    "options": [
+     "I can speak Bengali.",
+     "You will be able to drive a car.",
+     "I don't want to listen to a song.",
+     "I have to go to the office every day."
+    ],
+    "answer": 0,
+    "why": "আমি বাংলা বলতে পারি। (ami bangla bolte pari.) means “I can speak Bengali.”",
+    "wrong": [
+     "",
+     "“You will be able to drive a car.” is the meaning of আপনি গাড়ি চালাতে পারবেন।, a different sentence.",
+     "“I don't want to listen to a song.” is the meaning of আমি গান শুনতে চাই না।, a different sentence.",
+     "“I have to go to the office every day.” is the meaning of আমাকে রোজ অফিস যেতে হয়।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "তুমি ভাত খেতে পারো।",
+     "ro": "tumi bhat khete paro."
+    },
+    "options": [
+     "You can eat rice.",
+     "I want to eat rice.",
+     "I can't see anything.",
+     "I won't have to come."
+    ],
+    "answer": 0,
+    "why": "তুমি ভাত খেতে পারো। (tumi bhat khete paro.) means “You can eat rice.”",
+    "wrong": [
+     "",
+     "“I want to eat rice.” is the meaning of আমি ভাত খেতে চাই।, a different sentence.",
+     "“I can't see anything.” is the meaning of আমি কিছু দেখতে পাচ্ছি না।, a different sentence.",
+     "“I won't have to come.” is the meaning of আমাকে আসতে হবে না।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "সে বই পড়তে পারে।",
+     "ro": "she boi porte pare."
+    },
+    "options": [
+     "He / she can read a book.",
+     "You want to go to the market.",
+     "Can you hear me?",
+     "Go ahead and eat!"
+    ],
+    "answer": 0,
+    "why": "সে বই পড়তে পারে। (she boi porte pare.) means “He / she can read a book.”",
+    "wrong": [
+     "",
+     "“You want to go to the market.” is the meaning of তুমি বাজারে যেতে চাও।, a different sentence.",
+     "“Can you hear me?” is the meaning of শুনতে পাচ্ছেন?, a different sentence.",
+     "“Go ahead and eat!” is the meaning of খেয়ে নাও!, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আপনি গাড়ি চালাতে পারবেন।",
+     "ro": "apni gari chalate parben."
+    },
+    "options": [
+     "You will be able to drive a car.",
+     "He / she wants to write a letter.",
+     "You have to go tomorrow.",
+     "I've forgotten."
+    ],
+    "answer": 0,
+    "why": "আপনি গাড়ি চালাতে পারবেন। (apni gari chalate parben.) means “You will be able to drive a car.”",
+    "wrong": [
+     "",
+     "“He / she wants to write a letter.” is the meaning of সে চিঠি লিখতে চায়।, a different sentence.",
+     "“You have to go tomorrow.” is the meaning of তোমাকে কাল যেতে হবে।, a different sentence.",
+     "“I've forgotten.” is the meaning of আমি ভুলে গেছি।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমি ভাত খেতে চাই।",
+     "ro": "ami bhat khete chai."
+    },
+    "options": [
+     "I want to eat rice.",
+     "I don't want to listen to a song.",
+     "I have to go to the office every day.",
+     "I'll do it for you."
+    ],
+    "answer": 0,
+    "why": "আমি ভাত খেতে চাই। (ami bhat khete chai.) means “I want to eat rice.”",
+    "wrong": [
+     "",
+     "“I don't want to listen to a song.” is the meaning of আমি গান শুনতে চাই না।, a different sentence.",
+     "“I have to go to the office every day.” is the meaning of আমাকে রোজ অফিস যেতে হয়।, a different sentence.",
+     "“I'll do it for you.” is the meaning of করে দিচ্ছি।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "তুমি বাজারে যেতে চাও।",
+     "ro": "tumi bajare jete chao."
+    },
+    "options": [
+     "You want to go to the market.",
+     "I can't see anything.",
+     "I won't have to come.",
+     "I've eaten it all up."
+    ],
+    "answer": 0,
+    "why": "তুমি বাজারে যেতে চাও। (tumi bajare jete chao.) means “You want to go to the market.”",
+    "wrong": [
+     "",
+     "“I can't see anything.” is the meaning of আমি কিছু দেখতে পাচ্ছি না।, a different sentence.",
+     "“I won't have to come.” is the meaning of আমাকে আসতে হবে না।, a different sentence.",
+     "“I've eaten it all up.” is the meaning of খেয়ে ফেলেছি।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "সে চিঠি লিখতে চায়।",
+     "ro": "she chithi likhte chay."
+    },
+    "options": [
+     "He / she wants to write a letter.",
+     "Can you hear me?",
+     "Go ahead and eat!",
+     "Let me go."
+    ],
+    "answer": 0,
+    "why": "সে চিঠি লিখতে চায়। (she chithi likhte chay.) means “He / she wants to write a letter.”",
+    "wrong": [
+     "",
+     "“Can you hear me?” is the meaning of শুনতে পাচ্ছেন?, a different sentence.",
+     "“Go ahead and eat!” is the meaning of খেয়ে নাও!, a different sentence.",
+     "“Let me go.” is the meaning of আমাকে যেতে দাও।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমি গান শুনতে চাই না।",
+     "ro": "ami gan shunte chai na."
+    },
+    "options": [
+     "I don't want to listen to a song.",
+     "You have to go tomorrow.",
+     "I've forgotten.",
+     "I love eating fish."
+    ],
+    "answer": 0,
+    "why": "আমি গান শুনতে চাই না। (ami gan shunte chai na.) means “I don't want to listen to a song.”",
+    "wrong": [
+     "",
+     "“You have to go tomorrow.” is the meaning of তোমাকে কাল যেতে হবে।, a different sentence.",
+     "“I've forgotten.” is the meaning of আমি ভুলে গেছি।, a different sentence.",
+     "“I love eating fish.” is the meaning of আমি মাছ খেতে ভালোবাসি।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমি কিছু দেখতে পাচ্ছি না।",
+     "ro": "ami kichhu dekhte pachchhi na."
+    },
+    "options": [
+     "I can't see anything.",
+     "I have to go to the office every day.",
+     "I'll do it for you.",
+     "I could not understand."
+    ],
+    "answer": 0,
+    "why": "আমি কিছু দেখতে পাচ্ছি না। (ami kichhu dekhte pachchhi na.) means “I can't see anything.”",
+    "wrong": [
+     "",
+     "“I have to go to the office every day.” is the meaning of আমাকে রোজ অফিস যেতে হয়।, a different sentence.",
+     "“I'll do it for you.” is the meaning of করে দিচ্ছি।, a different sentence.",
+     "“I could not understand.” is the meaning of আমি বুঝতে পারলাম না।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "শুনতে পাচ্ছেন?",
+     "ro": "shunte pachchhen?"
+    },
+    "options": [
+     "Can you hear me?",
+     "I won't have to come.",
+     "I've eaten it all up.",
+     "I can speak Bengali."
+    ],
+    "answer": 0,
+    "why": "শুনতে পাচ্ছেন? (shunte pachchhen?) means “Can you hear me?”",
+    "wrong": [
+     "",
+     "“I won't have to come.” is the meaning of আমাকে আসতে হবে না।, a different sentence.",
+     "“I've eaten it all up.” is the meaning of খেয়ে ফেলেছি।, a different sentence.",
+     "“I can speak Bengali.” is the meaning of আমি বাংলা বলতে পারি।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "তোমাকে কাল যেতে হবে।",
+     "ro": "tomake kal jete hobe."
+    },
+    "options": [
+     "You have to go tomorrow.",
+     "Go ahead and eat!",
+     "Let me go.",
+     "You can eat rice."
+    ],
+    "answer": 0,
+    "why": "তোমাকে কাল যেতে হবে। (tomake kal jete hobe.) means “You have to go tomorrow.”",
+    "wrong": [
+     "",
+     "“Go ahead and eat!” is the meaning of খেয়ে নাও!, a different sentence.",
+     "“Let me go.” is the meaning of আমাকে যেতে দাও।, a different sentence.",
+     "“You can eat rice.” is the meaning of তুমি ভাত খেতে পারো।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমাকে রোজ অফিস যেতে হয়।",
+     "ro": "amake roj office jete hoy."
+    },
+    "options": [
+     "I have to go to the office every day.",
+     "I've forgotten.",
+     "I love eating fish.",
+     "He / she can read a book."
+    ],
+    "answer": 0,
+    "why": "আমাকে রোজ অফিস যেতে হয়। (amake roj office jete hoy.) means “I have to go to the office every day.”",
+    "wrong": [
+     "",
+     "“I've forgotten.” is the meaning of আমি ভুলে গেছি।, a different sentence.",
+     "“I love eating fish.” is the meaning of আমি মাছ খেতে ভালোবাসি।, a different sentence.",
+     "“He / she can read a book.” is the meaning of সে বই পড়তে পারে।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমাকে আসতে হবে না।",
+     "ro": "amake aste hobe na."
+    },
+    "options": [
+     "I won't have to come.",
+     "I'll do it for you.",
+     "I could not understand.",
+     "You will be able to drive a car."
+    ],
+    "answer": 0,
+    "why": "আমাকে আসতে হবে না। (amake aste hobe na.) means “I won't have to come.”",
+    "wrong": [
+     "",
+     "“I'll do it for you.” is the meaning of করে দিচ্ছি।, a different sentence.",
+     "“I could not understand.” is the meaning of আমি বুঝতে পারলাম না।, a different sentence.",
+     "“You will be able to drive a car.” is the meaning of আপনি গাড়ি চালাতে পারবেন।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "খেয়ে নাও!",
+     "ro": "kheye nao!"
+    },
+    "options": [
+     "Go ahead and eat!",
+     "I've eaten it all up.",
+     "I can speak Bengali.",
+     "I want to eat rice."
+    ],
+    "answer": 0,
+    "why": "খেয়ে নাও! (kheye nao!) means “Go ahead and eat!”",
+    "wrong": [
+     "",
+     "“I've eaten it all up.” is the meaning of খেয়ে ফেলেছি।, a different sentence.",
+     "“I can speak Bengali.” is the meaning of আমি বাংলা বলতে পারি।, a different sentence.",
+     "“I want to eat rice.” is the meaning of আমি ভাত খেতে চাই।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমি ভুলে গেছি।",
+     "ro": "ami bhule gechhi."
+    },
+    "options": [
+     "I've forgotten.",
+     "Let me go.",
+     "You can eat rice.",
+     "You want to go to the market."
+    ],
+    "answer": 0,
+    "why": "আমি ভুলে গেছি। (ami bhule gechhi.) means “I've forgotten.”",
+    "wrong": [
+     "",
+     "“Let me go.” is the meaning of আমাকে যেতে দাও।, a different sentence.",
+     "“You can eat rice.” is the meaning of তুমি ভাত খেতে পারো।, a different sentence.",
+     "“You want to go to the market.” is the meaning of তুমি বাজারে যেতে চাও।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "করে দিচ্ছি।",
+     "ro": "kore dichchhi."
+    },
+    "options": [
+     "I'll do it for you.",
+     "I love eating fish.",
+     "He / she can read a book.",
+     "He / she wants to write a letter."
+    ],
+    "answer": 0,
+    "why": "করে দিচ্ছি। (kore dichchhi.) means “I'll do it for you.”",
+    "wrong": [
+     "",
+     "“I love eating fish.” is the meaning of আমি মাছ খেতে ভালোবাসি।, a different sentence.",
+     "“He / she can read a book.” is the meaning of সে বই পড়তে পারে।, a different sentence.",
+     "“He / she wants to write a letter.” is the meaning of সে চিঠি লিখতে চায়।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "খেয়ে ফেলেছি।",
+     "ro": "kheye phelechhi."
+    },
+    "options": [
+     "I've eaten it all up.",
+     "I could not understand.",
+     "You will be able to drive a car.",
+     "I don't want to listen to a song."
+    ],
+    "answer": 0,
+    "why": "খেয়ে ফেলেছি। (kheye phelechhi.) means “I've eaten it all up.”",
+    "wrong": [
+     "",
+     "“I could not understand.” is the meaning of আমি বুঝতে পারলাম না।, a different sentence.",
+     "“You will be able to drive a car.” is the meaning of আপনি গাড়ি চালাতে পারবেন।, a different sentence.",
+     "“I don't want to listen to a song.” is the meaning of আমি গান শুনতে চাই না।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমাকে যেতে দাও।",
+     "ro": "amake jete dao."
+    },
+    "options": [
+     "Let me go.",
+     "I can speak Bengali.",
+     "I want to eat rice.",
+     "I can't see anything."
+    ],
+    "answer": 0,
+    "why": "আমাকে যেতে দাও। (amake jete dao.) means “Let me go.”",
+    "wrong": [
+     "",
+     "“I can speak Bengali.” is the meaning of আমি বাংলা বলতে পারি।, a different sentence.",
+     "“I want to eat rice.” is the meaning of আমি ভাত খেতে চাই।, a different sentence.",
+     "“I can't see anything.” is the meaning of আমি কিছু দেখতে পাচ্ছি না।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমি মাছ খেতে ভালোবাসি।",
+     "ro": "ami machh khete bhalobashi."
+    },
+    "options": [
+     "I love eating fish.",
+     "You can eat rice.",
+     "You want to go to the market.",
+     "Can you hear me?"
+    ],
+    "answer": 0,
+    "why": "আমি মাছ খেতে ভালোবাসি। (ami machh khete bhalobashi.) means “I love eating fish.”",
+    "wrong": [
+     "",
+     "“You can eat rice.” is the meaning of তুমি ভাত খেতে পারো।, a different sentence.",
+     "“You want to go to the market.” is the meaning of তুমি বাজারে যেতে চাও।, a different sentence.",
+     "“Can you hear me?” is the meaning of শুনতে পাচ্ছেন?, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this sentence mean?",
+    "sentence": {
+     "bn": "আমি বুঝতে পারলাম না।",
+     "ro": "ami bujhte parlam na."
+    },
+    "options": [
+     "I could not understand.",
+     "He / she can read a book.",
+     "He / she wants to write a letter.",
+     "You have to go tomorrow."
+    ],
+    "answer": 0,
+    "why": "আমি বুঝতে পারলাম না। (ami bujhte parlam na.) means “I could not understand.”",
+    "wrong": [
+     "",
+     "“He / she can read a book.” is the meaning of সে বই পড়তে পারে।, a different sentence.",
+     "“He / she wants to write a letter.” is the meaning of সে চিঠি লিখতে চায়।, a different sentence.",
+     "“You have to go tomorrow.” is the meaning of তোমাকে কাল যেতে হবে।, a different sentence."
+    ],
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “I can speak Bengali.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি বাংলা বলতে পারি।",
+      "ro": "ami bangla bolte pari."
+     },
+     {
+      "bn": "সে বই পড়তে পারে।",
+      "ro": "she boi porte pare."
+     },
+     {
+      "bn": "তুমি বাজারে যেতে চাও।",
+      "ro": "tumi bajare jete chao."
+     },
+     {
+      "bn": "শুনতে পাচ্ছেন?",
+      "ro": "shunte pachchhen?"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি বাংলা বলতে পারি। (ami bangla bolte pari.) means “I can speak Bengali.”",
+    "wrong": [
+     "",
+     "সে বই পড়তে পারে। (she boi porte pare.) means “He / she can read a book.”.",
+     "তুমি বাজারে যেতে চাও। (tumi bajare jete chao.) means “You want to go to the market.”.",
+     "শুনতে পাচ্ছেন? (shunte pachchhen?) means “Can you hear me?”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “You can eat rice.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি ভাত খেতে পারো।",
+      "ro": "tumi bhat khete paro."
+     },
+     {
+      "bn": "আপনি গাড়ি চালাতে পারবেন।",
+      "ro": "apni gari chalate parben."
+     },
+     {
+      "bn": "সে চিঠি লিখতে চায়।",
+      "ro": "she chithi likhte chay."
+     },
+     {
+      "bn": "তোমাকে কাল যেতে হবে।",
+      "ro": "tomake kal jete hobe."
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি ভাত খেতে পারো। (tumi bhat khete paro.) means “You can eat rice.”",
+    "wrong": [
+     "",
+     "আপনি গাড়ি চালাতে পারবেন। (apni gari chalate parben.) means “You will be able to drive a car.”.",
+     "সে চিঠি লিখতে চায়। (she chithi likhte chay.) means “He / she wants to write a letter.”.",
+     "তোমাকে কাল যেতে হবে। (tomake kal jete hobe.) means “You have to go tomorrow.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “He / she can read a book.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সে বই পড়তে পারে।",
+      "ro": "she boi porte pare."
+     },
+     {
+      "bn": "আমি ভাত খেতে চাই।",
+      "ro": "ami bhat khete chai."
+     },
+     {
+      "bn": "আমি গান শুনতে চাই না।",
+      "ro": "ami gan shunte chai na."
+     },
+     {
+      "bn": "আমাকে রোজ অফিস যেতে হয়।",
+      "ro": "amake roj office jete hoy."
+     }
+    ],
+    "answer": 0,
+    "why": "সে বই পড়তে পারে। (she boi porte pare.) means “He / she can read a book.”",
+    "wrong": [
+     "",
+     "আমি ভাত খেতে চাই। (ami bhat khete chai.) means “I want to eat rice.”.",
+     "আমি গান শুনতে চাই না। (ami gan shunte chai na.) means “I don't want to listen to a song.”.",
+     "আমাকে রোজ অফিস যেতে হয়। (amake roj office jete hoy.) means “I have to go to the office every day.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “You will be able to drive a car.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি গাড়ি চালাতে পারবেন।",
+      "ro": "apni gari chalate parben."
+     },
+     {
+      "bn": "তুমি বাজারে যেতে চাও।",
+      "ro": "tumi bajare jete chao."
+     },
+     {
+      "bn": "আমি কিছু দেখতে পাচ্ছি না।",
+      "ro": "ami kichhu dekhte pachchhi na."
+     },
+     {
+      "bn": "আমাকে আসতে হবে না।",
+      "ro": "amake aste hobe na."
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি গাড়ি চালাতে পারবেন। (apni gari chalate parben.) means “You will be able to drive a car.”",
+    "wrong": [
+     "",
+     "তুমি বাজারে যেতে চাও। (tumi bajare jete chao.) means “You want to go to the market.”.",
+     "আমি কিছু দেখতে পাচ্ছি না। (ami kichhu dekhte pachchhi na.) means “I can't see anything.”.",
+     "আমাকে আসতে হবে না। (amake aste hobe na.) means “I won't have to come.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “I want to eat rice.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি ভাত খেতে চাই।",
+      "ro": "ami bhat khete chai."
+     },
+     {
+      "bn": "সে চিঠি লিখতে চায়।",
+      "ro": "she chithi likhte chay."
+     },
+     {
+      "bn": "শুনতে পাচ্ছেন?",
+      "ro": "shunte pachchhen?"
+     },
+     {
+      "bn": "খেয়ে নাও!",
+      "ro": "kheye nao!"
+     }
+    ],
+    "answer": 0,
+    "why": "আমি ভাত খেতে চাই। (ami bhat khete chai.) means “I want to eat rice.”",
+    "wrong": [
+     "",
+     "সে চিঠি লিখতে চায়। (she chithi likhte chay.) means “He / she wants to write a letter.”.",
+     "শুনতে পাচ্ছেন? (shunte pachchhen?) means “Can you hear me?”.",
+     "খেয়ে নাও! (kheye nao!) means “Go ahead and eat!”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “You want to go to the market.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি বাজারে যেতে চাও।",
+      "ro": "tumi bajare jete chao."
+     },
+     {
+      "bn": "আমি গান শুনতে চাই না।",
+      "ro": "ami gan shunte chai na."
+     },
+     {
+      "bn": "তোমাকে কাল যেতে হবে।",
+      "ro": "tomake kal jete hobe."
+     },
+     {
+      "bn": "আমি ভুলে গেছি।",
+      "ro": "ami bhule gechhi."
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি বাজারে যেতে চাও। (tumi bajare jete chao.) means “You want to go to the market.”",
+    "wrong": [
+     "",
+     "আমি গান শুনতে চাই না। (ami gan shunte chai na.) means “I don't want to listen to a song.”.",
+     "তোমাকে কাল যেতে হবে। (tomake kal jete hobe.) means “You have to go tomorrow.”.",
+     "আমি ভুলে গেছি। (ami bhule gechhi.) means “I've forgotten.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “He / she wants to write a letter.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সে চিঠি লিখতে চায়।",
+      "ro": "she chithi likhte chay."
+     },
+     {
+      "bn": "আমি কিছু দেখতে পাচ্ছি না।",
+      "ro": "ami kichhu dekhte pachchhi na."
+     },
+     {
+      "bn": "আমাকে রোজ অফিস যেতে হয়।",
+      "ro": "amake roj office jete hoy."
+     },
+     {
+      "bn": "করে দিচ্ছি।",
+      "ro": "kore dichchhi."
+     }
+    ],
+    "answer": 0,
+    "why": "সে চিঠি লিখতে চায়। (she chithi likhte chay.) means “He / she wants to write a letter.”",
+    "wrong": [
+     "",
+     "আমি কিছু দেখতে পাচ্ছি না। (ami kichhu dekhte pachchhi na.) means “I can't see anything.”.",
+     "আমাকে রোজ অফিস যেতে হয়। (amake roj office jete hoy.) means “I have to go to the office every day.”.",
+     "করে দিচ্ছি। (kore dichchhi.) means “I'll do it for you.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “I don't want to listen to a song.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি গান শুনতে চাই না।",
+      "ro": "ami gan shunte chai na."
+     },
+     {
+      "bn": "শুনতে পাচ্ছেন?",
+      "ro": "shunte pachchhen?"
+     },
+     {
+      "bn": "আমাকে আসতে হবে না।",
+      "ro": "amake aste hobe na."
+     },
+     {
+      "bn": "খেয়ে ফেলেছি।",
+      "ro": "kheye phelechhi."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি গান শুনতে চাই না। (ami gan shunte chai na.) means “I don't want to listen to a song.”",
+    "wrong": [
+     "",
+     "শুনতে পাচ্ছেন? (shunte pachchhen?) means “Can you hear me?”.",
+     "আমাকে আসতে হবে না। (amake aste hobe na.) means “I won't have to come.”.",
+     "খেয়ে ফেলেছি। (kheye phelechhi.) means “I've eaten it all up.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “I can't see anything.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি কিছু দেখতে পাচ্ছি না।",
+      "ro": "ami kichhu dekhte pachchhi na."
+     },
+     {
+      "bn": "তোমাকে কাল যেতে হবে।",
+      "ro": "tomake kal jete hobe."
+     },
+     {
+      "bn": "খেয়ে নাও!",
+      "ro": "kheye nao!"
+     },
+     {
+      "bn": "আমাকে যেতে দাও।",
+      "ro": "amake jete dao."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি কিছু দেখতে পাচ্ছি না। (ami kichhu dekhte pachchhi na.) means “I can't see anything.”",
+    "wrong": [
+     "",
+     "তোমাকে কাল যেতে হবে। (tomake kal jete hobe.) means “You have to go tomorrow.”.",
+     "খেয়ে নাও! (kheye nao!) means “Go ahead and eat!”.",
+     "আমাকে যেতে দাও। (amake jete dao.) means “Let me go.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “Can you hear me?”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "শুনতে পাচ্ছেন?",
+      "ro": "shunte pachchhen?"
+     },
+     {
+      "bn": "আমাকে রোজ অফিস যেতে হয়।",
+      "ro": "amake roj office jete hoy."
+     },
+     {
+      "bn": "আমি ভুলে গেছি।",
+      "ro": "ami bhule gechhi."
+     },
+     {
+      "bn": "আমি মাছ খেতে ভালোবাসি।",
+      "ro": "ami machh khete bhalobashi."
+     }
+    ],
+    "answer": 0,
+    "why": "শুনতে পাচ্ছেন? (shunte pachchhen?) means “Can you hear me?”",
+    "wrong": [
+     "",
+     "আমাকে রোজ অফিস যেতে হয়। (amake roj office jete hoy.) means “I have to go to the office every day.”.",
+     "আমি ভুলে গেছি। (ami bhule gechhi.) means “I've forgotten.”.",
+     "আমি মাছ খেতে ভালোবাসি। (ami machh khete bhalobashi.) means “I love eating fish.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “You have to go tomorrow.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তোমাকে কাল যেতে হবে।",
+      "ro": "tomake kal jete hobe."
+     },
+     {
+      "bn": "আমাকে আসতে হবে না।",
+      "ro": "amake aste hobe na."
+     },
+     {
+      "bn": "করে দিচ্ছি।",
+      "ro": "kore dichchhi."
+     },
+     {
+      "bn": "আমি বুঝতে পারলাম না।",
+      "ro": "ami bujhte parlam na."
+     }
+    ],
+    "answer": 0,
+    "why": "তোমাকে কাল যেতে হবে। (tomake kal jete hobe.) means “You have to go tomorrow.”",
+    "wrong": [
+     "",
+     "আমাকে আসতে হবে না। (amake aste hobe na.) means “I won't have to come.”.",
+     "করে দিচ্ছি। (kore dichchhi.) means “I'll do it for you.”.",
+     "আমি বুঝতে পারলাম না। (ami bujhte parlam na.) means “I could not understand.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali sentence.",
+    "q": "How do you say: “I have to go to the office every day.”",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমাকে রোজ অফিস যেতে হয়।",
+      "ro": "amake roj office jete hoy."
+     },
+     {
+      "bn": "খেয়ে নাও!",
+      "ro": "kheye nao!"
+     },
+     {
+      "bn": "খেয়ে ফেলেছি।",
+      "ro": "kheye phelechhi."
+     },
+     {
+      "bn": "আমি বাংলা বলতে পারি।",
+      "ro": "ami bangla bolte pari."
+     }
+    ],
+    "answer": 0,
+    "why": "আমাকে রোজ অফিস যেতে হয়। (amake roj office jete hoy.) means “I have to go to the office every day.”",
+    "wrong": [
+     "",
+     "খেয়ে নাও! (kheye nao!) means “Go ahead and eat!”.",
+     "খেয়ে ফেলেছি। (kheye phelechhi.) means “I've eaten it all up.”.",
+     "আমি বাংলা বলতে পারি। (ami bangla bolte pari.) means “I can speak Bengali.”."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper phrase.",
+    "q": "Which one means for yourself: 'go ahead and eat'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "খেয়ে নাও",
+      "ro": "kheye nao"
+     },
+     {
+      "bn": "খেয়ে দাও",
+      "ro": "kheye dao"
+     },
+     {
+      "bn": "খেয়ে গেছি",
+      "ro": "kheye gechhi"
+     },
+     {
+      "bn": "খেয়ে পড়েছি",
+      "ro": "kheye porechhi"
+     }
+    ],
+    "answer": 0,
+    "why": "খেয়ে নাও (kheye nao) means 'go ahead and eat'",
+    "wrong": [
+     "",
+     "খেয়ে দাও (kheye dao): দেওয়া adds 'for someone else', not for yourself.",
+     "খেয়ে গেছি (kheye gechhi): যাওয়া adds 'change, completely', not for yourself.",
+     "খেয়ে পড়েছি (kheye porechhi): পড়া adds 'suddenly, just now', not for yourself."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper phrase.",
+    "q": "Which one means for someone else: 'I'll do it for you'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "করে দিচ্ছি",
+      "ro": "kore dichchhi"
+     },
+     {
+      "bn": "করে নিচ্ছি",
+      "ro": "kore nichchhi"
+     },
+     {
+      "bn": "করে ফেলেছি",
+      "ro": "kore phelechhi"
+     },
+     {
+      "bn": "করে গেছি",
+      "ro": "kore gechhi"
+     }
+    ],
+    "answer": 0,
+    "why": "করে দিচ্ছি (kore dichchhi) means 'I'll do it for you'",
+    "wrong": [
+     "",
+     "করে নিচ্ছি (kore nichchhi): নেওয়া adds 'for yourself', not for someone else.",
+     "করে ফেলেছি (kore phelechhi): ফেলা adds 'completely, all of it', not for someone else.",
+     "করে গেছি (kore gechhi): যাওয়া adds 'change, completely', not for someone else."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper phrase.",
+    "q": "Which one means a change: 'I've forgotten'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "ভুলে গেছি",
+      "ro": "bhule gechhi"
+     },
+     {
+      "bn": "ভুলে নিচ্ছি",
+      "ro": "bhule nichchhi"
+     },
+     {
+      "bn": "ভুলে দিচ্ছি",
+      "ro": "bhule dichchhi"
+     },
+     {
+      "bn": "ভুলে পড়েছি",
+      "ro": "bhule porechhi"
+     }
+    ],
+    "answer": 0,
+    "why": "ভুলে গেছি (bhule gechhi) means 'I've forgotten'",
+    "wrong": [
+     "",
+     "ভুলে নিচ্ছি (bhule nichchhi): নেওয়া adds 'for yourself', not a change.",
+     "ভুলে দিচ্ছি (bhule dichchhi): দেওয়া adds 'for someone else', not a change.",
+     "ভুলে পড়েছি (bhule porechhi): পড়া adds 'suddenly, just now', not a change."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper phrase.",
+    "q": "Which one means sudden: 'we've arrived!'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "এসে পড়েছি",
+      "ro": "eshe porechhi"
+     },
+     {
+      "bn": "এসে নিচ্ছি",
+      "ro": "eshe nichchhi"
+     },
+     {
+      "bn": "এসে দিচ্ছি",
+      "ro": "eshe dichchhi"
+     },
+     {
+      "bn": "এসে ফেলেছি",
+      "ro": "eshe phelechhi"
+     }
+    ],
+    "answer": 0,
+    "why": "এসে পড়েছি (eshe porechhi) means 'we've arrived!'",
+    "wrong": [
+     "",
+     "এসে নিচ্ছি (eshe nichchhi): নেওয়া adds 'for yourself', not sudden.",
+     "এসে দিচ্ছি (eshe dichchhi): দেওয়া adds 'for someone else', not sudden.",
+     "এসে ফেলেছি (eshe phelechhi): ফেলা adds 'completely, all of it', not sudden."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the helper phrase.",
+    "q": "Which one means completely: 'I've eaten it all up'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "খেয়ে ফেলেছি",
+      "ro": "kheye phelechhi"
+     },
+     {
+      "bn": "খেয়ে নিচ্ছি",
+      "ro": "kheye nichchhi"
+     },
+     {
+      "bn": "খেয়ে দিচ্ছি",
+      "ro": "kheye dichchhi"
+     },
+     {
+      "bn": "খেয়ে পড়েছি",
+      "ro": "kheye porechhi"
+     }
+    ],
+    "answer": 0,
+    "why": "খেয়ে ফেলেছি (kheye phelechhi) means 'I've eaten it all up'",
+    "wrong": [
+     "",
+     "খেয়ে নিচ্ছি (kheye nichchhi): নেওয়া adds 'for yourself', not completely.",
+     "খেয়ে দিচ্ছি (kheye dichchhi): দেওয়া adds 'for someone else', not completely.",
+     "খেয়ে পড়েছি (kheye porechhi): পড়া adds 'suddenly, just now', not completely."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose what the helper adds.",
+    "q": "In খেয়ে নাও, what does the helper নেওয়া (neoa) add?",
+    "sentence": null,
+    "options": [
+     "for yourself / finishing it off",
+     "for someone else",
+     "suddenly",
+     "a change"
+    ],
+    "answer": 0,
+    "why": "নেওয়া (neoa) adds 'for yourself / finishing it off': খেয়ে নাও.",
+    "wrong": [
+     "",
+     "নেওয়া (neoa) does not add 'for someone else'.",
+     "নেওয়া (neoa) does not add 'suddenly'.",
+     "নেওয়া (neoa) does not add 'a change'."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose what the helper adds.",
+    "q": "In বলে দাও, what does the helper দেওয়া (deoa) add?",
+    "sentence": null,
+    "options": [
+     "for someone else",
+     "for yourself",
+     "suddenly",
+     "all of it, done"
+    ],
+    "answer": 0,
+    "why": "দেওয়া (deoa) adds 'for someone else': বলে দাও.",
+    "wrong": [
+     "",
+     "দেওয়া (deoa) does not add 'for yourself'.",
+     "দেওয়া (deoa) does not add 'suddenly'.",
+     "দেওয়া (deoa) does not add 'all of it, done'."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose what the helper adds.",
+    "q": "In ভুলে গেছি, what does the helper যাওয়া (jaoa) add?",
+    "sentence": null,
+    "options": [
+     "a change, completely",
+     "for someone else",
+     "for yourself",
+     "starting"
+    ],
+    "answer": 0,
+    "why": "যাওয়া (jaoa) adds 'a change, completely': ভুলে গেছি.",
+    "wrong": [
+     "",
+     "যাওয়া (jaoa) does not add 'for someone else'.",
+     "যাওয়া (jaoa) does not add 'for yourself'.",
+     "যাওয়া (jaoa) does not add 'starting'."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose what the helper adds.",
+    "q": "In এসে পড়েছি, what does the helper পড়া (poa) add?",
+    "sentence": null,
+    "options": [
+     "suddenly, just now",
+     "for someone else",
+     "for yourself",
+     "all of it, done"
+    ],
+    "answer": 0,
+    "why": "পড়া (poa) adds 'suddenly, just now': এসে পড়েছি.",
+    "wrong": [
+     "",
+     "পড়া (poa) does not add 'for someone else'.",
+     "পড়া (poa) does not add 'for yourself'.",
+     "পড়া (poa) does not add 'all of it, done'."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose what the helper adds.",
+    "q": "In খেয়ে ফেলেছি, what does the helper ফেলা (phela) add?",
+    "sentence": null,
+    "options": [
+     "completely, all of it, done",
+     "for someone else",
+     "suddenly",
+     "for yourself"
+    ],
+    "answer": 0,
+    "why": "ফেলা (phela) adds 'completely, all of it, done': খেয়ে ফেলেছি.",
+    "wrong": [
+     "",
+     "ফেলা (phela) does not add 'for someone else'.",
+     "ফেলা (phela) does not add 'suddenly'.",
+     "ফেলা (phela) does not add 'for yourself'."
+    ],
+    "tag": "What does the helper add?"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি বাংলা বলতে পারো।",
+      "ro": "tumi bangla bolte paro."
+     },
+     {
+      "bn": "তুমি বাংলা বলতে পারি।",
+      "ro": "tumi bangla bolte pari."
+     },
+     {
+      "bn": "তুমি বাংলা বলে পারো।",
+      "ro": "tumi bangla bole paro."
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি বাংলা বলতে পারো। (tumi bangla bolte paro.): the main verb is in -তে and the helper agrees with তুমি.",
+    "wrong": [
+     "",
+     "তুমি বাংলা বলতে পারি। (tumi bangla bolte pari.) uses the helper for another person: পারি does not go with তুমি.",
+     "তুমি বাংলা বলে পারো। (tumi bangla bole paro.) puts the main verb in -এ. With পারো it must be -তে."
+    ],
+    "tag": "Spot the mistake"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি ভাত খেতে পারেন।",
+      "ro": "apni bhat khete paren."
+     },
+     {
+      "bn": "আপনি ভাত খেতে পারি।",
+      "ro": "apni bhat khete pari."
+     },
+     {
+      "bn": "আপনি ভাত খেয়ে পারেন।",
+      "ro": "apni bhat kheye paren."
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি ভাত খেতে পারেন। (apni bhat khete paren.): the main verb is in -তে and the helper agrees with আপনি.",
+    "wrong": [
+     "",
+     "আপনি ভাত খেতে পারি। (apni bhat khete pari.) uses the helper for another person: পারি does not go with আপনি.",
+     "আপনি ভাত খেয়ে পারেন। (apni bhat kheye paren.) puts the main verb in -এ. With পারেন it must be -তে."
+    ],
+    "tag": "Spot the mistake"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সে বই পড়তে চায়।",
+      "ro": "she boi porte chay."
+     },
+     {
+      "bn": "সে বই পড়তে চাই।",
+      "ro": "she boi porte chai."
+     },
+     {
+      "bn": "সে বই পড়ে চায়।",
+      "ro": "she boi pore chay."
+     }
+    ],
+    "answer": 0,
+    "why": "সে বই পড়তে চায়। (she boi porte chay.): the main verb is in -তে and the helper agrees with সে.",
+    "wrong": [
+     "",
+     "সে বই পড়তে চাই। (she boi porte chai.) uses the helper for another person: চাই does not go with সে.",
+     "সে বই পড়ে চায়। (she boi pore chay.) puts the main verb in -এ. With চায় it must be -তে."
+    ],
+    "tag": "Spot the mistake"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি বাজারে যেতে চাও।",
+      "ro": "tumi bajare jete chao."
+     },
+     {
+      "bn": "তুমি বাজারে যেতে চাই।",
+      "ro": "tumi bajare jete chai."
+     },
+     {
+      "bn": "তুমি বাজারে গিয়ে চাও।",
+      "ro": "tumi bajare giye chao."
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি বাজারে যেতে চাও। (tumi bajare jete chao.): the main verb is in -তে and the helper agrees with তুমি.",
+    "wrong": [
+     "",
+     "তুমি বাজারে যেতে চাই। (tumi bajare jete chai.) uses the helper for another person: চাই does not go with তুমি.",
+     "তুমি বাজারে গিয়ে চাও। (tumi bajare giye chao.) puts the main verb in -এ. With চাও it must be -তে."
+    ],
+    "tag": "Spot the mistake"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আপনি গাড়ি চালাতে পারেন।",
+      "ro": "apni gari chalate paren."
+     },
+     {
+      "bn": "আপনি গাড়ি চালাতে পারি।",
+      "ro": "apni gari chalate pari."
+     },
+     {
+      "bn": "আপনি গাড়ি চালিয়ে পারেন।",
+      "ro": "apni gari chaliye paren."
+     }
+    ],
+    "answer": 0,
+    "why": "আপনি গাড়ি চালাতে পারেন। (apni gari chalate paren.): the main verb is in -তে and the helper agrees with আপনি.",
+    "wrong": [
+     "",
+     "আপনি গাড়ি চালাতে পারি। (apni gari chalate pari.) uses the helper for another person: পারি does not go with আপনি.",
+     "আপনি গাড়ি চালিয়ে পারেন। (apni gari chaliye paren.) puts the main verb in -এ. With পারেন it must be -তে."
+    ],
+    "tag": "Spot the mistake"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আমি ছবি দেখতে পারি।",
+      "ro": "ami chhobi dekhte pari."
+     },
+     {
+      "bn": "আমি ছবি দেখতে পারো।",
+      "ro": "ami chhobi dekhte paro."
+     },
+     {
+      "bn": "আমি ছবি দেখে পারি।",
+      "ro": "ami chhobi dekhe pari."
+     }
+    ],
+    "answer": 0,
+    "why": "আমি ছবি দেখতে পারি। (ami chhobi dekhte pari.): the main verb is in -তে and the helper agrees with আমি.",
+    "wrong": [
+     "",
+     "আমি ছবি দেখতে পারো। (ami chhobi dekhte paro.) uses the helper for another person: পারো does not go with আমি.",
+     "আমি ছবি দেখে পারি। (ami chhobi dekhe pari.) puts the main verb in -এ. With পারি it must be -তে."
+    ],
+    "tag": "Spot the mistake"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সে চিঠি লিখতে পারে।",
+      "ro": "she chithi likhte pare."
+     },
+     {
+      "bn": "সে চিঠি লিখতে পারি।",
+      "ro": "she chithi likhte pari."
+     },
+     {
+      "bn": "সে চিঠি লিখে পারে।",
+      "ro": "she chithi likhe pare."
+     }
+    ],
+    "answer": 0,
+    "why": "সে চিঠি লিখতে পারে। (she chithi likhte pare.): the main verb is in -তে and the helper agrees with সে.",
+    "wrong": [
+     "",
+     "সে চিঠি লিখতে পারি। (she chithi likhte pari.) uses the helper for another person: পারি does not go with সে.",
+     "সে চিঠি লিখে পারে। (she chithi likhe pare.) puts the main verb in -এ. With পারে it must be -তে."
+    ],
+    "tag": "Spot the mistake"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one sentence is correct. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তুমি এখানে আসতে চাও।",
+      "ro": "tumi ekhane aste chao."
+     },
+     {
+      "bn": "তুমি এখানে আসতে চাই।",
+      "ro": "tumi ekhane aste chai."
+     },
+     {
+      "bn": "তুমি এখানে এসে চাও।",
+      "ro": "tumi ekhane eshe chao."
+     }
+    ],
+    "answer": 0,
+    "why": "তুমি এখানে আসতে চাও। (tumi ekhane aste chao.): the main verb is in -তে and the helper agrees with তুমি.",
+    "wrong": [
+     "",
+     "তুমি এখানে আসতে চাই। (tumi ekhane aste chai.) uses the helper for another person: চাই does not go with তুমি.",
+     "তুমি এখানে এসে চাও। (tumi ekhane eshe chao.) puts the main verb in -এ. With চাও it must be -তে."
+    ],
+    "tag": "Spot the mistake"
+   }
+  ],
+  "draw": 15
+ },
+ {
   "id": "kal",
   "title": [
    "কাল",
