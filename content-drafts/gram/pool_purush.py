@@ -100,8 +100,8 @@ FORMS = {  # key: (subject, object, possessive, English object, English possessi
  "ami": (("আমি", "ami"), ("আমাকে", "amake"), ("আমার", "amar"), "me", "my"), "tui": (("তুই", "tui"), ("তোকে", "toke"), ("তোর", "tor"), "you (very familiar)", "your (very familiar)"),
  "tumi": (("তুমি", "tumi"), ("তোমাকে", "tomake"), ("তোমার", "tomar"), "you", "your"), "apni": (("আপনি", "apni"), ("আপনাকে", "apnake"), ("আপনার", "apnar"), "you (respectful)", "your (respectful)"),
  "se": (("সে", "she"), ("তাকে", "take"), ("তার", "tar"), "him / her", "his / her"), "tini": (("তিনি", "tini"), ("তাঁকে", "tanke"), ("তাঁর", "tanr"), "him / her (respectful)", "his / her (respectful)"),
- "amra": (("আমরা", "amra"), ("আমাদের", "amader"), ("আমাদের", "amader"), "us", "our"), "tomra": (("তোমরা", "tomra"), ("তোমাদের", "tomader"), ("তোমাদের", "tomader"), "you all", "your (all)"),
- "tara": (("তারা", "tara"), ("তাদের", "tader"), ("তাদের", "tader"), "them", "their"),
+ "amra": (("আমরা", "amra"), ("আমাদেরকে", "amaderke"), ("আমাদের", "amader"), "us", "our"), "tomra": (("তোমরা", "tomra"), ("তোমাদেরকে", "tomaderke"), ("তোমাদের", "tomader"), "you all", "your (all)"),
+ "tara": (("তারা", "tara"), ("তাদেরকে", "taderke"), ("তাদের", "tader"), "them", "their"),
 }
 for k, (sub, obj, pos, eo, ep) in FORMS.items():
     # object

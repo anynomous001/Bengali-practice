@@ -1600,8 +1600,8 @@ export const GRAMMAR: GrammarTopic[] = [
          "ro": "amra"
         },
         {
-         "bn": "আমাদের",
-         "ro": "amader"
+         "bn": "আমাদেরকে",
+         "ro": "amaderke"
         },
         {
          "bn": "আমাদের",
@@ -1615,8 +1615,8 @@ export const GRAMMAR: GrammarTopic[] = [
          "ro": "tomra"
         },
         {
-         "bn": "তোমাদের",
-         "ro": "tomader"
+         "bn": "তোমাদেরকে",
+         "ro": "tomaderke"
         },
         {
          "bn": "তোমাদের",
@@ -1630,8 +1630,8 @@ export const GRAMMAR: GrammarTopic[] = [
          "ro": "apnara"
         },
         {
-         "bn": "আপনাদের",
-         "ro": "apnader"
+         "bn": "আপনাদেরকে",
+         "ro": "apnaderke"
         },
         {
          "bn": "আপনাদের",
@@ -1645,8 +1645,8 @@ export const GRAMMAR: GrammarTopic[] = [
          "ro": "tara"
         },
         {
-         "bn": "তাদের",
-         "ro": "tader"
+         "bn": "তাদেরকে",
+         "ro": "taderke"
         },
         {
          "bn": "তাদের",
@@ -1660,8 +1660,8 @@ export const GRAMMAR: GrammarTopic[] = [
          "ro": "tanra"
         },
         {
-         "bn": "তাঁদের",
-         "ro": "tander"
+         "bn": "তাঁদেরকে",
+         "ro": "tanderke"
         },
         {
          "bn": "তাঁদের",
@@ -1669,6 +1669,10 @@ export const GRAMMAR: GrammarTopic[] = [
         }
        ]
       ]
+     },
+     {
+      "t": "note",
+      "text": "For the plural pronouns the object form is the possessive plus -কে: আমাদের + কে = আমাদেরকে. In everyday speech people often shorten it to the possessive (আমাদের, তোমাদের, তাদের), so you will hear both."
      },
      {
       "t": "h",
@@ -1699,8 +1703,8 @@ export const GRAMMAR: GrammarTopic[] = [
         "I know him / her."
        ],
        [
-        "শিক্ষক আমাদের গল্প বলেছিলেন।",
-        "shikkhok amader golpo bolechhilen.",
+        "শিক্ষক আমাদেরকে গল্প বলেছিলেন।",
+        "shikkhok amaderke golpo bolechhilen.",
         "The teacher told us a story."
        ],
        [
@@ -6245,6 +6249,37 @@ export const GRAMMAR: GrammarTopic[] = [
     "inst": "Choose the form that fits.",
     "q": "Which word fills the blank?",
     "sentence": {
+     "bn": "সে ___ দেখেছিল।",
+     "ro": "she ___ dekhechhilo."
+    },
+    "options": [
+     {
+      "bn": "আমাদেরকে",
+      "ro": "amaderke"
+     },
+     {
+      "bn": "আমরা",
+      "ro": "amra"
+     },
+     {
+      "bn": "আমাদের",
+      "ro": "amader"
+     }
+    ],
+    "answer": 0,
+    "why": "'He / she saw us': the pronoun is the receiver of the action, so it takes the object form আমাদেরকে (amaderke).",
+    "wrong": [
+     "",
+     "আমরা (amra) is the subject form: the doer. Here the pronoun is the one who gets seen.",
+     "আমাদের (amader) is the possessive form: it means 'whose'. Here it is not about owning."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
      "bn": "এটা ___ বই।",
      "ro": "eta ___ boi."
     },
@@ -6258,16 +6293,47 @@ export const GRAMMAR: GrammarTopic[] = [
       "ro": "amra"
      },
      {
-      "bn": "আমার",
-      "ro": "amar"
+      "bn": "আমাদেরকে",
+      "ro": "amaderke"
      }
     ],
     "answer": 0,
-    "why": "'This is our book': ownership needs আমাদের (amader). For plural pronouns the object and the possessive look the same.",
+    "why": "'This is our book': ownership needs the possessive form আমাদের (amader).",
     "wrong": [
      "",
-     "আমরা (amra) is the subject form: the doer. It cannot show who owns the book.",
-     "আমার (amar) is 'my': one person, not a group."
+     "আমরা (amra) is the subject form: the doer. It cannot show who owns a book.",
+     "আমাদেরকে (amaderke) is the object form: the receiver. To say 'whose' use the possessive."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে ___ দেখেছিল।",
+     "ro": "she ___ dekhechhilo."
+    },
+    "options": [
+     {
+      "bn": "তোমাদেরকে",
+      "ro": "tomaderke"
+     },
+     {
+      "bn": "তোমরা",
+      "ro": "tomra"
+     },
+     {
+      "bn": "তোমাদের",
+      "ro": "tomader"
+     }
+    ],
+    "answer": 0,
+    "why": "'He / she saw you all': the pronoun is the receiver of the action, so it takes the object form তোমাদেরকে (tomaderke).",
+    "wrong": [
+     "",
+     "তোমরা (tomra) is the subject form: the doer. Here the pronoun is the one who gets seen.",
+     "তোমাদের (tomader) is the possessive form: it means 'whose'. Here it is not about owning."
     ],
     "tag": "Pronoun forms"
    },
@@ -6289,16 +6355,47 @@ export const GRAMMAR: GrammarTopic[] = [
       "ro": "tomra"
      },
      {
-      "bn": "আমার",
-      "ro": "amar"
+      "bn": "তোমাদেরকে",
+      "ro": "tomaderke"
      }
     ],
     "answer": 0,
-    "why": "'This is your (all) book': ownership needs তোমাদের (tomader). For plural pronouns the object and the possessive look the same.",
+    "why": "'This is your (all) book': ownership needs the possessive form তোমাদের (tomader).",
     "wrong": [
      "",
-     "তোমরা (tomra) is the subject form: the doer. It cannot show who owns the book.",
-     "আমার (amar) is 'my': one person, not a group."
+     "তোমরা (tomra) is the subject form: the doer. It cannot show who owns a book.",
+     "তোমাদেরকে (tomaderke) is the object form: the receiver. To say 'whose' use the possessive."
+    ],
+    "tag": "Pronoun forms"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the form that fits.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "সে ___ দেখেছিল।",
+     "ro": "she ___ dekhechhilo."
+    },
+    "options": [
+     {
+      "bn": "তাদেরকে",
+      "ro": "taderke"
+     },
+     {
+      "bn": "তারা",
+      "ro": "tara"
+     },
+     {
+      "bn": "তাদের",
+      "ro": "tader"
+     }
+    ],
+    "answer": 0,
+    "why": "'He / she saw them': the pronoun is the receiver of the action, so it takes the object form তাদেরকে (taderke).",
+    "wrong": [
+     "",
+     "তারা (tara) is the subject form: the doer. Here the pronoun is the one who gets seen.",
+     "তাদের (tader) is the possessive form: it means 'whose'. Here it is not about owning."
     ],
     "tag": "Pronoun forms"
    },
@@ -6320,16 +6417,16 @@ export const GRAMMAR: GrammarTopic[] = [
       "ro": "tara"
      },
      {
-      "bn": "আমার",
-      "ro": "amar"
+      "bn": "তাদেরকে",
+      "ro": "taderke"
      }
     ],
     "answer": 0,
-    "why": "'This is their book': ownership needs তাদের (tader). For plural pronouns the object and the possessive look the same.",
+    "why": "'This is their book': ownership needs the possessive form তাদের (tader).",
     "wrong": [
      "",
-     "তারা (tara) is the subject form: the doer. It cannot show who owns the book.",
-     "আমার (amar) is 'my': one person, not a group."
+     "তারা (tara) is the subject form: the doer. It cannot show who owns a book.",
+     "তাদেরকে (taderke) is the object form: the receiver. To say 'whose' use the possessive."
     ],
     "tag": "Pronoun forms"
    },
