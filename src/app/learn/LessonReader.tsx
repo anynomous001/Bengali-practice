@@ -272,6 +272,7 @@ function Question({ ex, n, total, onDone }: { ex: Exercise; n: number; total: nu
         <p className="g-sentence">
           <span lang="bn" className="g-ex-bn">{ex.sentence.bn}</span>
           {roman && <span className="g-ro-line">{ex.sentence.ro}</span>}
+          {ex.sentence.en && <span className="g-sentence-en">{ex.sentence.en}</span>}
         </p>
       )}
       <div className="options">

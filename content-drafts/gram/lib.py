@@ -132,6 +132,53 @@ def EXS(items, title=None):
     for it in items: check_item(it, title or "ex")
     return {"t": "ex", "title": title, "items": [list(i[:3]) for i in items]}
 
+# ---------- English glosses (shown under an option or a sentence) ----------
+GLOSS = {  # pronoun forms and pointing words, so any option that is one of them carries its English meaning
+ "আমি": "I", "আমাকে": "me", "আমার": "my", "আমরা": "we", "আমাদের": "our, us", "আমাদেরকে": "us",
+ "তুই": "you (very familiar)", "তোকে": "you (very familiar)", "তোর": "your (very familiar)", "তোরা": "you all (very familiar)",
+ "তুমি": "you (familiar)", "তোমাকে": "you (familiar)", "তোমার": "your (familiar)", "তোমরা": "you all (familiar)", "তোমাদের": "your, you all (familiar)", "তোমাদেরকে": "you all (familiar)",
+ "আপনি": "you (respectful)", "আপনাকে": "you (respectful)", "আপনার": "your (respectful)", "আপনারা": "you all (respectful)", "আপনাদের": "your, you all (respectful)", "আপনাদেরকে": "you all (respectful)",
+ "সে": "he / she", "তাকে": "him / her", "তার": "his / her", "তারা": "they", "তাদের": "their, them", "তাদেরকে": "them",
+ "তিনি": "he / she (respectful)", "তাঁকে": "him / her (respectful)", "তাঁর": "his / her (respectful)", "তাঁরা": "they (respectful)", "তাঁদের": "their, them (respectful)", "তাঁদেরকে": "them (respectful)",
+ "এ": "this one", "একে": "this one (object)", "এর": "this one's", "ও": "that one", "ওকে": "that one (object)", "ওর": "that one's", "ওরা": "they (those)", "এরা": "they (these)",
+ "এই": "this", "ওই": "that (over there)", "সেই": "that (already mentioned)", "কোন": "which", "যে": "who, which", "কে": "who?", "কী": "what?", "এটা": "this", "ওটা": "that",
+}
+def gloss(o):
+    """Add the English meaning to an option cell when the word is a pronoun or a pointing word."""
+    if isinstance(o, dict) and "en" not in o and GLOSS.get(o.get("bn", "")): o["en"] = GLOSS[o["bn"]]
+    return o
+
+# A small English builder for the verb-form exercises: eng("tumi", [BHAT], "khaoya", "perf") -> "You have eaten rice."
+_ENG_V = {"kora": ("do", "does", "doing", "done", "did"), "khaoya": ("eat", "eats", "eating", "eaten", "ate"), "jaoya": ("go", "goes", "going", "gone", "went"), "dekha": ("see", "sees", "seeing", "seen", "saw"),
+          "pora": ("read", "reads", "reading", "read", "read"), "asha": ("come", "comes", "coming", "come", "came"), "bola": ("say", "says", "saying", "said", "said"), "lekha": ("write", "writes", "writing", "written", "wrote"),
+          "shona": ("hear", "hears", "hearing", "heard", "heard"), "khela": ("play", "plays", "playing", "played", "played"), "kena": ("buy", "buys", "buying", "bought", "bought"), "deoya": ("give", "gives", "giving", "given", "gave"),
+          "neoya": ("take", "takes", "taking", "taken", "took"), "thaka": ("stay", "stays", "staying", "stayed", "stayed"), "hata": ("walk", "walks", "walking", "walked", "walked")}
+_ENG_P = {"ভাত": "rice", "চা": "tea", "বই": "a book", "চিঠি": "a letter", "গান": "a song", "বাজারে": "to the market", "স্কুলে": "to school", "অফিসে": "to the office", "মাঠে": "in the field", "কাজ": "the work", "বাংলা": "Bengali",
+          "ছবি": "a film", "এখানে": "here", "কোথায়": "where", "বাড়িতে": "at home", "কলকাতায়": "to Kolkata", "মাছ": "fish", "আম": "a mango", "জল": "water", "খবর": "the news", "পার্কে": "in the park"}
+_ENG_S = {"ami": ("I", "am", "have"), "amra": ("we", "are", "have"), "tui": ("you", "are", "have"), "tumi": ("you", "are", "have"), "tomra": ("you", "are", "have"), "apni": ("you", "are", "have"), "apnara": ("you", "are", "have"),
+          "se": ("he / she", "is", "has"), "tara": ("they", "are", "have"), "tini": ("he / she", "is", "has"), "tanra": ("they", "are", "have")}
+def eng(subject, parts, verb, tense, q=False):
+    """English for a sentence built by SENT, or None when a word is not in the small tables above."""
+    if not isinstance(subject, str) or subject not in _ENG_S or verb not in _ENG_V: return None
+    S_, be, have = _ENG_S[subject]; v, v3, ing, pp, past = _ENG_V[verb]
+    words = []
+    for p in parts:
+        if p[0] not in _ENG_P: return None
+        words.append(_ENG_P[p[0]])
+    wh = [w for w in words if w == "where"]; objs = [w for w in words if w != "where"]
+    tail = (" " + " ".join(objs)) if objs else ""
+    third = subject in ("se", "tini") or (subject in ("tara", "tanra") and False)
+    was = "was" if be in ("am", "is") else "were"
+    core = {"pres": f"{v3 if third else v}", "cont": f"{be} {ing}", "perf": f"{have} {pp}", "past": past, "pastcont": f"{was} {ing}", "pastperf": f"had {pp}", "habit": f"used to {v}", "fut": f"will {v}", "futcont": f"will be {ing}", "futperf": f"will have {pp}"}[tense]
+    if wh:
+        aux = {"pres": "do" if not third else "does", "cont": be, "perf": have, "past": "did", "pastcont": was, "pastperf": "had", "fut": "will"}.get(tense)
+        rest = {"pres": v, "cont": ing, "perf": pp, "past": v, "pastcont": ing, "pastperf": pp, "fut": v}.get(tense)
+        if not aux: return None
+        return f"Where {aux} {S_} {rest}{(' ' + ' '.join(objs)) if objs else ''}?".replace("Where do I go", "Where do I go")
+    if q: return None
+    sentence = f"{S_} {core}{tail}."
+    return sentence[0].upper() + sentence[1:]
+
 # ---------- exercises ----------
 def _ex(kind, inst, q, options, answer, why, sentence=None, wrong=None):
     assert 0 <= answer < len(options), (q, answer)
@@ -139,15 +186,15 @@ def _ex(kind, inst, q, options, answer, why, sentence=None, wrong=None):
     txt = [o["bn"] if isinstance(o, dict) else o for o in options]
     assert len(set(txt)) == len(txt), ("duplicate options", q, txt)
     for o in options:
-        if isinstance(o, dict): check_item((o["bn"], o["ro"]), q)
+        if isinstance(o, dict): check_item((o["bn"], o["ro"]), q); gloss(o)
     d = {"kind": kind, "inst": inst, "q": q, "sentence": sentence, "options": options, "answer": answer, "why": why}
     if wrong is not None: d["wrong"] = wrong
     return d
 def PICK(q, options, answer, why, inst="Read the question and choose the correct answer.", sentence=None, wrong=None):
     return _ex("pick", inst, q, options, answer, why, sentence, wrong)
-def FILL(bn, ro, options, answer, why, inst="Choose the word that completes the sentence.", wrong=None):
+def FILL(bn, ro, options, answer, why, inst="Choose the word that completes the sentence.", wrong=None, en=None):
     assert "___" in bn and "___" in ro, (bn, ro)
-    return _ex("fill", inst, "Which word fills the blank?", options, answer, why, c(bn, ro), wrong)
+    return _ex("fill", inst, "Which word fills the blank?", options, answer, why, c(bn, ro, en), wrong)
 def MEAN(en, options, answer, why, inst="Choose the Bengali sentence that means the same as the English sentence.", wrong=None):
     return _ex("meaning", inst, en, options, answer, why, None, wrong)
 def SPOT(options, answer, why, inst="Only one sentence is correct. Choose it.", wrong=None):
@@ -203,7 +250,7 @@ def TFILL(subject, parts, verb, tense, others, why, inst="Choose the verb form t
     full = SENT(subject, parts, verb, tense, en or "", q=q)
     why = (f"{full[0]} ({full[1]})" + (f" means '{en.rstrip('.?!')}'. " if en else ". ") + why)
     wrong = [""] + [_why_wrong(f["bn"], f["ro"], t, tense) for f, t in zip(forms_[1:], ids[1:])]
-    return FILL(bn, ro, forms_, 0, why, inst, wrong)
+    return FILL(bn, ro, forms_, 0, why, inst, wrong, en)
 def TMEAN(subject, parts, verb, tense, en, wrong, why, neg=False, inst="Choose the Bengali sentence that means the same as the English sentence."):
     """meaning exercise: the correct sentence is built from the engine; wrong = list of (subject, parts, verb, tense) for distractors"""
     right = SENT(subject, parts, verb, tense, en, neg=neg)

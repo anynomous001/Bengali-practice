@@ -12,7 +12,7 @@ export type ExamQ = {
   topic: string;
   inst: string;
   q: string;
-  sentence: { bn: string; ro: string } | null;
+  sentence: { bn: string; ro: string; en?: string } | null;
   /** Bengali text the student can listen to. */
   audio?: string;
   options: Cell[];

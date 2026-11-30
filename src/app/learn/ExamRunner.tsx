@@ -124,7 +124,7 @@ export default function ExamRunner({ exam, history }: { exam: Pub; history: Hist
               <p className="rv-top"><b>{n + 1}.</b> <span className="q-kind">{r.topic}</span> <span className="rv-flag">{r.chosen === r.answer ? "Correct" : r.chosen === null ? "Not answered" : "Wrong"}</span></p>
               <p className="rv-inst"><BnText text={r.inst} /></p>
               <p className="quiz-q"><BnText text={r.q} /></p>
-              {r.sentence && <p className="g-sentence"><span lang="bn" className="g-ex-bn">{r.sentence.bn}</span>{roman && <span className="g-ro-line">{r.sentence.ro}</span>}</p>}
+              {r.sentence && <p className="g-sentence"><span lang="bn" className="g-ex-bn">{r.sentence.bn}</span>{roman && <span className="g-ro-line">{r.sentence.ro}</span>}{r.sentence.en && <span className="g-sentence-en">{r.sentence.en}</span>}</p>}
               <ul className="rv-opts">
                 {r.options.map((o, k) => (
                   <li key={k} className={k === r.answer ? "right" : k === r.chosen ? "wrong" : ""}>
@@ -160,7 +160,7 @@ export default function ExamRunner({ exam, history }: { exam: Pub; history: Hist
           </div>
         )}
         <h3 className="quiz-q"><BnText text={q.q} /></h3>
-        {q.sentence && <p className="g-sentence"><span lang="bn" className="g-ex-bn">{q.sentence.bn}</span>{roman && <span className="g-ro-line">{q.sentence.ro}</span>}</p>}
+        {q.sentence && <p className="g-sentence"><span lang="bn" className="g-ex-bn">{q.sentence.bn}</span>{roman && <span className="g-ro-line">{q.sentence.ro}</span>}{q.sentence.en && <span className="g-sentence-en">{q.sentence.en}</span>}</p>}
         <div className="options">
           {q.options.map((o, k) => (
             <button key={k} className={"opt text g-opt" + (answers[cur] === k ? " picked" : "")} aria-pressed={answers[cur] === k} onClick={() => choose(k)}>

@@ -11,7 +11,7 @@ export type Block =
   | { t: "table"; title: string | null; head: string[]; rows: Cell[][] }
   | { t: "ex"; title: string | null; items: [string, string, string][] };
 export type ExerciseKind = "pick" | "fill" | "meaning" | "spot" | "change";
-export type Exercise = { kind?: ExerciseKind; inst?: string; q: string; sentence: { bn: string; ro: string } | null; options: Cell[]; answer: number; why: string; /** The kind of question, shown on the card and used to choose kinds. */ tag?: string; /** Per option: why that option is wrong (empty for the right one). */ wrong?: string[] };
+export type Exercise = { kind?: ExerciseKind; inst?: string; q: string; sentence: { bn: string; ro: string; /** What the sentence means in English */ en?: string } | null; options: Cell[]; answer: number; why: string; /** The kind of question, shown on the card and used to choose kinds. */ tag?: string; /** Per option: why that option is wrong (empty for the right one). */ wrong?: string[] };
 export type GrammarSection = { id: string; title: string; blocks: Block[] };
 export type GrammarTopic = {
   id: string;
@@ -2058,15 +2058,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      }
     ],
     "answer": 2,
@@ -2080,15 +2083,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      }
     ],
     "answer": 0,
@@ -2100,7 +2106,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি কোথায় ___?",
-     "ro": "tumi kothay ___?"
+     "ro": "tumi kothay ___?",
+     "en": "Where are you going? (familiar)"
     },
     "options": [
      {
@@ -2125,7 +2132,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি কোথায় ___?",
-     "ro": "apni kothay ___?"
+     "ro": "apni kothay ___?",
+     "en": "Where are you going? (respectful)"
     },
     "options": [
      {
@@ -2150,7 +2158,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই কোথায় ___?",
-     "ro": "tui kothay ___?"
+     "ro": "tui kothay ___?",
+     "en": "Where are you going? (very familiar)"
     },
     "options": [
      {
@@ -2175,7 +2184,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তিনি স্কুলে ___।",
-     "ro": "tini skule ___."
+     "ro": "tini skule ___.",
+     "en": "He / she goes to school. (respectful)"
     },
     "options": [
      {
@@ -2200,7 +2210,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে স্কুলে ___।",
-     "ro": "she skule ___."
+     "ro": "she skule ___.",
+     "en": "He / she goes to school."
     },
     "options": [
      {
@@ -2225,7 +2236,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "মা ভাত ___।",
-     "ro": "ma bhat ___."
+     "ro": "ma bhat ___.",
+     "en": "Mother eats rice."
     },
     "options": [
      {
@@ -2250,7 +2262,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "বন্ধু স্কুলে ___।",
-     "ro": "bondhu skule ___."
+     "ro": "bondhu skule ___.",
+     "en": "The friend goes to school."
     },
     "options": [
      {
@@ -2275,20 +2288,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is my book."
     },
     "options": [
      {
       "bn": "আমার",
-      "ro": "amar"
+      "ro": "amar",
+      "en": "my"
      },
      {
       "bn": "আমাকে",
-      "ro": "amake"
+      "ro": "amake",
+      "en": "me"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      }
     ],
     "answer": 0,
@@ -2300,20 +2317,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw me."
     },
     "options": [
      {
       "bn": "আমাকে",
-      "ro": "amake"
+      "ro": "amake",
+      "en": "me"
      },
      {
       "bn": "আমার",
-      "ro": "amar"
+      "ro": "amar",
+      "en": "my"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      }
     ],
     "answer": 0,
@@ -2325,20 +2346,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ___ ডেকেছিলাম।",
-     "ro": "ami ___ dekechhilam."
+     "ro": "ami ___ dekechhilam.",
+     "en": "I called you."
     },
     "options": [
      {
       "bn": "তোমাকে",
-      "ro": "tomake"
+      "ro": "tomake",
+      "en": "you (familiar)"
      },
      {
       "bn": "তোমার",
-      "ro": "tomar"
+      "ro": "tomar",
+      "en": "your (familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -2350,20 +2375,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বাড়ি।",
-     "ro": "eta ___ bari."
+     "ro": "eta ___ bari.",
+     "en": "This is our house."
     },
     "options": [
      {
       "bn": "আমাদের",
-      "ro": "amader"
+      "ro": "amader",
+      "en": "our, us"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "আমাকে",
-      "ro": "amake"
+      "ro": "amake",
+      "en": "me"
      }
     ],
     "answer": 0,
@@ -2377,15 +2406,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      },
      {
       "bn": "তাঁরা",
-      "ro": "tanra"
+      "ro": "tanra",
+      "en": "they (respectful)"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      }
     ],
     "answer": 0,
@@ -2399,15 +2431,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      }
     ],
     "answer": 0,
@@ -2447,15 +2482,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "সেই",
-      "ro": "shei"
+      "ro": "shei",
+      "en": "that (already mentioned)"
      },
      {
       "bn": "ওই",
-      "ro": "oi"
+      "ro": "oi",
+      "en": "that (over there)"
      },
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      }
     ],
     "answer": 0,
@@ -2599,7 +2637,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি বাজারে ___।",
-     "ro": "ami bajare ___."
+     "ro": "ami bajare ___.",
+     "en": "I go to the market."
     },
     "options": [
      {
@@ -2624,7 +2663,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ভাত ___।",
-     "ro": "tumi bhat ___."
+     "ro": "tumi bhat ___.",
+     "en": "You eat rice."
     },
     "options": [
      {
@@ -2695,7 +2735,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "আমি বাজারে যাই।",
-     "ro": "ami bajare jai."
+     "ro": "ami bajare jai.",
+     "en": "I go to the market."
     },
     "options": [
      "1st person (উত্তম পুরুষ): the speaker",
@@ -2717,7 +2758,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "আমরা স্কুলে যাচ্ছি।",
-     "ro": "amra skule jachchhi."
+     "ro": "amra skule jachchhi.",
+     "en": "We are going to school."
     },
     "options": [
      "1st person (উত্তম পুরুষ): the speaker",
@@ -2739,7 +2781,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "তুই কোথায় যাচ্ছিস।",
-     "ro": "tui kothay jachchhis."
+     "ro": "tui kothay jachchhis.",
+     "en": "Where are you going?"
     },
     "options": [
      "2nd person (মধ্যম পুরুষ): the one spoken to",
@@ -2761,7 +2804,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "তুমি ভাত খেয়েছ।",
-     "ro": "tumi bhat kheyechho."
+     "ro": "tumi bhat kheyechho.",
+     "en": "You have eaten rice."
     },
     "options": [
      "2nd person (মধ্যম পুরুষ): the one spoken to",
@@ -2783,7 +2827,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "আপনি কোথায় থাকেন।",
-     "ro": "apni kothay thaken."
+     "ro": "apni kothay thaken.",
+     "en": "Where do you stay?"
     },
     "options": [
      "2nd person (মধ্যম পুরুষ): the one spoken to",
@@ -2805,7 +2850,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "সে চিঠি লিখেছিল।",
-     "ro": "she chithi likhechhilo."
+     "ro": "she chithi likhechhilo.",
+     "en": "He / she wrote a letter."
     },
     "options": [
      "3rd person (নাম পুরুষ): someone or something spoken about",
@@ -2827,7 +2873,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "তারা মাঠে খেলছে।",
-     "ro": "tara mathe khelchhe."
+     "ro": "tara mathe khelchhe.",
+     "en": "They are playing in the field."
     },
     "options": [
      "3rd person (নাম পুরুষ): someone or something spoken about",
@@ -2849,7 +2896,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "তিনি অফিসে যান।",
-     "ro": "tini ofise jan."
+     "ro": "tini ofise jan.",
+     "en": "He / she goes to the office."
     },
     "options": [
      "3rd person (নাম পুরুষ): someone or something spoken about",
@@ -2871,7 +2919,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "তোমরা গান শুনছ।",
-     "ro": "tomra gan shunchho."
+     "ro": "tomra gan shunchho.",
+     "en": "You are hearing a song."
     },
     "options": [
      "2nd person (মধ্যম পুরুষ): the one spoken to",
@@ -2893,7 +2942,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "তাঁরা বাড়িতে এসেছেন।",
-     "ro": "tanra barite eshechhen."
+     "ro": "tanra barite eshechhen.",
+     "en": "They have come at home."
     },
     "options": [
      "3rd person (নাম পুরুষ): someone or something spoken about",
@@ -2915,7 +2965,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "আপনারা বই পড়েন।",
-     "ro": "apnara boi poren."
+     "ro": "apnara boi poren.",
+     "en": "You read a book."
     },
     "options": [
      "2nd person (মধ্যম পুরুষ): the one spoken to",
@@ -2937,7 +2988,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Who is the doer of this sentence?",
     "sentence": {
      "bn": "আমি চা খেয়েছিলাম।",
-     "ro": "ami cha kheyechhilam."
+     "ro": "ami cha kheyechhilam.",
+     "en": "I ate tea."
     },
     "options": [
      "1st person (উত্তম পুরুষ): the speaker",
@@ -2961,15 +3013,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -2989,15 +3044,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -3017,15 +3075,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      }
     ],
     "answer": 0,
@@ -3045,15 +3106,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      }
     ],
     "answer": 0,
@@ -3073,15 +3137,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      }
     ],
     "answer": 0,
@@ -3101,15 +3168,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -3129,15 +3199,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      }
     ],
     "answer": 0,
@@ -3157,15 +3230,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -3185,15 +3261,18 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -3213,19 +3292,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -3246,19 +3329,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      }
     ],
     "answer": 0,
@@ -3279,19 +3366,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -3312,19 +3403,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      }
     ],
     "answer": 0,
@@ -3345,19 +3440,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      }
     ],
     "answer": 0,
@@ -3378,19 +3477,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তিনি",
-      "ro": "tini"
+      "ro": "tini",
+      "en": "he / she (respectful)"
      }
     ],
     "answer": 0,
@@ -3411,19 +3514,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "তাঁরা",
-      "ro": "tanra"
+      "ro": "tanra",
+      "en": "they (respectful)"
      }
     ],
     "answer": 0,
@@ -3444,19 +3551,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      },
      {
       "bn": "তিনি",
-      "ro": "tini"
+      "ro": "tini",
+      "en": "he / she (respectful)"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -3477,19 +3588,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      },
      {
       "bn": "তাঁরা",
-      "ro": "tanra"
+      "ro": "tanra",
+      "en": "they (respectful)"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      }
     ],
     "answer": 0,
@@ -3510,19 +3625,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তিনি",
-      "ro": "tini"
+      "ro": "tini",
+      "en": "he / she (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তাঁরা",
-      "ro": "tanra"
+      "ro": "tanra",
+      "en": "they (respectful)"
      }
     ],
     "answer": 0,
@@ -3543,19 +3662,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তাঁরা",
-      "ro": "tanra"
+      "ro": "tanra",
+      "en": "they (respectful)"
      },
      {
       "bn": "তিনি",
-      "ro": "tini"
+      "ro": "tini",
+      "en": "he / she (respectful)"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      },
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      }
     ],
     "answer": 0,
@@ -3574,7 +3697,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি কাজ ___।",
-     "ro": "ami kaj ___."
+     "ro": "ami kaj ___.",
+     "en": "I do the work."
     },
     "options": [
      {
@@ -3610,7 +3734,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ভাত ___।",
-     "ro": "ami bhat ___."
+     "ro": "ami bhat ___.",
+     "en": "I am eating rice."
     },
     "options": [
      {
@@ -3646,7 +3771,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি বাজারে ___।",
-     "ro": "ami bajare ___."
+     "ro": "ami bajare ___.",
+     "en": "I have gone to the market."
     },
     "options": [
      {
@@ -3682,7 +3808,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ছবি ___।",
-     "ro": "ami chhobi ___."
+     "ro": "ami chhobi ___.",
+     "en": "I saw a film."
     },
     "options": [
      {
@@ -3718,7 +3845,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই বই ___।",
-     "ro": "tui boi ___."
+     "ro": "tui boi ___.",
+     "en": "You read a book."
     },
     "options": [
      {
@@ -3754,7 +3882,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই এখানে ___।",
-     "ro": "tui ekhane ___."
+     "ro": "tui ekhane ___.",
+     "en": "You are coming here."
     },
     "options": [
      {
@@ -3790,7 +3919,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই বাংলা ___।",
-     "ro": "tui bangla ___."
+     "ro": "tui bangla ___.",
+     "en": "You have said Bengali."
     },
     "options": [
      {
@@ -3826,7 +3956,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই চিঠি ___।",
-     "ro": "tui chithi ___."
+     "ro": "tui chithi ___.",
+     "en": "You wrote a letter."
     },
     "options": [
      {
@@ -3862,7 +3993,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি কাজ ___।",
-     "ro": "tumi kaj ___."
+     "ro": "tumi kaj ___.",
+     "en": "You do the work."
     },
     "options": [
      {
@@ -3898,7 +4030,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ভাত ___।",
-     "ro": "tumi bhat ___."
+     "ro": "tumi bhat ___.",
+     "en": "You are eating rice."
     },
     "options": [
      {
@@ -3934,7 +4067,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি বাজারে ___।",
-     "ro": "tumi bajare ___."
+     "ro": "tumi bajare ___.",
+     "en": "You have gone to the market."
     },
     "options": [
      {
@@ -3970,7 +4104,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ছবি ___।",
-     "ro": "tumi chhobi ___."
+     "ro": "tumi chhobi ___.",
+     "en": "You saw a film."
     },
     "options": [
      {
@@ -4006,7 +4141,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি বই ___।",
-     "ro": "apni boi ___."
+     "ro": "apni boi ___.",
+     "en": "You read a book."
     },
     "options": [
      {
@@ -4042,7 +4178,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি এখানে ___।",
-     "ro": "apni ekhane ___."
+     "ro": "apni ekhane ___.",
+     "en": "You are coming here."
     },
     "options": [
      {
@@ -4078,7 +4215,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি বাংলা ___।",
-     "ro": "apni bangla ___."
+     "ro": "apni bangla ___.",
+     "en": "You have said Bengali."
     },
     "options": [
      {
@@ -4114,7 +4252,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি চিঠি ___।",
-     "ro": "apni chithi ___."
+     "ro": "apni chithi ___.",
+     "en": "You wrote a letter."
     },
     "options": [
      {
@@ -4150,7 +4289,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তিনি কাজ ___।",
-     "ro": "tini kaj ___."
+     "ro": "tini kaj ___.",
+     "en": "He / she does the work."
     },
     "options": [
      {
@@ -4186,7 +4326,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তিনি ভাত ___।",
-     "ro": "tini bhat ___."
+     "ro": "tini bhat ___.",
+     "en": "He / she is eating rice."
     },
     "options": [
      {
@@ -4222,7 +4363,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তিনি বাজারে ___।",
-     "ro": "tini bajare ___."
+     "ro": "tini bajare ___.",
+     "en": "He / she has gone to the market."
     },
     "options": [
      {
@@ -4258,7 +4400,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তিনি ছবি ___।",
-     "ro": "tini chhobi ___."
+     "ro": "tini chhobi ___.",
+     "en": "He / she saw a film."
     },
     "options": [
      {
@@ -4294,7 +4437,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে বই ___।",
-     "ro": "she boi ___."
+     "ro": "she boi ___.",
+     "en": "He / she reads a book."
     },
     "options": [
      {
@@ -4330,7 +4474,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে এখানে ___।",
-     "ro": "she ekhane ___."
+     "ro": "she ekhane ___.",
+     "en": "He / she is coming here."
     },
     "options": [
      {
@@ -4366,7 +4511,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে বাংলা ___।",
-     "ro": "she bangla ___."
+     "ro": "she bangla ___.",
+     "en": "He / she has said Bengali."
     },
     "options": [
      {
@@ -4402,7 +4548,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে চিঠি ___।",
-     "ro": "she chithi ___."
+     "ro": "she chithi ___.",
+     "en": "He / she wrote a letter."
     },
     "options": [
      {
@@ -4438,7 +4585,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমরা কাজ ___।",
-     "ro": "amra kaj ___."
+     "ro": "amra kaj ___.",
+     "en": "We do the work."
     },
     "options": [
      {
@@ -4474,7 +4622,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমরা ভাত ___।",
-     "ro": "amra bhat ___."
+     "ro": "amra bhat ___.",
+     "en": "We are eating rice."
     },
     "options": [
      {
@@ -4510,7 +4659,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমরা বাজারে ___।",
-     "ro": "amra bajare ___."
+     "ro": "amra bajare ___.",
+     "en": "We have gone to the market."
     },
     "options": [
      {
@@ -4546,7 +4696,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমরা ছবি ___।",
-     "ro": "amra chhobi ___."
+     "ro": "amra chhobi ___.",
+     "en": "We saw a film."
     },
     "options": [
      {
@@ -4582,7 +4733,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তোমরা বই ___।",
-     "ro": "tomra boi ___."
+     "ro": "tomra boi ___.",
+     "en": "You read a book."
     },
     "options": [
      {
@@ -4618,7 +4770,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তোমরা এখানে ___।",
-     "ro": "tomra ekhane ___."
+     "ro": "tomra ekhane ___.",
+     "en": "You are coming here."
     },
     "options": [
      {
@@ -4654,7 +4807,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তোমরা বাংলা ___।",
-     "ro": "tomra bangla ___."
+     "ro": "tomra bangla ___.",
+     "en": "You have said Bengali."
     },
     "options": [
      {
@@ -4690,7 +4844,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তোমরা চিঠি ___।",
-     "ro": "tomra chithi ___."
+     "ro": "tomra chithi ___.",
+     "en": "You wrote a letter."
     },
     "options": [
      {
@@ -4726,7 +4881,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তারা কাজ ___।",
-     "ro": "tara kaj ___."
+     "ro": "tara kaj ___.",
+     "en": "They do the work."
     },
     "options": [
      {
@@ -4762,7 +4918,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তারা ভাত ___।",
-     "ro": "tara bhat ___."
+     "ro": "tara bhat ___.",
+     "en": "They are eating rice."
     },
     "options": [
      {
@@ -4798,7 +4955,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তারা বাজারে ___।",
-     "ro": "tara bajare ___."
+     "ro": "tara bajare ___.",
+     "en": "They have gone to the market."
     },
     "options": [
      {
@@ -4834,7 +4992,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তারা ছবি ___।",
-     "ro": "tara chhobi ___."
+     "ro": "tara chhobi ___.",
+     "en": "They saw a film."
     },
     "options": [
      {
@@ -4870,7 +5029,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনারা বই ___।",
-     "ro": "apnara boi ___."
+     "ro": "apnara boi ___.",
+     "en": "You read a book."
     },
     "options": [
      {
@@ -4906,7 +5066,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনারা এখানে ___।",
-     "ro": "apnara ekhane ___."
+     "ro": "apnara ekhane ___.",
+     "en": "You are coming here."
     },
     "options": [
      {
@@ -4942,7 +5103,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনারা বাংলা ___।",
-     "ro": "apnara bangla ___."
+     "ro": "apnara bangla ___.",
+     "en": "You have said Bengali."
     },
     "options": [
      {
@@ -4978,7 +5140,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনারা চিঠি ___।",
-     "ro": "apnara chithi ___."
+     "ro": "apnara chithi ___.",
+     "en": "You wrote a letter."
     },
     "options": [
      {
@@ -5014,7 +5177,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তাঁরা কাজ ___।",
-     "ro": "tanra kaj ___."
+     "ro": "tanra kaj ___.",
+     "en": "They do the work."
     },
     "options": [
      {
@@ -5050,7 +5214,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তাঁরা ভাত ___।",
-     "ro": "tanra bhat ___."
+     "ro": "tanra bhat ___.",
+     "en": "They are eating rice."
     },
     "options": [
      {
@@ -5086,7 +5251,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তাঁরা বাজারে ___।",
-     "ro": "tanra bajare ___."
+     "ro": "tanra bajare ___.",
+     "en": "They have gone to the market."
     },
     "options": [
      {
@@ -5122,7 +5288,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তাঁরা ছবি ___।",
-     "ro": "tanra chhobi ___."
+     "ro": "tanra chhobi ___.",
+     "en": "They saw a film."
     },
     "options": [
      {
@@ -5158,24 +5325,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ ভাত খাই।",
-     "ro": "___ bhat khai."
+     "ro": "___ bhat khai.",
+     "en": "I eat rice."
     },
     "options": [
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5194,24 +5366,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বই পড়ছিস।",
-     "ro": "___ boi porchhis."
+     "ro": "___ boi porchhis.",
+     "en": "You are reading a book."
     },
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5230,24 +5407,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ চিঠি লিখেছ।",
-     "ro": "___ chithi likhechho."
+     "ro": "___ chithi likhechho.",
+     "en": "You have written a letter."
     },
     "options": [
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      }
     ],
     "answer": 0,
@@ -5266,24 +5448,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বাজারে গিয়েছিলেন।",
-     "ro": "___ bajare giyechhilen."
+     "ro": "___ bajare giyechhilen.",
+     "en": "You went to the market."
     },
     "options": [
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -5302,24 +5489,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ এখানে আসেন।",
-     "ro": "___ ekhane ashen."
+     "ro": "___ ekhane ashen.",
+     "en": "He / she comes here."
     },
     "options": [
      {
       "bn": "তিনি",
-      "ro": "tini"
+      "ro": "tini",
+      "en": "he / she (respectful)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5338,24 +5530,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাজ করছে।",
-     "ro": "___ kaj korchhe."
+     "ro": "___ kaj korchhe.",
+     "en": "He / she is doing the work."
     },
     "options": [
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -5374,24 +5571,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ ছবি দেখেছি।",
-     "ro": "___ chhobi dekhechhi."
+     "ro": "___ chhobi dekhechhi.",
+     "en": "We have seen a film."
     },
     "options": [
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5410,24 +5612,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বাংলা বলেছিলে।",
-     "ro": "___ bangla bolechhile."
+     "ro": "___ bangla bolechhile.",
+     "en": "You said Bengali."
     },
     "options": [
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5446,24 +5653,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ ভাত খায়।",
-     "ro": "___ bhat khay."
+     "ro": "___ bhat khay.",
+     "en": "They eat rice."
     },
     "options": [
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -5482,24 +5694,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বই পড়ছি।",
-     "ro": "___ boi porchhi."
+     "ro": "___ boi porchhi.",
+     "en": "I am reading a book."
     },
     "options": [
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5518,24 +5735,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ চিঠি লিখেছ।",
-     "ro": "___ chithi likhechho."
+     "ro": "___ chithi likhechho.",
+     "en": "You have written a letter."
     },
     "options": [
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5554,24 +5776,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বাজারে গিয়েছিল।",
-     "ro": "___ bajare giyechhilo."
+     "ro": "___ bajare giyechhilo.",
+     "en": "He / she went to the market."
     },
     "options": [
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -5590,24 +5817,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ এখানে আসেন।",
-     "ro": "___ ekhane ashen."
+     "ro": "___ ekhane ashen.",
+     "en": "You come here."
     },
     "options": [
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -5626,24 +5858,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাজ করছিস।",
-     "ro": "___ kaj korchhis."
+     "ro": "___ kaj korchhis.",
+     "en": "You are doing the work."
     },
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5662,24 +5899,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ ছবি দেখেছেন।",
-     "ro": "___ chhobi dekhechhen."
+     "ro": "___ chhobi dekhechhen.",
+     "en": "He / she has seen a film."
     },
     "options": [
      {
       "bn": "তিনি",
-      "ro": "tini"
+      "ro": "tini",
+      "en": "he / she (respectful)"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -5698,24 +5940,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বাংলা বলেছিলাম।",
-     "ro": "___ bangla bolechhilam."
+     "ro": "___ bangla bolechhilam.",
+     "en": "We said Bengali."
     },
     "options": [
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5734,24 +5981,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ ভাত খায়।",
-     "ro": "___ bhat khay."
+     "ro": "___ bhat khay.",
+     "en": "They eat rice."
     },
     "options": [
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      }
     ],
     "answer": 0,
@@ -5770,24 +6022,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বই পড়ছ।",
-     "ro": "___ boi porchho."
+     "ro": "___ boi porchho.",
+     "en": "You are reading a book."
     },
     "options": [
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      }
     ],
     "answer": 0,
@@ -5806,24 +6063,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ চিঠি লিখেছে।",
-     "ro": "___ chithi likhechhe."
+     "ro": "___ chithi likhechhe.",
+     "en": "He / she has written a letter."
     },
     "options": [
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -5842,24 +6104,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বাজারে গিয়েছিলেন।",
-     "ro": "___ bajare giyechhilen."
+     "ro": "___ bajare giyechhilen.",
+     "en": "You went to the market."
     },
     "options": [
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      }
     ],
     "answer": 0,
@@ -5878,20 +6145,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw me."
     },
     "options": [
      {
       "bn": "আমাকে",
-      "ro": "amake"
+      "ro": "amake",
+      "en": "me"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "আমার",
-      "ro": "amar"
+      "ro": "amar",
+      "en": "my"
      }
     ],
     "answer": 0,
@@ -5909,20 +6180,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is my book."
     },
     "options": [
      {
       "bn": "আমার",
-      "ro": "amar"
+      "ro": "amar",
+      "en": "my"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "আমাকে",
-      "ro": "amake"
+      "ro": "amake",
+      "en": "me"
      }
     ],
     "answer": 0,
@@ -5940,20 +6215,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw you (very familiar)."
     },
     "options": [
      {
       "bn": "তোকে",
-      "ro": "toke"
+      "ro": "toke",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তোর",
-      "ro": "tor"
+      "ro": "tor",
+      "en": "your (very familiar)"
      }
     ],
     "answer": 0,
@@ -5971,20 +6250,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is your (very familiar) book."
     },
     "options": [
      {
       "bn": "তোর",
-      "ro": "tor"
+      "ro": "tor",
+      "en": "your (very familiar)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তোকে",
-      "ro": "toke"
+      "ro": "toke",
+      "en": "you (very familiar)"
      }
     ],
     "answer": 0,
@@ -6002,20 +6285,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw you."
     },
     "options": [
      {
       "bn": "তোমাকে",
-      "ro": "tomake"
+      "ro": "tomake",
+      "en": "you (familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তোমার",
-      "ro": "tomar"
+      "ro": "tomar",
+      "en": "your (familiar)"
      }
     ],
     "answer": 0,
@@ -6033,20 +6320,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is your book."
     },
     "options": [
      {
       "bn": "তোমার",
-      "ro": "tomar"
+      "ro": "tomar",
+      "en": "your (familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তোমাকে",
-      "ro": "tomake"
+      "ro": "tomake",
+      "en": "you (familiar)"
      }
     ],
     "answer": 0,
@@ -6064,20 +6355,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw you (respectful)."
     },
     "options": [
      {
       "bn": "আপনাকে",
-      "ro": "apnake"
+      "ro": "apnake",
+      "en": "you (respectful)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "আপনার",
-      "ro": "apnar"
+      "ro": "apnar",
+      "en": "your (respectful)"
      }
     ],
     "answer": 0,
@@ -6095,20 +6390,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is your (respectful) book."
     },
     "options": [
      {
       "bn": "আপনার",
-      "ro": "apnar"
+      "ro": "apnar",
+      "en": "your (respectful)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "আপনাকে",
-      "ro": "apnake"
+      "ro": "apnake",
+      "en": "you (respectful)"
      }
     ],
     "answer": 0,
@@ -6126,20 +6425,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw him / her."
     },
     "options": [
      {
       "bn": "তাকে",
-      "ro": "take"
+      "ro": "take",
+      "en": "him / her"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      },
      {
       "bn": "তার",
-      "ro": "tar"
+      "ro": "tar",
+      "en": "his / her"
      }
     ],
     "answer": 0,
@@ -6157,20 +6460,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is his / her book."
     },
     "options": [
      {
       "bn": "তার",
-      "ro": "tar"
+      "ro": "tar",
+      "en": "his / her"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      },
      {
       "bn": "তাকে",
-      "ro": "take"
+      "ro": "take",
+      "en": "him / her"
      }
     ],
     "answer": 0,
@@ -6188,20 +6495,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw him / her (respectful)."
     },
     "options": [
      {
       "bn": "তাঁকে",
-      "ro": "tanke"
+      "ro": "tanke",
+      "en": "him / her (respectful)"
      },
      {
       "bn": "তিনি",
-      "ro": "tini"
+      "ro": "tini",
+      "en": "he / she (respectful)"
      },
      {
       "bn": "তাঁর",
-      "ro": "tanr"
+      "ro": "tanr",
+      "en": "his / her (respectful)"
      }
     ],
     "answer": 0,
@@ -6219,20 +6530,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is his / her (respectful) book."
     },
     "options": [
      {
       "bn": "তাঁর",
-      "ro": "tanr"
+      "ro": "tanr",
+      "en": "his / her (respectful)"
      },
      {
       "bn": "তিনি",
-      "ro": "tini"
+      "ro": "tini",
+      "en": "he / she (respectful)"
      },
      {
       "bn": "তাঁকে",
-      "ro": "tanke"
+      "ro": "tanke",
+      "en": "him / her (respectful)"
      }
     ],
     "answer": 0,
@@ -6250,20 +6565,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw us."
     },
     "options": [
      {
       "bn": "আমাদেরকে",
-      "ro": "amaderke"
+      "ro": "amaderke",
+      "en": "us"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "আমাদের",
-      "ro": "amader"
+      "ro": "amader",
+      "en": "our, us"
      }
     ],
     "answer": 0,
@@ -6281,20 +6600,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is our book."
     },
     "options": [
      {
       "bn": "আমাদের",
-      "ro": "amader"
+      "ro": "amader",
+      "en": "our, us"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "আমাদেরকে",
-      "ro": "amaderke"
+      "ro": "amaderke",
+      "en": "us"
      }
     ],
     "answer": 0,
@@ -6312,20 +6635,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw you all."
     },
     "options": [
      {
       "bn": "তোমাদেরকে",
-      "ro": "tomaderke"
+      "ro": "tomaderke",
+      "en": "you all (familiar)"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "তোমাদের",
-      "ro": "tomader"
+      "ro": "tomader",
+      "en": "your, you all (familiar)"
      }
     ],
     "answer": 0,
@@ -6343,20 +6670,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is your (all) book."
     },
     "options": [
      {
       "bn": "তোমাদের",
-      "ro": "tomader"
+      "ro": "tomader",
+      "en": "your, you all (familiar)"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "তোমাদেরকে",
-      "ro": "tomaderke"
+      "ro": "tomaderke",
+      "en": "you all (familiar)"
      }
     ],
     "answer": 0,
@@ -6374,20 +6705,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দেখেছিল।",
-     "ro": "she ___ dekhechhilo."
+     "ro": "she ___ dekhechhilo.",
+     "en": "He / she saw them."
     },
     "options": [
      {
       "bn": "তাদেরকে",
-      "ro": "taderke"
+      "ro": "taderke",
+      "en": "them"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      },
      {
       "bn": "তাদের",
-      "ro": "tader"
+      "ro": "tader",
+      "en": "their, them"
      }
     ],
     "answer": 0,
@@ -6405,20 +6740,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is their book."
     },
     "options": [
      {
       "bn": "তাদের",
-      "ro": "tader"
+      "ro": "tader",
+      "en": "their, them"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      },
      {
       "bn": "তাদেরকে",
-      "ro": "taderke"
+      "ro": "taderke",
+      "en": "them"
      }
     ],
     "answer": 0,
@@ -6774,19 +7113,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      }
     ],
     "answer": 0,
@@ -6807,19 +7150,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তোরা",
-      "ro": "tora"
+      "ro": "tora",
+      "en": "you all (very familiar)"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      }
     ],
     "answer": 0,
@@ -6840,19 +7187,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      }
     ],
     "answer": 0,
@@ -6873,19 +7224,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      }
     ],
     "answer": 0,
@@ -6906,19 +7261,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তারা",
-      "ro": "tara"
+      "ro": "tara",
+      "en": "they"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      }
     ],
     "answer": 0,
@@ -6939,19 +7298,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তাঁরা",
-      "ro": "tanra"
+      "ro": "tanra",
+      "en": "they (respectful)"
      },
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      },
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      }
     ],
     "answer": 0,
@@ -7048,19 +7411,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      },
      {
       "bn": "ওই",
-      "ro": "oi"
+      "ro": "oi",
+      "en": "that (over there)"
      },
      {
       "bn": "সেই",
-      "ro": "shei"
+      "ro": "shei",
+      "en": "that (already mentioned)"
      },
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      }
     ],
     "answer": 0,
@@ -7081,19 +7448,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "ওই",
-      "ro": "oi"
+      "ro": "oi",
+      "en": "that (over there)"
      },
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      },
      {
       "bn": "সেই",
-      "ro": "shei"
+      "ro": "shei",
+      "en": "that (already mentioned)"
      },
      {
       "bn": "যে",
-      "ro": "je"
+      "ro": "je",
+      "en": "who, which"
      }
     ],
     "answer": 0,
@@ -7114,19 +7485,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "সেই",
-      "ro": "shei"
+      "ro": "shei",
+      "en": "that (already mentioned)"
      },
      {
       "bn": "ওই",
-      "ro": "oi"
+      "ro": "oi",
+      "en": "that (over there)"
      },
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      },
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      }
     ],
     "answer": 0,
@@ -7147,19 +7522,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      },
      {
       "bn": "যে",
-      "ro": "je"
+      "ro": "je",
+      "en": "who, which"
      },
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      },
      {
       "bn": "সেই",
-      "ro": "shei"
+      "ro": "shei",
+      "en": "that (already mentioned)"
      }
     ],
     "answer": 0,
@@ -7180,19 +7559,23 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "যে",
-      "ro": "je"
+      "ro": "je",
+      "en": "who, which"
      },
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      },
      {
       "bn": "ওই",
-      "ro": "oi"
+      "ro": "oi",
+      "en": "that (over there)"
      },
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      }
     ],
     "answer": 0,
@@ -7211,24 +7594,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বইটা তোমার?",
-     "ro": "___ boita tomar?"
+     "ro": "___ boita tomar?",
+     "en": "Which book is yours?"
     },
     "options": [
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      },
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      },
      {
       "bn": "ওই",
-      "ro": "oi"
+      "ro": "oi",
+      "en": "that (over there)"
      },
      {
       "bn": "সেই",
-      "ro": "shei"
+      "ro": "shei",
+      "en": "that (already mentioned)"
      }
     ],
     "answer": 0,
@@ -7247,24 +7635,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ ফুলটা সুন্দর।",
-     "ro": "___ phulta shundor."
+     "ro": "___ phulta shundor.",
+     "en": "This flower is beautiful."
     },
     "options": [
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      },
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      },
      {
       "bn": "যে",
-      "ro": "je"
+      "ro": "je",
+      "en": "who, which"
      },
      {
       "bn": "ওই",
-      "ro": "oi"
+      "ro": "oi",
+      "en": "that (over there)"
      }
     ],
     "answer": 0,
@@ -7283,24 +7676,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বাড়িটা অনেক বড়।",
-     "ro": "___ barita onek boro."
+     "ro": "___ barita onek boro.",
+     "en": "That house over there is very big."
     },
     "options": [
      {
       "bn": "ওই",
-      "ro": "oi"
+      "ro": "oi",
+      "en": "that (over there)"
      },
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      },
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      },
      {
       "bn": "যে",
-      "ro": "je"
+      "ro": "je",
+      "en": "who, which"
      }
     ],
     "answer": 0,
@@ -7319,24 +7717,29 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ আসবে সে খাবে।",
-     "ro": "___ ashbe she khabe."
+     "ro": "___ ashbe she khabe.",
+     "en": "Whoever comes will eat."
     },
     "options": [
      {
       "bn": "যে",
-      "ro": "je"
+      "ro": "je",
+      "en": "who, which"
      },
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      },
      {
       "bn": "এই",
-      "ro": "ei"
+      "ro": "ei",
+      "en": "this"
      },
      {
       "bn": "ওই",
-      "ro": "oi"
+      "ro": "oi",
+      "en": "that (over there)"
      }
     ],
     "answer": 0,
@@ -7444,7 +7847,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      }
     ],
     "answer": 0,
@@ -7476,7 +7880,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি or তোমরা",
@@ -7504,7 +7909,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি or তোমরা",
@@ -7552,7 +7958,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      }
     ],
     "answer": 0,
@@ -7588,7 +7995,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      }
     ],
     "answer": 0,
@@ -7620,7 +8028,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি or তোমরা",
@@ -7652,7 +8061,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি or তোমরা",
@@ -7684,7 +8094,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "আপনি or তিনি",
@@ -7732,7 +8143,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      }
     ],
     "answer": 0,
@@ -7764,7 +8176,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি or তোমরা",
@@ -7876,7 +8289,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      }
     ],
     "answer": 0,
@@ -7908,7 +8322,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি or তোমরা",
@@ -7940,7 +8355,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "আপনি or তিনি",
@@ -7984,7 +8400,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      }
     ],
     "answer": 0,
@@ -8008,7 +8425,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "সে or তারা",
@@ -8052,7 +8470,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুমি or তোমরা",
@@ -11322,7 +11741,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ভাত ___ স্কুলে গিয়েছিলাম।",
-     "ro": "ami bhat ___ skule giyechhilam."
+     "ro": "ami bhat ___ skule giyechhilam.",
+     "en": "Having eaten rice, I went to school."
     },
     "options": [
      {
@@ -11347,7 +11767,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি স্কুলে ___ চাই।",
-     "ro": "ami skule ___ chai."
+     "ro": "ami skule ___ chai.",
+     "en": "I want to go to school."
     },
     "options": [
      {
@@ -11372,7 +11793,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ___ আমি খুশি হব।",
-     "ro": "tumi ___ ami khushi hobo."
+     "ro": "tumi ___ ami khushi hobo.",
+     "en": "If you come, I will be happy."
     },
     "options": [
      {
@@ -11397,7 +11819,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি তোমাকে ___ এসেছি।",
-     "ro": "ami tomake ___ eshechhi."
+     "ro": "ami tomake ___ eshechhi.",
+     "en": "I have come to see you."
     },
     "options": [
      {
@@ -11422,7 +11845,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি বাড়িতে ___।",
-     "ro": "ami barite ___."
+     "ro": "ami barite ___.",
+     "en": "I am at home."
     },
     "options": [
      {
@@ -11447,7 +11871,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি কেমন ___?",
-     "ro": "apni kemon ___?"
+     "ro": "apni kemon ___?",
+     "en": "How are you? (respectful)"
     },
     "options": [
      {
@@ -11472,7 +11897,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "কাল আমি বাড়িতে ___।",
-     "ro": "kal ami barite ___."
+     "ro": "kal ami barite ___.",
+     "en": "Yesterday I was at home."
     },
     "options": [
      {
@@ -11497,7 +11923,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ছাত্র ___।",
-     "ro": "ami chhatro ___."
+     "ro": "ami chhatro ___.",
+     "en": "I am not a student."
     },
     "options": [
      {
@@ -11522,7 +11949,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে আমার ভাই ___।",
-     "ro": "she amar bhai ___."
+     "ro": "she amar bhai ___.",
+     "en": "He is not my brother."
     },
     "options": [
      {
@@ -11547,7 +11975,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমার একটা কুকুর ___।",
-     "ro": "amar ekta kukur ___."
+     "ro": "amar ekta kukur ___.",
+     "en": "I have a dog."
     },
     "options": [
      {
@@ -14300,7 +14729,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      }
     ],
     "answer": 1,
@@ -14416,7 +14846,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি বাংলা বলতে ___।",
-     "ro": "tumi bangla bolte ___."
+     "ro": "tumi bangla bolte ___.",
+     "en": "You can speak Bengali."
     },
     "options": [
      {
@@ -14446,7 +14877,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি একটু সাহায্য করতে ___?",
-     "ro": "apni ektu shahajyo korte ___?"
+     "ro": "apni ektu shahajyo korte ___?",
+     "en": "Can you help a little?"
     },
     "options": [
      {
@@ -14476,7 +14908,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "মা তোমার সাথে কথা বলতে ___।",
-     "ro": "ma tomar shathe kotha bolte ___."
+     "ro": "ma tomar shathe kotha bolte ___.",
+     "en": "Ma wants to talk with you."
     },
     "options": [
      {
@@ -14560,20 +14993,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাল যেতে হবে।",
-     "ro": "___ kal jete hobe."
+     "ro": "___ kal jete hobe.",
+     "en": "You have to go tomorrow."
     },
     "options": [
      {
       "bn": "তোমাকে",
-      "ro": "tomake"
+      "ro": "tomake",
+      "en": "you (familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তোমার",
-      "ro": "tomar"
+      "ro": "tomar",
+      "en": "your (familiar)"
      }
     ],
     "answer": 0,
@@ -15380,7 +15817,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ভাত খেতে ___।",
-     "ro": "ami bhat khete ___."
+     "ro": "ami bhat khete ___.",
+     "en": "I can eat rice."
     },
     "options": [
      {
@@ -15416,7 +15854,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই বাজারে যেতে ___।",
-     "ro": "tui bajare jete ___."
+     "ro": "tui bajare jete ___.",
+     "en": "You can go to the market."
     },
     "options": [
      {
@@ -15452,7 +15891,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি কাজ করতে ___।",
-     "ro": "tumi kaj korte ___."
+     "ro": "tumi kaj korte ___.",
+     "en": "You are able to do the work."
     },
     "options": [
      {
@@ -15488,7 +15928,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি ছবি দেখতে ___।",
-     "ro": "apni chhobi dekhte ___."
+     "ro": "apni chhobi dekhte ___.",
+     "en": "You can watch a film."
     },
     "options": [
      {
@@ -15524,7 +15965,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে গাড়ি চালাতে ___।",
-     "ro": "she gari chalate ___."
+     "ro": "she gari chalate ___.",
+     "en": "He / she can drive a car."
     },
     "options": [
      {
@@ -15560,7 +16002,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি বই পড়তে ___।",
-     "ro": "tumi boi porte ___."
+     "ro": "tumi boi porte ___.",
+     "en": "You are able to read a book."
     },
     "options": [
      {
@@ -15596,7 +16039,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি এখানে আসতে ___।",
-     "ro": "ami ekhane aste ___."
+     "ro": "ami ekhane aste ___.",
+     "en": "I can come here."
     },
     "options": [
      {
@@ -15632,7 +16076,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি বাংলা বলতে ___।",
-     "ro": "apni bangla bolte ___."
+     "ro": "apni bangla bolte ___.",
+     "en": "You can speak Bengali."
     },
     "options": [
      {
@@ -15668,7 +16113,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে গান শুনতে ___।",
-     "ro": "she gan shunte ___."
+     "ro": "she gan shunte ___.",
+     "en": "He / she is able to listen to a song."
     },
     "options": [
      {
@@ -15704,7 +16150,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই আগরতলা ঘুরতে ___।",
-     "ro": "tui agartala ghurte ___."
+     "ro": "tui agartala ghurte ___.",
+     "en": "You can look around Agartala."
     },
     "options": [
      {
@@ -15740,7 +16187,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি চিঠি লিখতে ___।",
-     "ro": "tumi chithi likhte ___."
+     "ro": "tumi chithi likhte ___.",
+     "en": "You can write a letter."
     },
     "options": [
      {
@@ -15776,7 +16224,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি বই কিনতে ___।",
-     "ro": "apni boi kinte ___."
+     "ro": "apni boi kinte ___.",
+     "en": "You are able to buy a book."
     },
     "options": [
      {
@@ -15812,7 +16261,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ভাত খেতে ___।",
-     "ro": "ami bhat khete ___."
+     "ro": "ami bhat khete ___.",
+     "en": "I can eat rice."
     },
     "options": [
      {
@@ -15848,7 +16298,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে বাজারে যেতে ___।",
-     "ro": "she bajare jete ___."
+     "ro": "she bajare jete ___.",
+     "en": "He / she can go to the market."
     },
     "options": [
      {
@@ -15884,7 +16335,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি কাজ করতে ___।",
-     "ro": "ami kaj korte ___."
+     "ro": "ami kaj korte ___.",
+     "en": "I want to do the work."
     },
     "options": [
      {
@@ -15920,7 +16372,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই ছবি দেখতে ___।",
-     "ro": "tui chhobi dekhte ___."
+     "ro": "tui chhobi dekhte ___.",
+     "en": "You want to watch a film."
     },
     "options": [
      {
@@ -15956,7 +16409,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি গাড়ি চালাতে ___।",
-     "ro": "tumi gari chalate ___."
+     "ro": "tumi gari chalate ___.",
+     "en": "You want to drive a car."
     },
     "options": [
      {
@@ -15992,7 +16446,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি বই পড়তে ___।",
-     "ro": "apni boi porte ___."
+     "ro": "apni boi porte ___.",
+     "en": "You want to read a book."
     },
     "options": [
      {
@@ -16028,7 +16483,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে এখানে আসতে ___।",
-     "ro": "she ekhane aste ___."
+     "ro": "she ekhane aste ___.",
+     "en": "He / she want(s) to come here."
     },
     "options": [
      {
@@ -16064,7 +16520,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি বাংলা বলতে ___।",
-     "ro": "tumi bangla bolte ___."
+     "ro": "tumi bangla bolte ___.",
+     "en": "You want to speak Bengali."
     },
     "options": [
      {
@@ -16100,7 +16557,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি গান শুনতে ___।",
-     "ro": "ami gan shunte ___."
+     "ro": "ami gan shunte ___.",
+     "en": "I want to listen to a song."
     },
     "options": [
      {
@@ -16136,7 +16594,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি আগরতলা ঘুরতে ___।",
-     "ro": "apni agartala ghurte ___."
+     "ro": "apni agartala ghurte ___.",
+     "en": "You want to look around Agartala."
     },
     "options": [
      {
@@ -16172,7 +16631,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে চিঠি লিখতে ___।",
-     "ro": "she chithi likhte ___."
+     "ro": "she chithi likhte ___.",
+     "en": "He / she want(s) to write a letter."
     },
     "options": [
      {
@@ -16208,7 +16668,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই বই কিনতে ___।",
-     "ro": "tui boi kinte ___."
+     "ro": "tui boi kinte ___.",
+     "en": "You want to buy a book."
     },
     "options": [
      {
@@ -16244,7 +16705,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ভাত খেতে ___।",
-     "ro": "tumi bhat khete ___."
+     "ro": "tumi bhat khete ___.",
+     "en": "You want to eat rice."
     },
     "options": [
      {
@@ -16280,7 +16742,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি বাজারে যেতে ___।",
-     "ro": "apni bajare jete ___."
+     "ro": "apni bajare jete ___.",
+     "en": "You want to go to the market."
     },
     "options": [
      {
@@ -16316,7 +16779,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি কাজ করতে ___।",
-     "ro": "ami kaj korte ___."
+     "ro": "ami kaj korte ___.",
+     "en": "I want to do the work."
     },
     "options": [
      {
@@ -16352,7 +16816,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ছবি দেখতে ___।",
-     "ro": "she chhobi dekhte ___."
+     "ro": "she chhobi dekhte ___.",
+     "en": "He / she want(s) to watch a film."
     },
     "options": [
      {
@@ -16388,7 +16853,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি আগরতলা ___ পারি।",
-     "ro": "ami agartala ___ pari."
+     "ro": "ami agartala ___ pari.",
+     "en": "I can look around Agartala."
     },
     "options": [
      {
@@ -16419,7 +16885,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি গান ___ পারো।",
-     "ro": "tumi gan ___ paro."
+     "ro": "tumi gan ___ paro.",
+     "en": "You can listen to a song."
     },
     "options": [
      {
@@ -16450,7 +16917,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি বাংলা ___ পারেন।",
-     "ro": "apni bangla ___ paren."
+     "ro": "apni bangla ___ paren.",
+     "en": "You can speak Bengali."
     },
     "options": [
      {
@@ -16481,7 +16949,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে এখানে ___ পারে।",
-     "ro": "she ekhane ___ pare."
+     "ro": "she ekhane ___ pare.",
+     "en": "He / she can come here."
     },
     "options": [
      {
@@ -16512,7 +16981,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি বই ___ চাই।",
-     "ro": "ami boi ___ chai."
+     "ro": "ami boi ___ chai.",
+     "en": "I want to read a book."
     },
     "options": [
      {
@@ -16543,7 +17013,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি গাড়ি ___ চাও।",
-     "ro": "tumi gari ___ chao."
+     "ro": "tumi gari ___ chao.",
+     "en": "You want to drive a car."
     },
     "options": [
      {
@@ -16574,7 +17045,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি ছবি ___ চান।",
-     "ro": "apni chhobi ___ chan."
+     "ro": "apni chhobi ___ chan.",
+     "en": "You want to watch a film."
     },
     "options": [
      {
@@ -16605,7 +17077,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি কাজ ___ পারব।",
-     "ro": "ami kaj ___ parbo."
+     "ro": "ami kaj ___ parbo.",
+     "en": "I will be able to do the work."
     },
     "options": [
      {
@@ -16636,7 +17109,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি বাজারে ___ পারবেন।",
-     "ro": "apni bajare ___ parben."
+     "ro": "apni bajare ___ parben.",
+     "en": "You will be able to go to the market."
     },
     "options": [
      {
@@ -16667,7 +17141,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "ভাত ___ নাও।",
-     "ro": "bhat ___ nao."
+     "ro": "bhat ___ nao.",
+     "en": "Go ahead and eat the rice."
     },
     "options": [
      {
@@ -16698,7 +17173,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "কাজটা ___ দিচ্ছি।",
-     "ro": "kajta ___ dichchhi."
+     "ro": "kajta ___ dichchhi.",
+     "en": "I'll do the work for you."
     },
     "options": [
      {
@@ -16729,7 +17205,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সব ___ ফেলেছি।",
-     "ro": "shob ___ phelechhi."
+     "ro": "shob ___ phelechhi.",
+     "en": "I've eaten it all up."
     },
     "options": [
      {
@@ -16760,7 +17237,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি নাম ___ গেছি।",
-     "ro": "ami nam ___ gechhi."
+     "ro": "ami nam ___ gechhi.",
+     "en": "I've forgotten the name."
     },
     "options": [
      {
@@ -16791,20 +17269,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাল কাজ করতে হবে।",
-     "ro": "___ kal kaj korte hobe."
+     "ro": "___ kal kaj korte hobe.",
+     "en": "I have to do the work tomorrow."
     },
     "options": [
      {
       "bn": "আমাকে",
-      "ro": "amake"
+      "ro": "amake",
+      "en": "me"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "আমার",
-      "ro": "amar"
+      "ro": "amar",
+      "en": "my"
      }
     ],
     "answer": 0,
@@ -16822,20 +17304,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাল বাজারে যেতে হবে।",
-     "ro": "___ kal bajare jete hobe."
+     "ro": "___ kal bajare jete hobe.",
+     "en": "You have to go to the market tomorrow."
     },
     "options": [
      {
       "bn": "তোমাকে",
-      "ro": "tomake"
+      "ro": "tomake",
+      "en": "you (familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তোমার",
-      "ro": "tomar"
+      "ro": "tomar",
+      "en": "your (familiar)"
      }
     ],
     "answer": 0,
@@ -16853,20 +17339,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাল আগরতলা ঘুরতে হবে।",
-     "ro": "___ kal agartala ghurte hobe."
+     "ro": "___ kal agartala ghurte hobe.",
+     "en": "You (respectful) have to look around Agartala tomorrow."
     },
     "options": [
      {
       "bn": "আপনাকে",
-      "ro": "apnake"
+      "ro": "apnake",
+      "en": "you (respectful)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "আপনার",
-      "ro": "apnar"
+      "ro": "apnar",
+      "en": "your (respectful)"
      }
     ],
     "answer": 0,
@@ -16884,20 +17374,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাল বই পড়তে হবে।",
-     "ro": "___ kal boi porte hobe."
+     "ro": "___ kal boi porte hobe.",
+     "en": "He / she has to read a book tomorrow."
     },
     "options": [
      {
       "bn": "তাকে",
-      "ro": "take"
+      "ro": "take",
+      "en": "him / her"
      },
      {
       "bn": "সে",
-      "ro": "she"
+      "ro": "she",
+      "en": "he / she"
      },
      {
       "bn": "তার",
-      "ro": "tar"
+      "ro": "tar",
+      "en": "his / her"
      }
     ],
     "answer": 0,
@@ -16915,20 +17409,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাল বাজারে যেতে হবে।",
-     "ro": "___ kal bajare jete hobe."
+     "ro": "___ kal bajare jete hobe.",
+     "en": "You (very familiar) have to go to the market tomorrow."
     },
     "options": [
      {
       "bn": "তোকে",
-      "ro": "toke"
+      "ro": "toke",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তুই",
-      "ro": "tui"
+      "ro": "tui",
+      "en": "you (very familiar)"
      },
      {
       "bn": "তোর",
-      "ro": "tor"
+      "ro": "tor",
+      "en": "your (very familiar)"
      }
     ],
     "answer": 0,
@@ -16946,20 +17444,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাল ছবি দেখতে হবে।",
-     "ro": "___ kal chhobi dekhte hobe."
+     "ro": "___ kal chhobi dekhte hobe.",
+     "en": "I have to watch a film tomorrow."
     },
     "options": [
      {
       "bn": "আমাকে",
-      "ro": "amake"
+      "ro": "amake",
+      "en": "me"
      },
      {
       "bn": "আমি",
-      "ro": "ami"
+      "ro": "ami",
+      "en": "I"
      },
      {
       "bn": "আমার",
-      "ro": "amar"
+      "ro": "amar",
+      "en": "my"
      }
     ],
     "answer": 0,
@@ -16977,20 +17479,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাল কাজ করতে হবে।",
-     "ro": "___ kal kaj korte hobe."
+     "ro": "___ kal kaj korte hobe.",
+     "en": "You have to do the work tomorrow."
     },
     "options": [
      {
       "bn": "তোমাকে",
-      "ro": "tomake"
+      "ro": "tomake",
+      "en": "you (familiar)"
      },
      {
       "bn": "তুমি",
-      "ro": "tumi"
+      "ro": "tumi",
+      "en": "you (familiar)"
      },
      {
       "bn": "তোমার",
-      "ro": "tomar"
+      "ro": "tomar",
+      "en": "your (familiar)"
      }
     ],
     "answer": 0,
@@ -17008,20 +17514,24 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কাল চিঠি লিখতে হবে।",
-     "ro": "___ kal chithi likhte hobe."
+     "ro": "___ kal chithi likhte hobe.",
+     "en": "You (respectful) have to write a letter tomorrow."
     },
     "options": [
      {
       "bn": "আপনাকে",
-      "ro": "apnake"
+      "ro": "apnake",
+      "en": "you (respectful)"
      },
      {
       "bn": "আপনি",
-      "ro": "apni"
+      "ro": "apni",
+      "en": "you (respectful)"
      },
      {
       "bn": "আপনার",
-      "ro": "apnar"
+      "ro": "apnar",
+      "en": "your (respectful)"
      }
     ],
     "answer": 0,
@@ -17369,7 +17879,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "আমি বাংলা বলতে পারি।",
-     "ro": "ami bangla bolte pari."
+     "ro": "ami bangla bolte pari.",
+     "en": "I can speak Bengali."
     },
     "options": [
      "I can speak Bengali.",
@@ -17417,7 +17928,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "সে বই পড়তে পারে।",
-     "ro": "she boi porte pare."
+     "ro": "she boi porte pare.",
+     "en": "He / she can read a book."
     },
     "options": [
      "He / she can read a book.",
@@ -17465,7 +17977,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "আমি ভাত খেতে চাই।",
-     "ro": "ami bhat khete chai."
+     "ro": "ami bhat khete chai.",
+     "en": "I want to eat rice."
     },
     "options": [
      "I want to eat rice.",
@@ -17513,7 +18026,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "সে চিঠি লিখতে চায়।",
-     "ro": "she chithi likhte chay."
+     "ro": "she chithi likhte chay.",
+     "en": "He / she want(s) to write a letter."
     },
     "options": [
      "He / she wants to write a letter.",
@@ -17561,7 +18075,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "আমি কিছু দেখতে পাচ্ছি না।",
-     "ro": "ami kichhu dekhte pachchhi na."
+     "ro": "ami kichhu dekhte pachchhi na.",
+     "en": "I can't see anything."
     },
     "options": [
      "I can't see anything.",
@@ -17609,7 +18124,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "তোমাকে কাল যেতে হবে।",
-     "ro": "tomake kal jete hobe."
+     "ro": "tomake kal jete hobe.",
+     "en": "You have to go tomorrow."
     },
     "options": [
      "You have to go tomorrow.",
@@ -17633,7 +18149,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "আমাকে রোজ অফিস যেতে হয়।",
-     "ro": "amake roj office jete hoy."
+     "ro": "amake roj office jete hoy.",
+     "en": "I have to go to the office every day."
     },
     "options": [
      "I have to go to the office every day.",
@@ -17777,7 +18294,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "আমাকে যেতে দাও।",
-     "ro": "amake jete dao."
+     "ro": "amake jete dao.",
+     "en": "Let me go."
     },
     "options": [
      "Let me go.",
@@ -17801,7 +18319,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "আমি মাছ খেতে ভালোবাসি।",
-     "ro": "ami machh khete bhalobashi."
+     "ro": "ami machh khete bhalobashi.",
+     "en": "I love eating fish."
     },
     "options": [
      "I love eating fish.",
@@ -17825,7 +18344,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "What does this sentence mean?",
     "sentence": {
      "bn": "আমি বুঝতে পারলাম না।",
-     "ro": "ami bujhte parlam na."
+     "ro": "ami bujhte parlam na.",
+     "en": "I could not understand."
     },
     "options": [
      "I could not understand.",
@@ -20172,7 +20692,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি এখন ভাত ___।",
-     "ro": "ami ekhon bhat ___."
+     "ro": "ami ekhon bhat ___.",
+     "en": "I am eating rice now."
     },
     "options": [
      {
@@ -20207,7 +20728,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি রোজ ভাত ___।",
-     "ro": "ami roj bhat ___."
+     "ro": "ami roj bhat ___.",
+     "en": "I eat rice every day."
     },
     "options": [
      {
@@ -20242,7 +20764,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি গতকাল বাজারে ___।",
-     "ro": "ami gotokal bajare ___."
+     "ro": "ami gotokal bajare ___.",
+     "en": "I went to the market yesterday."
     },
     "options": [
      {
@@ -20277,7 +20800,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি কাল বাজারে ___।",
-     "ro": "tumi kal bajare ___."
+     "ro": "tumi kal bajare ___.",
+     "en": "You will go to the market tomorrow."
     },
     "options": [
      {
@@ -20312,7 +20836,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে এইমাত্র ___।",
-     "ro": "she eimatro ___."
+     "ro": "she eimatro ___.",
+     "en": "He / she has just come."
     },
     "options": [
      {
@@ -20347,7 +20872,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি তখন ভাত ___।",
-     "ro": "ami tokhon bhat ___."
+     "ro": "ami tokhon bhat ___.",
+     "en": "I was eating rice then."
     },
     "options": [
      {
@@ -24582,7 +25108,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি রোজ চা ___।",
-     "ro": "ami roj cha ___."
+     "ro": "ami roj cha ___.",
+     "en": "I drink tea every day."
     },
     "options": [
      {
@@ -24617,7 +25144,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি এখন বই ___।",
-     "ro": "tumi ekhon boi ___."
+     "ro": "tumi ekhon boi ___.",
+     "en": "You are reading a book now."
     },
     "options": [
      {
@@ -24652,7 +25180,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে এইমাত্র ___।",
-     "ro": "she eimatro ___."
+     "ro": "she eimatro ___.",
+     "en": "He / she has just come."
     },
     "options": [
      {
@@ -24687,7 +25216,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি কোথায় ___?",
-     "ro": "apni kothay ___?"
+     "ro": "apni kothay ___?",
+     "en": "Where are you going?"
     },
     "options": [
      {
@@ -24722,7 +25252,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমরা প্রতিদিন পার্কে ___।",
-     "ro": "amra protidin parke ___."
+     "ro": "amra protidin parke ___.",
+     "en": "We walk in the park every day."
     },
     "options": [
      {
@@ -24757,7 +25288,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই এখন কী ___?",
-     "ro": "tui ekhon ki ___?"
+     "ro": "tui ekhon ki ___?",
+     "en": "What are you doing now?"
     },
     "options": [
      {
@@ -24792,7 +25324,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "ও গান ___।",
-     "ro": "o gan ___."
+     "ro": "o gan ___.",
+     "en": "He / she listens to a song (as a habit)."
     },
     "options": [
      {
@@ -25195,7 +25728,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি কি ভাত ___?",
-     "ro": "tumi ki bhat ___?"
+     "ro": "tumi ki bhat ___?",
+     "en": "Have you eaten rice?"
     },
     "options": [
      {
@@ -29816,7 +30350,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি গতকাল বাজারে ___।",
-     "ro": "ami gotokal bajare ___."
+     "ro": "ami gotokal bajare ___.",
+     "en": "I went to the market yesterday."
     },
     "options": [
      {
@@ -29851,7 +30386,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি গতকাল বই ___।",
-     "ro": "tumi gotokal boi ___."
+     "ro": "tumi gotokal boi ___.",
+     "en": "You read a book yesterday."
     },
     "options": [
      {
@@ -29886,7 +30422,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে তখন ভাত ___।",
-     "ro": "she tokhon bhat ___."
+     "ro": "she tokhon bhat ___.",
+     "en": "He / she was eating rice then."
     },
     "options": [
      {
@@ -29921,7 +30458,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি তখন গান ___।",
-     "ro": "ami tokhon gan ___."
+     "ro": "ami tokhon gan ___.",
+     "en": "I was listening to a song then."
     },
     "options": [
      {
@@ -29956,7 +30494,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি আগেই ভাত ___।",
-     "ro": "ami agei bhat ___."
+     "ro": "ami agei bhat ___.",
+     "en": "I had already eaten rice."
     },
     "options": [
      {
@@ -29991,7 +30530,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে আগেই বইটা ___।",
-     "ro": "she agei boita ___."
+     "ro": "she agei boita ___.",
+     "en": "He / she had already read the book."
     },
     "options": [
      {
@@ -30026,7 +30566,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ছোটবেলায় রোজ মাঠে ___।",
-     "ro": "ami chhotobelay roj mathe ___."
+     "ro": "ami chhotobelay roj mathe ___.",
+     "en": "In my childhood I used to play in the field every day."
     },
     "options": [
      {
@@ -30061,7 +30602,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "ঠাকুমা আমাদের গল্প ___।",
-     "ro": "thakuma amader golpo ___."
+     "ro": "thakuma amader golpo ___.",
+     "en": "Grandmother used to tell us stories."
     },
     "options": [
      {
@@ -30096,7 +30638,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি কী ___?",
-     "ro": "apni ki ___?"
+     "ro": "apni ki ___?",
+     "en": "What did you say?"
     },
     "options": [
      {
@@ -34678,7 +35221,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি কাল বাজারে ___।",
-     "ro": "ami kal bajare ___."
+     "ro": "ami kal bajare ___.",
+     "en": "I will go to the market tomorrow."
     },
     "options": [
      {
@@ -34713,7 +35257,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি কখন ___?",
-     "ro": "tumi kokhon ___?"
+     "ro": "tumi kokhon ___?",
+     "en": "When will you come?"
     },
     "options": [
      {
@@ -34748,7 +35293,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি কী ___?",
-     "ro": "apni ki ___?"
+     "ro": "apni ki ___?",
+     "en": "What will you eat?"
     },
     "options": [
      {
@@ -34783,7 +35329,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমরা আগামীকাল সিনেমা ___।",
-     "ro": "amra agamikal sinema ___."
+     "ro": "amra agamikal sinema ___.",
+     "en": "We will see a film tomorrow."
     },
     "options": [
      {
@@ -34818,7 +35365,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি তোমাকে চিঠি ___।",
-     "ro": "ami tomake chithi ___."
+     "ro": "ami tomake chithi ___.",
+     "en": "I will write you a letter."
     },
     "options": [
      {
@@ -34853,7 +35401,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি রোজ বাংলা ___।",
-     "ro": "ami roj bangla ___."
+     "ro": "ami roj bangla ___.",
+     "en": "I will keep studying Bengali every day."
     },
     "options": [
      {
@@ -34888,7 +35437,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি তুমি আসার আগেই ___।",
-     "ro": "tumi tumi ashar agei ___."
+     "ro": "tumi tumi ashar agei ___.",
+     "en": "I will have eaten before you come."
     },
     "options": [
      {
@@ -35295,7 +35845,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ___ আমি খুশি হব।",
-     "ro": "tumi ___ ami khushi hobo."
+     "ro": "tumi ___ ami khushi hobo.",
+     "en": "If you come, I will be happy."
     },
     "options": [
      {
@@ -40619,7 +41170,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি গতকাল বই ___।",
-     "ro": "ami gotokal boi ___."
+     "ro": "ami gotokal boi ___.",
+     "en": "I wrote a book yesterday."
     },
     "options": [
      {
@@ -40654,7 +41206,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি এখন কী ___?",
-     "ro": "tumi ekhon ki ___?"
+     "ro": "tumi ekhon ki ___?",
+     "en": "What are you listening to now?"
     },
     "options": [
      {
@@ -40689,7 +41242,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি কাল কলকাতায় ___।",
-     "ro": "apni kal kolkatay ___."
+     "ro": "apni kal kolkatay ___.",
+     "en": "You will go to Kolkata tomorrow."
     },
     "options": [
      {
@@ -40724,7 +41278,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে রোজ সকালে চা ___।",
-     "ro": "she roj shokale cha ___."
+     "ro": "she roj shokale cha ___.",
+     "en": "He / she drinks tea every morning."
     },
     "options": [
      {
@@ -40759,7 +41314,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুই বই ___।",
-     "ro": "tui boi ___."
+     "ro": "tui boi ___.",
+     "en": "You have taken the book."
     },
     "options": [
      {
@@ -40794,7 +41350,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি আমাকে জল ___।",
-     "ro": "tumi amake jol ___."
+     "ro": "tumi amake jol ___.",
+     "en": "You gave me water."
     },
     "options": [
      {
@@ -40829,7 +41386,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমরা প্রতিদিন পার্কে ___।",
-     "ro": "amra protidin parke ___."
+     "ro": "amra protidin parke ___.",
+     "en": "We used to walk in the park every day."
     },
     "options": [
      {
@@ -40864,7 +41422,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি তখন ___।",
-     "ro": "ami tokhon ___."
+     "ro": "ami tokhon ___.",
+     "en": "I was sleeping then."
     },
     "options": [
      {
@@ -40899,7 +41458,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তারা আগামীকাল ___।",
-     "ro": "tara agamikal ___."
+     "ro": "tara agamikal ___.",
+     "en": "They will come tomorrow."
     },
     "options": [
      {
@@ -40934,7 +41494,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "দাদু গল্প ___।",
-     "ro": "dadu golpo ___."
+     "ro": "dadu golpo ___.",
+     "en": "Grandfather is telling a story."
     },
     "options": [
      {
@@ -40969,7 +41530,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে এইমাত্র ___।",
-     "ro": "she eimatro ___."
+     "ro": "she eimatro ___.",
+     "en": "He / she has just come."
     },
     "options": [
      {
@@ -41004,7 +41566,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি আগেই ___।",
-     "ro": "tumi agei ___."
+     "ro": "tumi agei ___.",
+     "en": "You had already come."
     },
     "options": [
      {
@@ -41039,7 +41602,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি চিঠি ___।",
-     "ro": "ami chithi ___."
+     "ro": "ami chithi ___.",
+     "en": "I will write a letter."
     },
     "options": [
      {
@@ -41074,7 +41638,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি তুমি আসার আগেই ___।",
-     "ro": "ami tumi ashar agei ___."
+     "ro": "ami tumi ashar agei ___.",
+     "en": "I will have done it before you come."
     },
     "options": [
      {
@@ -42709,7 +43274,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি রামকে ___ দেখেছিলাম।",
-     "ro": "ami ramke ___ dekhechhilam."
+     "ro": "ami ramke ___ dekhechhilam.",
+     "en": "I saw Ram at the market."
     },
     "options": [
      {
@@ -42734,7 +43300,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ দিয়ে লিখেছিল।",
-     "ro": "she ___ diye likhechhilo."
+     "ro": "she ___ diye likhechhilo.",
+     "en": "He / she wrote with a pen."
     },
     "options": [
      {
@@ -42759,7 +43326,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "ট্রেন হাওড়া ___ ছাড়ে।",
-     "ro": "tren haora ___ chhare."
+     "ro": "tren haora ___ chhare.",
+     "en": "The train leaves from Howrah."
     },
     "options": [
      {
@@ -42784,7 +43352,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা মায়ের ___।",
-     "ro": "eta mayer ___."
+     "ro": "eta mayer ___.",
+     "en": "This is for Mother."
     },
     "options": [
      {
@@ -44681,7 +45250,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই।",
-     "ro": "eta ___ boi."
+     "ro": "eta ___ boi.",
+     "en": "This is Ram's book."
     },
     "options": [
      {
@@ -44706,7 +45276,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ___ দেখেছিলাম।",
-     "ro": "ami ___ dekhechhilam."
+     "ro": "ami ___ dekhechhilam.",
+     "en": "I saw Ram."
     },
     "options": [
      {
@@ -44731,7 +45302,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমরা ___ থাকি।",
-     "ro": "amra ___ thaki."
+     "ro": "amra ___ thaki.",
+     "en": "We stay at home."
     },
     "options": [
      {
@@ -44756,7 +45328,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে ___ থাকে।",
-     "ro": "she ___ thake."
+     "ro": "she ___ thake.",
+     "en": "He / she lives in Kolkata."
     },
     "options": [
      {
@@ -44781,7 +45354,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা মায়ের ___।",
-     "ro": "eta mayer ___."
+     "ro": "eta mayer ___.",
+     "en": "This is for Mother."
     },
     "options": [
      {
@@ -44806,7 +45380,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি বাড়ি ___ আসছি।",
-     "ro": "ami bari ___ aschhi."
+     "ro": "ami bari ___ aschhi.",
+     "en": "I am coming from home."
     },
     "options": [
      {
@@ -44831,7 +45406,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি কলম ___ লিখি।",
-     "ro": "ami kolom ___ likhi."
+     "ro": "ami kolom ___ likhi.",
+     "en": "I write with a pen."
     },
     "options": [
      {
@@ -44856,7 +45432,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "বইটা টেবিলের ___ আছে।",
-     "ro": "boita tebiler ___ achhe."
+     "ro": "boita tebiler ___ achhe.",
+     "en": "The book is on the table."
     },
     "options": [
      {
@@ -44881,7 +45458,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "সে বন্ধুর ___ গিয়েছিল।",
-     "ro": "she bondhur ___ giyechhilo."
+     "ro": "she bondhur ___ giyechhilo.",
+     "en": "He / she went with a friend."
     },
     "options": [
      {
@@ -44906,7 +45484,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ চেয়ে শ্যাম লম্বা।",
-     "ro": "___ cheye shyam lomba."
+     "ro": "___ cheye shyam lomba.",
+     "en": "Shyam is taller than Ram."
     },
     "options": [
      {
@@ -46703,7 +47282,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ কোথায়? (the book)",
-     "ro": "___ kothay?"
+     "ro": "___ kothay?",
+     "en": "Where is the book?"
     },
     "options": [
      {
@@ -46728,7 +47308,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ টেবিলে আছে। (the books)",
-     "ro": "___ tebile achhe."
+     "ro": "___ tebile achhe.",
+     "en": "The books are on the table."
     },
     "options": [
      {
@@ -46753,7 +47334,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ মাঠে খেলছে। (the boys)",
-     "ro": "___ mathe khelchhe."
+     "ro": "___ mathe khelchhe.",
+     "en": "The boys are playing in the field."
     },
     "options": [
      {
@@ -46778,7 +47360,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ গান গাইছে। (the girl)",
-     "ro": "___ gan gaichhe."
+     "ro": "___ gan gaichhe.",
+     "en": "The girl is singing."
     },
     "options": [
      {
@@ -46803,7 +47386,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমার ___ বই আছে। (three)",
-     "ro": "amar ___ boi achhe."
+     "ro": "amar ___ boi achhe.",
+     "en": "I have three books."
     },
     "options": [
      {
@@ -46828,7 +47412,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "ক্লাসে ___ ছাত্র আছে। (five)",
-     "ro": "klase ___ chhatro achhe."
+     "ro": "klase ___ chhatro achhe.",
+     "en": "There are five students in the class."
     },
     "options": [
      {
@@ -46853,7 +47438,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমার ___ ভাই আছে। (two)",
-     "ro": "amar ___ bhai achhe."
+     "ro": "amar ___ bhai achhe.",
+     "en": "I have two brothers."
     },
     "options": [
      {
@@ -46878,7 +47464,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "দুটো ___ দিন। (mangoes)",
-     "ro": "duto ___ din."
+     "ro": "duto ___ din.",
+     "en": "Please give me two mangoes."
     },
     "options": [
      {
@@ -46903,7 +47490,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "পাখি ___ গাছে বসে আছে। (the birds)",
-     "ro": "pakhi ___ gachhe boshe achhe."
+     "ro": "pakhi ___ gachhe boshe achhe.",
+     "en": "The birds are sitting in the tree."
     },
     "options": [
      {
@@ -47088,7 +47676,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আমরা",
-      "ro": "amra"
+      "ro": "amra",
+      "en": "we"
      },
      {
       "bn": "আমি-রা",
@@ -47096,7 +47685,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "আমাদের",
-      "ro": "amader"
+      "ro": "amader",
+      "en": "our, us"
      }
     ],
     "answer": 0,
@@ -47110,7 +47700,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "আপনারা",
-      "ro": "apnara"
+      "ro": "apnara",
+      "en": "you all (respectful)"
      },
      {
       "bn": "আপনিরা",
@@ -47118,7 +47709,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "তোমরা",
-      "ro": "tomra"
+      "ro": "tomra",
+      "en": "you all (familiar)"
      }
     ],
     "answer": 0,
@@ -48017,7 +48609,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "রিনা একজন ___। (female student)",
-     "ro": "rina ekjon ___."
+     "ro": "rina ekjon ___.",
+     "en": "Rina is a (female) student."
     },
     "options": [
      {
@@ -48042,7 +48635,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমার মা ___। (a teacher)",
-     "ro": "amar ma ___."
+     "ro": "amar ma ___.",
+     "en": "My mother is a teacher."
     },
     "options": [
      {
@@ -48067,7 +48661,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমার ভাই ___। (a doctor)",
-     "ro": "amar bhai ___."
+     "ro": "amar bhai ___.",
+     "en": "My brother is a doctor."
     },
     "options": [
      {
@@ -49712,7 +50307,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ডাক্তার ___।",
-     "ro": "ami daktar ___."
+     "ro": "ami daktar ___.",
+     "en": "I am not a doctor."
     },
     "options": [
      {
@@ -49737,7 +50333,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ছাত্র ___।",
-     "ro": "tumi chhatro ___."
+     "ro": "tumi chhatro ___.",
+     "en": "You are not a student."
     },
     "options": [
      {
@@ -49762,7 +50359,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আপনি শিক্ষক ___।",
-     "ro": "apni shikkhok ___."
+     "ro": "apni shikkhok ___.",
+     "en": "You are not a teacher."
     },
     "options": [
      {
@@ -49787,7 +50385,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা আমার বই ___।",
-     "ro": "eta amar boi ___."
+     "ro": "eta amar boi ___.",
+     "en": "This is not my book."
     },
     "options": [
      {
@@ -49812,7 +50411,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমার সময় ___।",
-     "ro": "amar shomoy ___."
+     "ro": "amar shomoy ___.",
+     "en": "I have no time."
     },
     "options": [
      {
@@ -49837,7 +50437,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "ঘরে জল ___।",
-     "ro": "ghore jol ___."
+     "ro": "ghore jol ___.",
+     "en": "There is no water in the house."
     },
     "options": [
      {
@@ -49862,7 +50463,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ আসেনি।",
-     "ro": "___ asheni."
+     "ro": "___ asheni.",
+     "en": "Nobody came."
     },
     "options": [
      {
@@ -49871,7 +50473,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "কে",
-      "ro": "ke"
+      "ro": "ke",
+      "en": "who?"
      },
      {
       "bn": "কিছু",
@@ -49887,7 +50490,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ___ খাইনি।",
-     "ro": "ami ___ khaini."
+     "ro": "ami ___ khaini.",
+     "en": "I have not eaten anything."
     },
     "options": [
      {
@@ -49912,7 +50516,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ___ যাবে?",
-     "ro": "tumi ___ jabe?"
+     "ro": "tumi ___ jabe?",
+     "en": "Will you go?"
     },
     "options": [
      {
@@ -49921,7 +50526,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "কে",
-      "ro": "ke"
+      "ro": "ke",
+      "en": "who?"
      },
      {
       "bn": "কত",
@@ -49937,7 +50543,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ___ যাচ্ছ?",
-     "ro": "tumi ___ jachchho?"
+     "ro": "tumi ___ jachchho?",
+     "en": "Where are you going? (familiar)"
     },
     "options": [
      {
@@ -49962,7 +50569,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ টাকা?",
-     "ro": "eta ___ taka?"
+     "ro": "eta ___ taka?",
+     "en": "How much is this?"
     },
     "options": [
      {
@@ -49971,7 +50579,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      },
      {
       "bn": "কার",
@@ -49987,7 +50596,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "এটা ___ বই?",
-     "ro": "eta ___ boi?"
+     "ro": "eta ___ boi?",
+     "en": "Whose book is this?"
     },
     "options": [
      {
@@ -50012,7 +50622,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি ___ কাঁদছ?",
-     "ro": "tumi ___ kandchho?"
+     "ro": "tumi ___ kandchho?",
+     "en": "Why are you crying?"
     },
     "options": [
      {
@@ -50037,16 +50648,19 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তোমার নাম ___?",
-     "ro": "tomar nam ___?"
+     "ro": "tomar nam ___?",
+     "en": "What is your name? (familiar)"
     },
     "options": [
      {
       "bn": "কী",
-      "ro": "ki"
+      "ro": "ki",
+      "en": "what?"
      },
      {
       "bn": "কে",
-      "ro": "ke"
+      "ro": "ke",
+      "en": "who?"
      },
      {
       "bn": "কোথায়",
@@ -50108,7 +50722,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "options": [
      {
       "bn": "কোন",
-      "ro": "kon"
+      "ro": "kon",
+      "en": "which"
      },
      {
       "bn": "কার",
@@ -50116,7 +50731,8 @@ export const GRAMMAR: GrammarTopic[] = [
      },
      {
       "bn": "কে",
-      "ro": "ke"
+      "ro": "ke",
+      "en": "who?"
      }
     ],
     "answer": 0,
@@ -51443,7 +52059,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি ক্লান্ত, ___ ঘুমাব।",
-     "ro": "ami klanto, ___ ghumabo."
+     "ro": "ami klanto, ___ ghumabo.",
+     "en": "I am tired, so I will sleep."
     },
     "options": [
      {
@@ -51468,7 +52085,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি যাব, ___ সে যাবে না।",
-     "ro": "ami jabo, ___ she jabe na."
+     "ro": "ami jabo, ___ she jabe na.",
+     "en": "I will go, but he / she will not."
     },
     "options": [
      {
@@ -51493,7 +52111,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি যাব না, ___ বৃষ্টি হচ্ছে।",
-     "ro": "ami jabo na, ___ brishti hochchhe."
+     "ro": "ami jabo na, ___ brishti hochchhe.",
+     "en": "I will not go, because it is raining."
     },
     "options": [
      {
@@ -51518,7 +52137,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "তুমি চা খাবে ___ কফি?",
-     "ro": "tumi cha khabe ___ kophi?"
+     "ro": "tumi cha khabe ___ kophi?",
+     "en": "Will you have tea or coffee?"
     },
     "options": [
      {
@@ -51543,7 +52163,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "আমি চা খাই ___ সে কফি খায়।",
-     "ro": "ami cha khai ___ she kophi khay."
+     "ro": "ami cha khai ___ she kophi khay.",
+     "en": "I drink tea and he / she drinks coffee."
     },
     "options": [
      {
@@ -51568,7 +52189,8 @@ export const GRAMMAR: GrammarTopic[] = [
     "q": "Which word fills the blank?",
     "sentence": {
      "bn": "___ বৃষ্টি পড়ে ___ আমি বাড়িতে থাকি।",
-     "ro": "___ brishti pore ___ ami barite thaki."
+     "ro": "___ brishti pore ___ ami barite thaki.",
+     "en": "When it rains, I stay at home."
     },
     "options": [
      {

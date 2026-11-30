@@ -57,7 +57,7 @@ for helper in ("para", "chaoa"):
             if f["bn"] not in seen: seen.add(f["bn"]); pk.append((j, f))
         pron = ["আমি / আমরা", "তুই", "তুমি / তোমরা", "আপনি / তিনি", "সে / তারা"]
         notes = [""] + [f"{f['bn']} ({f['ro']}) is the helper for {pron[j]}, not for {PRON[SUBJ_KEY[idx]][0]}. The helper takes the person's ending." for j, f in pk]
-        POOL.append(tag("Add the helper", FILL(bn_b, ro_b, [right] + [f for _, f in pk], 0, f"{bn} ({ro}) means '{en}' The main verb stays the same; the helper {right['bn']} ({right['ro']}) takes the ending for {PRON[SUBJ_KEY[idx]][0]}.", "Choose the helper that fits the person.", notes)))
+        POOL.append(tag("Add the helper", FILL(bn_b, ro_b, [right] + [f for _, f in pk], 0, f"{bn} ({ro}) means '{en}' The main verb stays the same; the helper {right['bn']} ({right['ro']}) takes the ending for {PRON[SUBJ_KEY[idx]][0]}.", "Choose the helper that fits the person.", notes, en)))
 
 # ---------------------------------------------------------------- 4. Which form of the main verb?
 for helper, tense, idxs in (("para", "pres", (0, 2, 3, 4)), ("chaoa", "pres", (0, 2, 3)), ("para", "fut", (0, 3))):
@@ -71,7 +71,7 @@ for helper, tense, idxs in (("para", "pres", (0, 2, 3, 4)), ("chaoa", "pres", (0
         blank_bn = bn.replace(tb, "___", 1); blank_ro = ro.replace(tr, "___", 1)
         opts = [c(tb, tr), c(eb, er), c(*base)]
         notes = ["", f"{eb} ({er}) is the -এ form ('having done'). With {helper_sentence(idx, d, helper, tense)[0].split()[-1].rstrip('।?')} the main verb needs -তে.", f"{base[0]} ({base[1]}) is a finished verb with a person ending. The main verb of a helper stays in its -তে form for every person."]
-        POOL.append(tag("Which form of the main verb?", FILL(blank_bn, blank_ro, opts, 0, f"{bn} ({ro}) means '{en}' With পারা, চাওয়া and হবে the main verb takes -তে ({tb}), and it never changes for person.", "Choose the form of the main verb.", notes)))
+        POOL.append(tag("Which form of the main verb?", FILL(blank_bn, blank_ro, opts, 0, f"{bn} ({ro}) means '{en}' With পারা, চাওয়া and হবে the main verb takes -তে ({tb}), and it never changes for person.", "Choose the form of the main verb.", notes, en)))
 for bn, ro, en, right, wrongs in [
     ("ভাত ___ নাও।", "bhat ___ nao.", "Go ahead and eat the rice.", ("খেয়ে", "kheye"), [("খেতে", "khete"), ("খাই", "khai")]),
     ("কাজটা ___ দিচ্ছি।", "kajta ___ dichchhi.", "I'll do the work for you.", ("করে", "kore"), [("করতে", "korte"), ("করি", "kori")]),
@@ -80,7 +80,7 @@ for bn, ro, en, right, wrongs in [
 ]:
     opts = [c(*right)] + [c(*w) for w in wrongs]
     notes = [""] + [f"{w[0]} ({w[1]}) is not the -এ form. Helpers like নেওয়া, দেওয়া, যাওয়া and ফেলা need the main verb in -এ." for w in wrongs]
-    POOL.append(tag("Which form of the main verb?", FILL(bn, ro, opts, 0, f"'{en}' This is pattern 2: the main verb takes -এ ({right[0]}), then the helper.", "Choose the form of the main verb.", notes)))
+    POOL.append(tag("Which form of the main verb?", FILL(bn, ro, opts, 0, f"'{en}' This is pattern 2: the main verb takes -এ ({right[0]}), then the helper.", "Choose the form of the main verb.", notes, en)))
 
 # ---------------------------------------------------------------- 5. Who has to? (the -কে form)
 KEF = {0: "I", 1: "you (very familiar)", 2: "you", 3: "you (respectful)", 4: "he / she"}
@@ -96,7 +96,7 @@ for idx in (0, 2, 3, 4, 1, 0, 2, 3):
     opts = [c(*ke), c(sb, sr), c(*pos)]
     en = f"{KEF[idx][0].upper() + KEF[idx][1:]} {'has' if idx == 4 else 'have'} to {ph} tomorrow."
     notes = ["", f"{sb} ({sr}) is the subject form. With হবে (have to) the person takes the -কে form.", f"{pos[0]} ({pos[1]}) is 'whose'. It does not say who has to do it."]
-    POOL.append(tag("Who has to?", FILL(bn_b, ro_b, opts, 0, f"{bn} ({ro}) means '{en}' With হবে / হয় the person takes the -কে form: {ke[0]} ({ke[1]}).", "Choose the form of the person.", notes)))
+    POOL.append(tag("Who has to?", FILL(bn_b, ro_b, opts, 0, f"{bn} ({ro}) means '{en}' With হবে / হয় the person takes the -কে form: {ke[0]} ({ke[1]}).", "Choose the form of the person.", notes, en)))
 
 # ---------------------------------------------------------------- 6. Make it negative
 n = 0

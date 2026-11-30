@@ -35,7 +35,7 @@ for k, parts, verb, ten in [("ami", [BAJARE], "jaoya", "pres"), ("amra", [SKULE]
     p = PR[k][3]
     opts = [PERSON_TEXT[p]] + [PERSON_TEXT[x] for x in (1, 2, 3) if x != p]
     wrong = [""] + [f"{PR[k][0]} ({PR[k][1]}) means '{PR[k][2]}'. That is not {PERSON_SHORT[x].split(',')[0]}." for x in (1, 2, 3) if x != p]
-    POOL.append(tag("Which person?", PICK("Who is the doer of this sentence?", opts, 0, f"{b} ({r}). The doer is {PR[k][0]} ({PR[k][1]}), '{PR[k][2]}'. That is {PERSON_SHORT[p]}.", "Choose the person.", c(b, r), wrong)))
+    POOL.append(tag("Which person?", PICK("Who is the doer of this sentence?", opts, 0, f"{b} ({r}). The doer is {PR[k][0]} ({PR[k][1]}), '{PR[k][2]}'. That is {PERSON_SHORT[p]}.", "Choose the person.", c(b, r, eng(k, parts, verb, ten)), wrong)))
 
 # ---------------------------------------------------------------- 2. Which 'you'?
 YOU = {"tui": ("তুই", "tui", "Very familiar: only for very close people, small children, younger siblings"),
@@ -78,7 +78,7 @@ for k in ["ami", "tui", "tumi", "apni", "tini", "se", "amra", "tomra", "tara", "
         full = SENT(k, parts, verb, ten, "x")
         opts = [c(*right)] + [c(*f) for _, f in picked]
         notes = [""] + [ending_note(f, j, idx) for j, f in picked]
-        POOL.append(tag("Verb ending", FILL(b, ro, opts, 0, f"{full[0]} ({full[1]}). {PR[k][0]} ({PR[k][1]}) goes with {right[0]} ({right[1]}): the verb ending follows the person.", "Choose the verb that fits the pronoun.", notes)))
+        POOL.append(tag("Verb ending", FILL(b, ro, opts, 0, f"{full[0]} ({full[1]}). {PR[k][0]} ({PR[k][1]}) goes with {right[0]} ({right[1]}): the verb ending follows the person.", "Choose the verb that fits the pronoun.", notes, eng(k, parts, verb, ten))))
 
 # ---------------------------------------------------------------- 5. Who is doing it? (verb to pronoun)
 n = 0
@@ -93,7 +93,7 @@ for k in ["ami", "tui", "tumi", "apni", "tini", "se", "amra", "tomra", "tara", "
         if PR[x][4] not in used: used.add(PR[x][4]); chosen.append(x)
         if len(chosen) == 3: break
     notes = [""] + [f"{PR[x][0]} ({PR[x][1]}) would take {vform(verb, ten, PR[x][4])[0]} ({vform(verb, ten, PR[x][4])[1]}), but the verb here is {vform(verb, ten, idx)[0]} ({vform(verb, ten, idx)[1]}). The ending does not match." for x in chosen]
-    POOL.append(tag("Who is doing it?", FILL(b, ro, [pc(k)] + [pc(x) for x in chosen], 0, f"{full[0]} ({full[1]}). The verb {vform(verb, ten, idx)[0]} ({vform(verb, ten, idx)[1]}) is the form for {GROUP[idx][0]} ({GROUP[idx][1]}), so the doer is {PR[k][0]} ({PR[k][1]}).", "Choose the pronoun that fits the verb.", notes)))
+    POOL.append(tag("Who is doing it?", FILL(b, ro, [pc(k)] + [pc(x) for x in chosen], 0, f"{full[0]} ({full[1]}). The verb {vform(verb, ten, idx)[0]} ({vform(verb, ten, idx)[1]}) is the form for {GROUP[idx][0]} ({GROUP[idx][1]}), so the doer is {PR[k][0]} ({PR[k][1]}).", "Choose the pronoun that fits the verb.", notes, eng(k, parts, verb, ten))))
 
 # ---------------------------------------------------------------- 6. Pronoun forms: subject, object, possessive
 FORMS = {  # key: (subject, object, possessive, English object, English possessive)
@@ -108,15 +108,15 @@ for k, (sub, obj, pos, eo, ep) in FORMS.items():
     if obj != pos:
         opts = [c(*obj), c(*sub), c(*pos)]
         notes = ["", f"{sub[0]} ({sub[1]}) is the subject form: the doer. Here the pronoun is the one who gets seen.", f"{pos[0]} ({pos[1]}) is the possessive form: it means 'whose'. Here it is not about owning."]
-        POOL.append(tag("Pronoun forms", FILL("সে ___ দেখেছিল।", "she ___ dekhechhilo.", opts, 0, f"'He / she saw {eo}': the pronoun is the receiver of the action, so it takes the object form {obj[0]} ({obj[1]}).", "Choose the form that fits.", notes)))
+        POOL.append(tag("Pronoun forms", FILL("সে ___ দেখেছিল।", "she ___ dekhechhilo.", opts, 0, f"'He / she saw {eo}': the pronoun is the receiver of the action, so it takes the object form {obj[0]} ({obj[1]}).", "Choose the form that fits.", notes, f"He / she saw {eo}.")))
         # possessive
         opts = [c(*pos), c(*sub), c(*obj)]
         notes = ["", f"{sub[0]} ({sub[1]}) is the subject form: the doer. It cannot show who owns a book.", f"{obj[0]} ({obj[1]}) is the object form: the receiver. To say 'whose' use the possessive."]
-        POOL.append(tag("Pronoun forms", FILL("এটা ___ বই।", "eta ___ boi.", opts, 0, f"'This is {ep} book': ownership needs the possessive form {pos[0]} ({pos[1]}).", "Choose the form that fits.", notes)))
+        POOL.append(tag("Pronoun forms", FILL("এটা ___ বই।", "eta ___ boi.", opts, 0, f"'This is {ep} book': ownership needs the possessive form {pos[0]} ({pos[1]}).", "Choose the form that fits.", notes, f"This is {ep} book.")))
     else:  # plural pronouns: object and possessive look the same
         opts = [c(*pos), c(*sub), c("আমার", "amar")]
         notes = ["", f"{sub[0]} ({sub[1]}) is the subject form: the doer. It cannot show who owns the book.", "আমার (amar) is 'my': one person, not a group."]
-        POOL.append(tag("Pronoun forms", FILL("এটা ___ বই।", "eta ___ boi.", opts, 0, f"'This is {ep} book': ownership needs {pos[0]} ({pos[1]}). For plural pronouns the object and the possessive look the same.", "Choose the form that fits.", notes)))
+        POOL.append(tag("Pronoun forms", FILL("এটা ___ বই।", "eta ___ boi.", opts, 0, f"'This is {ep} book': ownership needs {pos[0]} ({pos[1]}). For plural pronouns the object and the possessive look the same.", "Choose the form that fits.", notes, f"This is {ep} book.")))
 
 # ---------------------------------------------------------------- 7. Spot the mismatch
 n = 0
@@ -173,7 +173,7 @@ for bn, ro, en, ans, ops, note in [
 ]:
     opts = [c(*ans)] + [c(*o) for o in ops]
     notes = [""] + [f"{o[0]} ({o[1]}) means '{ {'এই': 'this', 'ওই': 'that over there', 'সেই': 'that (already mentioned)', 'কোন': 'which?', 'যে': 'who / which (joining two parts)'}[o[0]] }'. It does not fit here." for o in ops]
-    POOL.append(tag("This, that, which, who", FILL(bn, ro, opts, 0, f"'{en}' {note}", "Choose the word that fits.", notes)))
+    POOL.append(tag("This, that, which, who", FILL(bn, ro, opts, 0, f"'{en}' {note}", "Choose the word that fits.", notes, en)))
 
 # ---------------------------------------------------------------- 10. Which pronoun is hidden?
 PAIRS = {0: c("আমি or আমরা", "ami or amra"), 1: c("তুই", "tui"), 2: c("তুমি or তোমরা", "tumi or tomra"), 3: c("আপনি or তিনি", "apni or tini"), 4: c("সে or তারা", "she or tara")}

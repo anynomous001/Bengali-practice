@@ -293,7 +293,7 @@ export async function impromptuTopic(kind: string, level: string, seen: string[]
 
 // ---------------- timed exams ----------------
 export type StartedExam = { attemptId: string; deadline: string; serverNow: string; minutes: number; resumed: boolean; questions: PublicExamQ[] };
-export type ExamReview = { topic: string; inst: string; q: string; sentence: { bn: string; ro: string } | null; audio?: string; options: ExamQ["options"]; chosen: number | null; answer: number; why?: string };
+export type ExamReview = { topic: string; inst: string; q: string; sentence: { bn: string; ro: string; en?: string } | null; audio?: string; options: ExamQ["options"]; chosen: number | null; answer: number; why?: string };
 export type ExamResult = { score: number; total: number; pct: number; passed: boolean; late: boolean; seconds: number; pass: number; review: ExamReview[] };
 
 /** Start an exam, or resume the one already in progress. Questions are made here and the answers stay on the server. */

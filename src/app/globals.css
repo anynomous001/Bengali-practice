@@ -1334,3 +1334,5 @@ span.cj-big { cursor:default; color:var(--seg, var(--primary)); }
 .pr-kind span { display: inline-flex; gap: 8px; align-items: center; } .pr-kind small { color: var(--ink-2); font-weight: 500; }
 .pr-kind.on { background: color-mix(in srgb, var(--seg, var(--primary)) 14%, var(--surface)); border-color: var(--seg, var(--primary)); }
 .pr-kind:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.g-sentence-en { display:block; margin-top:4px; color:var(--ink-2); font-size:1rem; font-style:normal; }
