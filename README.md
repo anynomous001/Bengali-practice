@@ -171,3 +171,5 @@ The Kids course has a lesson module, **First Sentences: Say What I Need, Have, C
 - **Answer checking** is in `src/lib/first-sentences.ts` (pure functions, tested). The screens in `src/app/learn/kids/first-sentences/` never show an answer before the child has answered.
 - **Add a whole new lesson module to the Kids course:** copy the folder `src/app/learn/kids/first-sentences/` and the data file, add a module with its lessons to the `kids` course in `src/data/curriculum.ts` (lesson ids like `kids/xx-learn`), add the ids to `src/data/new.ts` for the "New" tag, and, if a part marks itself complete, add a case to `finishFirstSentences` in `src/app/actions.ts`.
 - Run `npm test` before you push.
+
+**Kids: Commands.** The Commands game has sections (Commands 1, Commands 2: Around the House, a Mixed review across all of them) and three activities: Drag & match, Listen & pick and Do it!. Sections and commands are data in `src/data/commands-game.ts`. To add a command or a whole section, see `docs/commands-game.md`.

@@ -246,6 +246,11 @@ export const COURSES: Course[] = [
         { id: "kids/commands-quiz", title: "What do I say?", blurb: "A picture appears. Say the command in Bengali, or pick the word.", href: "/learn/kids/commands/quiz", kind: "Quiz", tag: "Kids" },
         { id: "kids/game-commands", title: "Drag & Match: Commands", blurb: "Drag each picture onto its Bengali command.", href: "/learn/kids/games/commands", kind: "Practice", tag: "Kids" },
       ] },
+      { id: "commands2", title: "Commands 2: Around the House", blurb: "What a child hears at home: come and eat, wash your hands, brush your teeth, sleep. Listen first, then match, pick and act it out.", lessons: [
+        { id: "kids/game-commands2", title: "Drag & Match: Commands 2", blurb: "Drag each picture onto its Bengali command.", href: "/learn/kids/games/commands?s=commands-2&a=match", kind: "Practice", tag: "Kids" },
+        { id: "kids/game-commands2-listen", title: "Listen & pick: Around the House", blurb: "Hear the command, then tap the matching picture. No reading needed.", href: "/learn/kids/games/commands?s=commands-2&a=listen", kind: "Practice", tag: "Kids" },
+        { id: "kids/game-commands-review", title: "Mixed review: Commands 1 and 2", blurb: "Commands from both sections, mixed up, so the older words keep coming back.", href: "/learn/kids/games/commands?s=review", kind: "Practice", tag: "Kids" },
+      ] },
       { id: "animals", title: "Animals", blurb: "Real photos of twelve animals.", lessons: [
         { id: "kids/animals-learn", title: "Animal cards", blurb: "Tap an animal to hear its name. Tap again to hear it slowly.", href: "/learn/kids/animals/learn", kind: "Lesson", tag: "Kids" },
         { id: "kids/animals-quiz", title: "What is this animal?", blurb: "A photo appears. Say the animal in Bengali, or pick the word.", href: "/learn/kids/animals/quiz", kind: "Quiz", tag: "Kids" },

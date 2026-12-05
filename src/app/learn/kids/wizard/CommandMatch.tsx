@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { recordKidsSession } from "../../../actions";
 import { attempt, isDone, isMatched, newRound, type MatchState } from "@/lib/match-game";
-import { speak } from "@/lib/speak";
+import { sayItem } from "@/lib/say-item";
+import { chime, nope } from "@/lib/sfx";
 import { GameButton, Toggle, useShowText } from "./Wizard";
 import Icon from "../../Icon";
 import "./wizard.css";
@@ -14,40 +15,13 @@ export type Command = { id: string; bn: string; ro: string; en: string; alt: str
 const DRAG_START = 8; // pixels before a press becomes a drag (below that it is a tap, which selects the picture)
 const ROUND_SIZES = [3, 5, 10];
 
-// ---- sound: a short chime when right, a soft low note when wrong (made with the browser, so there is no file to load)
-let ctx: AudioContext | null = null;
-function tone(freqs: number[], dur: number, type: OscillatorType = "sine", gain = 0.16) {
-  try {
-    ctx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-    const t0 = ctx.currentTime;
-    freqs.forEach((f, i) => {
-      const o = ctx!.createOscillator(), g = ctx!.createGain();
-      o.type = type; o.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, t0 + i * dur); g.gain.exponentialRampToValueAtTime(gain, t0 + i * dur + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + (i + 1) * dur);
-      o.connect(g).connect(ctx!.destination); o.start(t0 + i * dur); o.stop(t0 + (i + 1) * dur + 0.02);
-    });
-  } catch { /* no sound available: the game still works */ }
-}
-const chime = () => tone([660, 880, 1175], 0.11);
-const nope = () => tone([220, 180], 0.12, "triangle", 0.1);
-
-// ---- the spoken command: the tutor's recording when there is one, otherwise the app's Bengali voice
-const missingAudio = new Set<string>();
-let playing: HTMLAudioElement | null = null;
-function say(cmd: Command) {
-  if (typeof window === "undefined") return;
-  playing?.pause();
-  if (missingAudio.has(cmd.audio)) return speak(cmd.bn);
-  const a = new Audio(cmd.audio);
-  playing = a;
-  const fallback = () => { missingAudio.add(cmd.audio); speak(cmd.bn); };
-  a.addEventListener("error", fallback, { once: true });
-  a.play().catch(() => { /* a missing file raises the error event above; a blocked play does nothing */ });
-}
+// ---- the spoken command: the tutor's recording when there is one, otherwise the app's Bengali voice (see lib/say-item.ts)
+const say = (cmd: Command) => sayItem(cmd.id, cmd.bn, cmd.audio);
 
 type Drag = { id: string; pointerId: number; sx: number; sy: number; dx: number; dy: number; moving: boolean };
 
-export default function CommandMatch({ commands }: { commands: Command[] }) {
+/** `gameId` is the name progress is saved under; `embedded` leaves out the page heading when the game sits inside the Commands hub. */
+export default function CommandMatch({ commands, gameId = "commands", embedded = false }: { commands: Command[]; gameId?: string; embedded?: boolean }) {
   const byId = useMemo(() => new Map(commands.map((c) => [c.id, c])), [commands]);
   const allIds = useMemo(() => commands.map((c) => c.id), [commands]);
   const { showEn, setShowEn, showRo, setShowRo } = useShowText();
@@ -113,7 +87,7 @@ export default function CommandMatch({ commands }: { commands: Command[] }) {
       setNote(`Correct. ${cmd.en}.`);
       if (isDone(res.state)) {
         later(() => setCelebrate(true), 700);
-        if (res.state.ids.length >= 5 && !savedRound.current) { savedRound.current = true; void recordKidsSession("commands", res.state.ids.length); }
+        if (res.state.ids.length >= 5 && !savedRound.current) { savedRound.current = true; void recordKidsSession(gameId, res.state.ids.length); }
       }
     } else {
       if (sound) nope();
@@ -182,8 +156,8 @@ export default function CommandMatch({ commands }: { commands: Command[] }) {
     <div className="wiz cm">
       <div className="wiz-head">
         <div>
-          <a className="wiz-back" href="/learn/kids/games">← Spell School</a>
-          <h1>Drag &amp; Match <small lang="bn">আদেশ মেলাও</small></h1>
+          {!embedded && <a className="wiz-back" href="/learn/kids/games">← Spell School</a>}
+          {!embedded && <h1>Drag &amp; Match <small lang="bn">আদেশ মেলাও</small></h1>}
           <p className="wz-lede">Drag each picture onto its Bengali command. Or tap a picture, then tap the box. Tap the speaker to hear a word.</p>
         </div>
         <p className="cm-score" aria-live="polite"><b>{score}</b> of {total}</p>

@@ -5,9 +5,10 @@ import { speak } from "@/lib/speak";
 const missing = new Set<string>();
 let playing: HTMLAudioElement | null = null;
 
-export function sayItem(id: string, bengali: string): void {
+/** `file` overrides the default recording path /assets/audio/<id>.mp3. */
+export function sayItem(id: string, bengali: string, file?: string): void {
   if (typeof window === "undefined") return;
-  const url = `/assets/audio/${id}.mp3`;
+  const url = file ?? `/assets/audio/${id}.mp3`;
   const fallback = () => { missing.add(url); try { speak(bengali); } catch { /* no voice available */ } };
   try {
     playing?.pause();

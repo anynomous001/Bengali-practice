@@ -4,6 +4,9 @@
 export const NEW_FOR_DAYS = 30;
 
 export const ADDED: Record<string, string> = {
+  "kids/game-commands2": "2026-12-05",
+  "kids/game-commands2-listen": "2026-12-05",
+  "kids/game-commands-review": "2026-12-05",
   "grammar/helper": "2026-11-30",
   "kids/fs-learn": "2026-11-28",
   "kids/fs-roleplay": "2026-11-28",
