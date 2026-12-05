@@ -4,17 +4,18 @@ import { useState } from "react";
 import CommandMatch, { type Command } from "./CommandMatch";
 import ListenPick from "./ListenPick";
 import DoIt from "./DoIt";
+import CommandLearn, { type LearnCommand } from "./CommandLearn";
 import "./wizard.css";
 import "./commands.css";
 
-type Activity = "match" | "listen" | "doit";
+type Activity = "learn" | "match" | "listen" | "doit";
 export type HubSection = {
   id: string; title: string; blurb: string; progressId: string; activities: Activity[];
-  items: Command[]; notes?: { heading: string; points: string[] };
+  items: LearnCommand[]; intro?: string; cardsHref?: string; notes?: { heading: string; points: string[] };
 };
 const REVIEW = "review";
-const ACTIVITY_LABEL: Record<Activity, string> = { match: "Drag & match", listen: "Listen & pick", doit: "Do it!" };
-const ACTIVITY_HINT: Record<Activity, string> = { match: "Drag each picture onto its Bengali command.", listen: "Hear the command, tap the picture. No reading.", doit: "Act it out with a grown-up." };
+const ACTIVITY_LABEL: Record<Activity, string> = { learn: "Learn", match: "Drag & match", listen: "Listen & pick", doit: "Do it!" };
+const ACTIVITY_HINT: Record<Activity, string> = { learn: "Read each command, hear it, see how to act it.", match: "Drag each picture onto its Bengali command.", listen: "Hear the command, tap the picture. No reading.", doit: "Act it out with a grown-up." };
 
 /** The Commands screen: a switcher for the sections, a Mixed review across all of them, and the activities of each section. */
 export default function CommandsHub({ sections, initialSection, initialActivity }: { sections: HubSection[]; initialSection?: string; initialActivity?: string }) {
@@ -62,6 +63,7 @@ export default function CommandsHub({ sections, initialSection, initialActivity 
             </div>
           )}
           {/* the key restarts an activity when the section changes */}
+          {activity === "learn" && section.activities.includes("learn") && <CommandLearn key={section.id} commands={section.items} intro={section.intro} cardsHref={section.cardsHref} />}
           {activity === "match" && section.activities.includes("match") && <CommandMatch key={section.id} commands={section.items} gameId={section.progressId} embedded />}
           {activity === "listen" && section.activities.includes("listen") && (
             <ListenPick key={section.id} commands={section.items} sections={[section.items.map((c) => c.id)]} gameId={`${section.progressId}-listen`} title="Listen & pick" lede="The app says a command out loud. Tap the picture that matches. Tap the speaker to hear it again." />

@@ -6,7 +6,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   await requireAccess();
   const { s, a } = await searchParams;
   const sections = COMMAND_SECTIONS.map((sec) => ({
-    id: sec.id, title: sec.title, blurb: sec.blurb, progressId: sec.progressId, activities: sec.activities ?? (["match", "listen", "doit"] as const).slice(), notes: sec.notes,
+    id: sec.id, title: sec.title, blurb: sec.blurb, progressId: sec.progressId, activities: sec.activities ?? (["learn", "match", "listen", "doit"] as const).slice(), intro: sec.intro, notes: sec.notes,
+    cardsHref: sec.id === "commands-2" ? "/learn/kids/commands-2/learn" : undefined,
     items: resolveSection(sec),
   }));
   return (

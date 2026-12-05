@@ -247,6 +247,8 @@ export const COURSES: Course[] = [
         { id: "kids/game-commands", title: "Drag & Match: Commands", blurb: "Drag each picture onto its Bengali command.", href: "/learn/kids/games/commands", kind: "Practice", tag: "Kids" },
       ] },
       { id: "commands2", title: "Commands 2: Around the House", blurb: "What a child hears at home: come and eat, wash your hands, brush your teeth, sleep. Listen first, then match, pick and act it out.", lessons: [
+        { id: "kids/commands2-learn", title: "Command cards: Around the House", blurb: "Tap a picture to hear the command. Tap again to hear it slowly.", href: "/learn/kids/commands-2/learn", kind: "Lesson", tag: "Kids" },
+        { id: "kids/commands2-quiz", title: "What do I say? (Around the House)", blurb: "A picture appears. Say the command in Bengali, or pick the word.", href: "/learn/kids/commands-2/quiz", kind: "Quiz", tag: "Kids" },
         { id: "kids/game-commands2", title: "Drag & Match: Commands 2", blurb: "Drag each picture onto its Bengali command.", href: "/learn/kids/games/commands?s=commands-2&a=match", kind: "Practice", tag: "Kids" },
         { id: "kids/game-commands2-listen", title: "Listen & pick: Around the House", blurb: "Hear the command, then tap the matching picture. No reading needed.", href: "/learn/kids/games/commands?s=commands-2&a=listen", kind: "Practice", tag: "Kids" },
         { id: "kids/game-commands-review", title: "Mixed review: Commands 1 and 2", blurb: "Commands from both sections, mixed up, so the older words keep coming back.", href: "/learn/kids/games/commands?s=review", kind: "Practice", tag: "Kids" },

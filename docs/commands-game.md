@@ -41,6 +41,7 @@ The Commands 2 pictures in this repository are stand-ins (emoji on a soft backgr
 - Listen mode hides the words. The tutor says a command (or taps 🔊 on a box) and the child finds the picture.
 - A round of 5 or 10 that is finished is saved to the child's progress (the lesson ticks). Rounds of 3 are not saved. Nothing else is kept.
 
+- **Learn (the content to read, before the games):** every command with its picture, the Bengali, Banglish and English together, a line for when a child hears it, and how to show it with the body (`when` and `gesture` on each command). Tap Hear it to listen. The same words are also a card lesson and a quiz (`/learn/kids/commands-2/learn` and `/quiz`), like Commands 1.
 - **Listen & pick:** the app plays the command (your recording, or the browser's Bengali voice), the child taps the matching picture out of 3 or 4. A wrong tap shakes the picture and dims it, with no penalty. A star for every question; a finished round of 5 or 10 is saved. The words are only shown after the answer, and only if the tutor switches that on.
 - **Mixed review:** the same game, with questions and pictures drawn from every section, so older words keep coming back.
 - **Do it!:** action cards for movement play with a grown-up. No score, nothing to get wrong; arrow keys or the Back and Next buttons move between cards.

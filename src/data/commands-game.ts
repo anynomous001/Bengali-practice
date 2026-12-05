@@ -14,6 +14,10 @@ export type CommandCard = {
   alt: string;
   image?: string;
   audio?: string;
+  /** When a child hears this at home (shown on the Learn tab). */
+  when?: string;
+  /** How a grown-up can show it with the body (shown on the Learn tab). */
+  gesture?: string;
 };
 
 export type CommandSection = {
@@ -28,7 +32,9 @@ export type CommandSection = {
   /** The name progress is saved under (kids/game-<progressId>); the listening game adds "-listen". Add it to the allowed games in actions.ts when you add a section. */
   progressId: string;
   /** Which activities this section has. Default: all three. */
-  activities?: ("match" | "listen" | "doit")[];
+  activities?: ("learn" | "match" | "listen" | "doit")[];
+  /** A short introduction shown at the top of the section's Learn tab. */
+  intro?: string;
   /** Optional "For parents and tutors" notes shown (collapsed) under the section's activities. */
   notes?: { heading: string; points: string[] };
 };
@@ -52,22 +58,22 @@ export const COMMANDS: CommandCard[] = [
 
 /** Commands 2: Around the House. What a child hears at home, for listening first. */
 export const COMMANDS_2: CommandCard[] = [
-  s2({ id: "ekhane_esho", bn: "এখানে এসো", ro: "Ekhane esho", en: "Come here", alt: "A hand waving someone to come here" }),
-  s2({ id: "khete_esho", bn: "খেতে এসো", ro: "Khete esho", en: "Come and eat", alt: "A plate with a fork and knife, ready for a meal" }),
-  s2({ id: "hat_dhao", bn: "হাত ধোও", ro: "Hat dhao", en: "Wash your hands", alt: "A bar of soap for washing hands" }),
-  s2({ id: "khao", bn: "খাও", ro: "Khao", en: "Eat", alt: "A bowl of rice to eat" }),
-  s2({ id: "jol_khao", bn: "জল খাও", ro: "Jol khao", en: "Drink water", alt: "A tap with running water to drink" }),
-  s2({ id: "dnat_majo", bn: "দাঁত মাজো", ro: "Dnat majo", en: "Brush your teeth", alt: "A toothbrush" }),
-  s2({ id: "jama_poro", bn: "জামা পরো", ro: "Jama poro", en: "Put on your shirt / clothes", alt: "A T-shirt" }),
-  s2({ id: "ghumao", bn: "ঘুমাও", ro: "Ghumao", en: "Sleep", alt: "A sleeping face" }),
-  s2({ id: "khelo", bn: "খেলো", ro: "Khelo", en: "Play", alt: "A football" }),
-  s2({ id: "chup_koro", bn: "চুপ করো", ro: "Chup koro", en: "Be quiet", alt: "A face with a finger on its lips" }),
+  s2({ id: "ekhane_esho", bn: "এখানে এসো", ro: "Ekhane esho", en: "Come here", alt: "A hand waving someone to come here", when: "When someone wants you to come to them.", gesture: "Wave your hand towards yourself." }),
+  s2({ id: "khete_esho", bn: "খেতে এসো", ro: "Khete esho", en: "Come and eat", alt: "A plate with a fork and knife, ready for a meal", when: "At mealtime, when the food is ready.", gesture: "Point to the table, then mime eating." }),
+  s2({ id: "hat_dhao", bn: "হাত ধোও", ro: "Hat dhao", en: "Wash your hands", alt: "A bar of soap for washing hands", when: "Before eating, or after playing outside.", gesture: "Rub your hands together as if washing them." }),
+  s2({ id: "khao", bn: "খাও", ro: "Khao", en: "Eat", alt: "A bowl of rice to eat", when: "When it is time to eat.", gesture: "Lift an imaginary spoon to your mouth." }),
+  s2({ id: "jol_khao", bn: "জল খাও", ro: "Jol khao", en: "Drink water", alt: "A tap with running water to drink", when: "When you are thirsty, or it is hot.", gesture: "Tilt an imaginary glass up to your mouth." }),
+  s2({ id: "dnat_majo", bn: "দাঁত মাজো", ro: "Dnat majo", en: "Brush your teeth", alt: "A toothbrush", when: "In the morning and before bed.", gesture: "Brush your teeth with a finger." }),
+  s2({ id: "jama_poro", bn: "জামা পরো", ro: "Jama poro", en: "Put on your shirt / clothes", alt: "A T-shirt", when: "When you are getting dressed.", gesture: "Pull an imaginary shirt over your head." }),
+  s2({ id: "ghumao", bn: "ঘুমাও", ro: "Ghumao", en: "Sleep", alt: "A sleeping face", when: "At bedtime.", gesture: "Rest your head on your hands and close your eyes." }),
+  s2({ id: "khelo", bn: "খেলো", ro: "Khelo", en: "Play", alt: "A football", when: "When it is time to play.", gesture: "Kick or throw an imaginary ball." }),
+  s2({ id: "chup_koro", bn: "চুপ করো", ro: "Chup koro", en: "Be quiet", alt: "A face with a finger on its lips", when: "When it is time to be quiet.", gesture: "Put a finger on your lips." }),
 ];
 
 /** The sections, in the order of the switcher. To add a section, add an entry here (and its photos); no component changes. */
 export const COMMAND_SECTIONS: CommandSection[] = [
   { id: "commands-1", title: "Commands 1", blurb: "Sit, stand, look, listen, give, take, jump, stop, walk, speak.", imageDir: "commands", items: COMMANDS, progressId: "commands", activities: ["match"] },
-  { id: "commands-2", title: "Commands 2: Around the House", blurb: "What a child hears at home: come and eat, wash your hands, brush your teeth, sleep.", imageDir: "commands2", items: COMMANDS_2, progressId: "commands2",
+  { id: "commands-2", title: "Commands 2: Around the House", blurb: "What a child hears at home: come and eat, wash your hands, brush your teeth, sleep.", imageDir: "commands2", items: COMMANDS_2, progressId: "commands2", activities: ["learn", "match", "listen", "doit"], intro: "Listen first. These are the things you will hear around the house. Say each one in Bengali at the right moment, show it with your body, and soon your child will do it without a word of English.",
     notes: {
       heading: "For parents and tutors",
       points: [

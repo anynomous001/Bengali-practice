@@ -20,6 +20,15 @@ test("data: sections, unique ids, the new section's items and paths", () => {
   for (const c of [...COMMANDS, ...COMMANDS_2]) { assert.match(c.bn, /[ঀ-৿]/); assert.ok(c.ro && c.en && c.alt, c.id); }
 });
 
+test("Commands 2 has content to learn: when you hear each phrase and how to show it; Learn comes first", () => {
+  for (const c of COMMANDS_2) { assert.ok(c.when && c.when.length > 10, c.id + " when"); assert.ok(c.gesture && c.gesture.length > 10, c.id + " gesture"); }
+  const sec2 = COMMAND_SECTIONS[1];
+  assert.equal(sec2.activities?.[0], "learn");
+  assert.deepEqual(sec2.activities, ["learn", "match", "listen", "doit"]);
+  assert.ok(sec2.intro);
+  assert.deepEqual(COMMAND_SECTIONS[0].activities, ["match"], "Commands 1 is unchanged");
+});
+
 test("listen and pick: each question has the right picture among the choices, with no repeats", () => {
   for (const choices of [3, 4]) {
     const r = newListenRound(C2, 10, choices, seeded(choices));
