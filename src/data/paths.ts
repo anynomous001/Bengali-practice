@@ -62,6 +62,7 @@ export const GOALS: PathGoal[] = [
         blurb: "Who you say আপনি to and who you say তুমি to, and the verbs you need.",
         steps: [
           { id: "grammar/purush", why: "Choosing আপনি, তুমি or তুই is the key to speaking respectfully with family." },
+          { id: "grammar/apni-tumi-tui", why: "Practise it on real people: your partner's parents, cousins, shopkeepers, friends and children." },
           { id: "vocabulary/verbs", why: "The 52 most common verbs for everyday talk." },
           { id: "grammar/kriya", why: "How verbs change for each person, including polite commands." },
           { id: "grammar/tense-present", why: "Say what you are doing and what you do every day." },

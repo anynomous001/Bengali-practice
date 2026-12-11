@@ -13,6 +13,8 @@ import { READING_LESSONS } from "@/data/reading-lessons";
 import { WORKOUT } from "@/data/tense-workout";
 import { STORIES } from "@/data/stories";
 import { isLessonId } from "@/data/curriculum";
+import { PRONOUN_SORTER } from "@/data/pronoun-sorter";
+import { passed } from "@/lib/sorter";
 import { TOPICS, type TopicKind } from "@/data/impromptu";
 import { DEV_TOPICS } from "@/data/devotional";
 import { recordActivity } from "@/lib/activity";
@@ -261,6 +263,27 @@ export async function finishTenseSet(kind: string, score: number, total: number)
   if (!user?.hasAccess || !lesson || !Number.isFinite(score) || !Number.isFinite(total) || total < 5) return;
   await recordActivity(user.email, "quiz", lesson, { pass: score >= Math.ceil(total * 0.7) });
   if (score >= Math.ceil(total * 0.7)) await completeLesson(user.email, lesson);
+}
+
+/** A finished round of the "Apni, tumi or tui?" sorter. Seventy percent passes the round; the lesson is complete when every round has been passed. */
+export async function finishSorter(roundId: string, score: number, total: number) {
+  const user = await getUser();
+  const set = PRONOUN_SORTER;
+  const round = set.rounds.find((r) => r.id === roundId);
+  if (!user?.hasAccess || !round || !Number.isFinite(score) || total !== (round.mixed ?? round.cards.length)) return;
+  const s = Math.max(0, Math.min(total, Math.floor(score)));
+  const ok = passed(s, total, set.passPct);
+  const topic = `sorter:${set.id}:${round.id}`;
+  await recordActivity(user.email, "quiz", `${set.lessonId}:${round.id}`, { pass: ok });
+  await query(
+    `INSERT INTO grammar_progress (email, topic_id, best_score, total, attempts) VALUES ($1, $2, $3, $4, 1)
+     ON CONFLICT (email, topic_id) DO UPDATE SET best_score = GREATEST(grammar_progress.best_score, $3), total = $4, attempts = grammar_progress.attempts + 1, updated_at = now()`,
+    [user.email, topic, s, total],
+  );
+  if (!ok) return;
+  const rows = await query<{ topic_id: string; best_score: number; total: number }>("SELECT topic_id, best_score, total FROM grammar_progress WHERE email = $1 AND topic_id LIKE $2", [user.email, `sorter:${set.id}:%`]);
+  const all = set.rounds.every((r) => rows.some((x) => x.topic_id === `sorter:${set.id}:${r.id}` && passed(x.best_score, x.total, set.passPct)));
+  if (all) await completeLesson(user.email, set.lessonId);
 }
 
 /** A finished conjunct quiz. Seven in ten completes the lesson. */
