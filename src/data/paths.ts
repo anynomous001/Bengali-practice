@@ -97,6 +97,7 @@ export const GOALS: PathGoal[] = [
           { id: "speaking/flashcards", why: "Say the Bengali word before you see it." },
           { id: "speaking/roleplay-phone", why: "Starting a call, asking for someone and ending politely." },
           { id: "speaking/roleplay-restaurant", why: "Eating out together: ordering and talking at the table." },
+          { id: "speaking/getting-around", why: "Ask the way and follow directions when you go out with family, in a lane, a market or at the station." },
           { id: "speaking/impromptu", why: "Talk about a topic you have never seen, like a real conversation." },
           { id: "speaking/story-relay", why: "Tell a story together, one sentence at a time." },
         ],

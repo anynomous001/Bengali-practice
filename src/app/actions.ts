@@ -15,6 +15,7 @@ import { STORIES } from "@/data/stories";
 import { isLessonId } from "@/data/curriculum";
 import { PRONOUN_SORTER } from "@/data/pronoun-sorter";
 import { SENTENCE_TILES } from "@/data/sentence-tiles";
+import { GA_BUILD, GA_FOLLOW, GA_LESSON_ID, GA_PASS_PCT, GA_PICK } from "@/data/directions";
 import { passed } from "@/lib/sorter";
 import { TOPICS, type TopicKind } from "@/data/impromptu";
 import { DEV_TOPICS } from "@/data/devotional";
@@ -299,6 +300,14 @@ export async function finishTiles(roundId: string, score: number, total: number)
   if (!user?.hasAccess) return;
   const set = SENTENCE_TILES;
   await saveRound(user.email, set, "tiles", set.rounds.map((r) => ({ id: r.id, total: r.items.length })), roundId, score, total);
+}
+
+/** A finished round of "Getting around": follow the directions, pick the directions that fit a route, or build a sentence. Seventy percent passes a round; the lesson is complete when all three are passed. */
+export async function finishDirections(roundId: string, score: number, total: number) {
+  const user = await getUser();
+  if (!user?.hasAccess) return;
+  const rounds = [{ id: "follow", total: GA_FOLLOW.length }, { id: "pick", total: GA_PICK.length }, { id: "build", total: GA_BUILD.length }];
+  await saveRound(user.email, { id: "getting-around", lessonId: GA_LESSON_ID, passPct: GA_PASS_PCT }, "directions", rounds, roundId, score, total);
 }
 
 /** A finished conjunct quiz. Seven in ten completes the lesson. */

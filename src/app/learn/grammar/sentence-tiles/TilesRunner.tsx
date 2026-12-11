@@ -25,7 +25,7 @@ function Answer({ item, matched }: { item: TItem; matched: number }) {
   );
 }
 
-function Round({ round, onFinish, onBack, next }: { round: TRound; onFinish: (score: number, total: number) => void; onBack: () => void; next?: { title: string; go: () => void } }) {
+export function Round({ round, onFinish, onBack, next }: { round: TRound; onFinish: (score: number, total: number) => void; onBack: () => void; next?: { title: string; go: () => void } }) {
   const [i, setI] = useState(0);
   const [first, setFirst] = useState<Record<string, boolean>>({});   // item id -> built right on the first check
   const [attempt, setAttempt] = useState(0);
