@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { KExercise, KExItem } from "@/data/kitchen/content";
-import { checkBuild, checkCategories, checkCounter, checkDialogue, checkFill, tilesFor } from "@/lib/kitchen-exercises";
+import { checkCategories, checkCounter, checkDialogue, checkFill } from "@/lib/kitchen-exercises";
+import SentenceTiles from "../SentenceTiles";
 import Icon from "../Icon";
 import { speakBn } from "./speech";
 
@@ -59,31 +60,15 @@ function Categorise({ ex }: { ex: KExercise }) {
 }
 
 function Build({ no, item }: { no: number; item: KExItem }) {
-  const [tiles, setTiles] = useState<string[]>(() => [...item.answer.split(" "), ...item.options]); // shuffled after the first render
-  useEffect(() => { setTiles(tilesFor(item.answer, item.options)); }, [item]);
-  const [built, setBuilt] = useState<number[]>([]);
-  const [state, setState] = useState<"idle" | "right" | "wrong">("idle");
-  const words = built.map((i) => tiles[i]);
-  const check = () => { const ok = checkBuild(words, item.answer); setState(ok ? "right" : "wrong"); if (ok) speakBn(item.answer); };
+  const words = [...item.answer.split(" "), ...item.options].map((bn) => ({ bn }));
   return (
     <div className="kt-item">
       <p className="kt-prompt"><b>{no}.</b> {item.prompt}</p>
-      <div className="kt-answer" aria-live="polite">
-        {built.length === 0 ? <span className="muted">Tap the words in order.</span> : built.map((i, k) => (
-          <button key={k} type="button" className="kt-tile on" lang="bn" onClick={() => { setBuilt((b) => b.filter((_, j) => j !== k)); setState("idle"); }} aria-label={`Remove ${tiles[i]}`}>{tiles[i]}</button>
-        ))}
-      </div>
-      <div className="kt-bank" role="group" aria-label="Words">
-        {tiles.map((t, i) => <button key={i} type="button" className="kt-tile" lang="bn" disabled={built.includes(i)} onClick={() => { setBuilt((b) => [...b, i]); setState("idle"); }}>{t}</button>)}
-      </div>
-      <div className="kt-ex-actions">
-        <button type="button" className="btn small" disabled={!built.length} onClick={check}>Check</button>
-        <button type="button" className="btn ghost small" onClick={() => { setBuilt([]); setState("idle"); }}>Clear</button>
-        <button type="button" className="btn ghost small" onClick={() => setState("right")}>Show answer</button>
-        {state !== "idle" && state === "wrong" && <Verdict ok={false} />}
-        {state === "right" && <Verdict ok text={checkBuild(words, item.answer) ? "Correct" : "Answer"} />}
-      </div>
-      {state === "right" && <Answer item={item} />}
+      <SentenceTiles words={words} accepted={[item.answer.split(" ")]} showAnswer emptyHint="Tap the words in order."
+        cls={{ answer: "kt-answer", bank: "kt-bank", tile: "kt-tile", placed: "on", actions: "kt-ex-actions", hint: "muted" }}
+        renderTile={(w) => <span lang="bn">{w.bn}</span>}
+        onResult={(r) => { if (r.ok) speakBn(item.answer); }}
+        reveal={({ status }) => status === "wrong" ? <Verdict ok={false} /> : <><Verdict ok text={status === "right" ? "Correct" : "Answer"} /><Answer item={item} /></>} />
     </div>
   );
 }

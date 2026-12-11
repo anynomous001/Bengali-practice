@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { finishFirstSentences } from "../../../actions";
 import type { BuildItem, FirstSentences, FixItem, MeaningItem, Word } from "@/data/kids-first-sentences";
-import { buildTiles, checkBuild, checkFixChoice, checkFixTap, checkMeaningChoice, checkMeaningTyped, fixedSentence, meaningOptions, shuffled, wrongIndex, type Tile } from "@/lib/first-sentences";
+import { checkFixChoice, checkFixTap, checkMeaningChoice, checkMeaningTyped, fixedSentence, meaningOptions, shuffled, wrongIndex } from "@/lib/first-sentences";
 import { sayItem } from "@/lib/say-item";
 import Icon from "../../Icon";
+import SentenceTiles from "../../SentenceTiles";
 import { Btn, Confetti, PartNav, SayButton, Toggle, useMounted } from "./Shared";
 
 type Which = "fix" | "build" | "meaning";
@@ -110,73 +111,25 @@ function FixIt({ items, onDone }: { items: FixItem[]; onDone: (stars: number) =>
 // ================================================================ B. Build the sentence
 function BuildIt({ items, onDone }: { items: BuildItem[]; onDone: (stars: number) => void }) {
   const [i, setI] = useState(0);
-  const item = items[i];
-  const [pool, setPool] = useState<Tile[]>(() => buildTiles(items[0], () => 0.5));
-  const [placed, setPlaced] = useState<Tile[]>([]);
-  const [msg, setMsg] = useState("");
-  const [shake, setShake] = useState(false);
+  const [solved, setSolved] = useState(false);
   const [stars, setStars] = useState(0);
   const [done, setDone] = useState(false);
-  const mounted = useMounted();
-  const dragKey = useRef<string | null>(null);
-  const result = checkBuild(item, placed);
-  const solved = result === "correct";
+  const item = items[i];
 
-  // a fresh shuffle for each sentence, once the page is in the browser
-  useEffect(() => { setPool(buildTiles(item)); setPlaced([]); setMsg(""); }, [item]);
-
-  function place(t: Tile, at?: number) {
-    if (solved) return;
-    const next = placed.slice();
-    next.splice(at ?? next.length, 0, t);
-    setPool((p) => p.filter((x) => x.key !== t.key));
-    setPlaced(next);
-    const r = checkBuild(item, next);
-    if (r === "correct") { setMsg(""); setStars((s) => s + 1); }
-    else if (r === "wrong") { setMsg("Almost! Tap a word to move it back, then try again."); setShake(true); setTimeout(() => setShake(false), 500); }
-    else setMsg("");
-  }
-  function unplace(t: Tile) {
-    if (solved) return;
-    setPlaced((p) => p.filter((x) => x.key !== t.key));
-    setPool((p) => [...p, t]);
-    setMsg("");
-  }
-  const reset = () => { if (solved) return; setPool(buildTiles(item)); setPlaced([]); setMsg(""); };
-  const find = (k: string) => [...pool, ...placed].find((t) => t.key === k);
-  function next() { if (i + 1 >= items.length) { setDone(true); onDone(stars); } else setI(i + 1); }
-  const restart = () => { setI(0); setStars(0); setDone(false); setPlaced([]); setPool(buildTiles(items[0])); setMsg(""); };
+  function next() { if (i + 1 >= items.length) { setDone(true); onDone(stars); } else { setI(i + 1); setSolved(false); } }
+  const restart = () => { setI(0); setStars(0); setDone(false); setSolved(false); };
   if (done) return <Finish stars={stars} total={items.length} onAgain={restart} />;
-  if (!mounted) return <div className="fs-card" aria-busy="true">Getting the words…</div>;
 
+  // The tiles, the checking and the drag and tap handling are the shared SentenceTiles; this screen adds the stars and the reward.
   return (
     <div className="fs-card">
       <p className="fs-count">{i + 1} of {items.length} · <Stars n={stars} total={items.length} /></p>
       <p className="fs-prompt">Put the words in order to make a sentence.</p>
-      <div className={"fs-slots" + (shake ? " shake" : "") + (solved ? " good" : "")} role="group" aria-label="Your sentence"
-        onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const t = dragKey.current && find(dragKey.current); if (t && pool.includes(t)) place(t); dragKey.current = null; }}>
-        {placed.length === 0 && <span className="fs-slot-hint">Tap or drag the words here</span>}
-        {placed.map((t, n) => (
-          <button key={t.key} type="button" disabled={solved} className="fs-tile placed" draggable={!solved}
-            onClick={() => unplace(t)} aria-label={`${t.word.roman}. Tap to move it back.`}
-            onDragStart={() => { dragKey.current = t.key; }}
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => { e.preventDefault(); e.stopPropagation(); const d = dragKey.current && find(dragKey.current); if (d && pool.includes(d)) place(d, n); dragKey.current = null; }}>
-            <span className="fs-bn m" lang="bn">{t.word.bengali}</span><span className="fs-ro">{t.word.roman}</span>
-          </button>
-        ))}
-      </div>
-      <div className="fs-row" role="group" aria-label="Words to use"
-        onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); const t = dragKey.current && find(dragKey.current); if (t && placed.includes(t)) unplace(t); dragKey.current = null; }}>
-        {pool.map((t) => (
-          <button key={t.key} type="button" className="fs-tile" draggable onClick={() => place(t)} onDragStart={() => { dragKey.current = t.key; }}>
-            <span className="fs-bn m" lang="bn">{t.word.bengali}</span><span className="fs-ro">{t.word.roman}</span>
-          </button>
-        ))}
-        {pool.length === 0 && !solved && <span className="fs-slot-hint">All the words are in the sentence.</span>}
-      </div>
-      <p className="fs-msg" role="status" aria-live="polite">{msg}</p>
-      {!solved && placed.length > 0 && <Btn kind="ghost" onClick={reset}>Start over</Btn>}
+      <SentenceTiles key={item.id} mode="auto" words={item.tiles.map((w) => ({ bn: w.bengali, ro: w.roman }))} accepted={[item.tiles.map((w) => w.bengali)]}
+        emptyHint="Tap or drag the words here" wrongNote="Almost! Tap a word to move it back, then try again." labels={{ clear: "Start over" }}
+        cls={{ answer: "fs-slots", bank: "fs-row", tile: "fs-tile", placed: "placed", hint: "fs-slot-hint", btn: "btn fs-btn", btnGhost: "btn ghost fs-btn", note: "fs-msg" }}
+        renderTile={(w) => <><span className="fs-bn m" lang="bn">{w.bn}</span><span className="fs-ro">{w.ro}</span></>}
+        onResult={(r) => { if (r.ok) { setSolved(true); setStars((s) => s + 1); } }} />
       {solved && (
         <div className="fs-reward">
           <Cheer text="You built it! A star for you." />

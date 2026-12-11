@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { FIRST_SENTENCES } from "../data/kids-first-sentences";
-import { buildTiles, checkBuild, checkFixChoice, checkFixTap, checkMeaningChoice, checkMeaningTyped, fixedSentence, meaningOptions, normalizeMeaning, shuffled, wrongIndex } from "./first-sentences";
+import { checkTiles, makeBank } from "./tiles";
+import { checkFixChoice, checkFixTap, checkMeaningChoice, checkMeaningTyped, fixedSentence, meaningOptions, normalizeMeaning, shuffled, wrongIndex } from "./first-sentences";
 
 const { fix, build, meaning } = FIRST_SENTENCES.practice;
 const seeded = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
@@ -36,47 +37,27 @@ test("fix it: tapping outside the sentence is wrong", () => {
   assert.equal(checkFixTap(fix[0], -1), false);
 });
 
-// ---- B. Build the sentence
-test("build: the tiles are shuffled, never in the right order, and keep every word", () => {
+// ---- B. Build the sentence (the tiles and their checking are the shared ones, see tiles.test.ts; here: this lesson's data)
+test("build: every item's tiles make its answer, in a bank that never starts in the right order", () => {
   for (const item of build) {
-    for (let s = 1; s <= 8; s++) {
-      const tiles = buildTiles(item, seeded(s));
-      assert.equal(tiles.length, item.tiles.length);
-      assert.notDeepEqual(tiles.map((t) => t.word.roman), item.tiles.map((t) => t.roman), `${item.id} seed ${s}`);
-      assert.deepEqual(tiles.map((t) => t.word.roman).sort(), item.tiles.map((t) => t.roman).sort());
+    const words = item.tiles.map((w) => ({ bn: w.bengali, ro: w.roman }));
+    const accepted = [item.tiles.map((w) => w.bengali)];
+    for (let s = 1; s <= 6; s++) {
+      const bank = makeBank(words, accepted, seeded(s));
+      assert.equal(bank.length, item.tiles.length);
+      assert.deepEqual(bank.map((t) => t.word.bn).sort(), item.tiles.map((t) => t.bengali).sort());
+      if (new Set(accepted[0]).size > 1) assert.notDeepEqual(bank.map((t) => t.word.bn), accepted[0], `${item.id} seed ${s}`);
     }
+    assert.equal(checkTiles(accepted[0], accepted), "correct", item.id);
+    assert.equal(checkTiles([...accepted[0]].reverse(), accepted), item.tiles.length > 1 && new Set(accepted[0]).size > 1 ? "wrong" : "correct", item.id);
+    assert.equal(checkTiles(accepted[0].slice(0, -1), accepted), item.tiles.length > 1 ? "incomplete" : "empty");
   }
 });
-test("build: the right order is correct, whatever order the tiles started in", () => {
-  for (const item of build) {
-    const tiles = buildTiles(item, seeded(7));
-    const used = new Set<string>();
-    const placed = item.tiles.map((w) => tiles.find((t) => t.word.roman === w.roman && !used.has(t.key) && (used.add(t.key), true))!);
-    assert.equal(checkBuild(item, placed), "correct", item.id);
-  }
-});
-test("build: a wrong order, an unfinished sentence and nothing placed are told apart", () => {
-  const item = build[0]; // Amar ekta kukur ache
-  const tiles = item.tiles.map((word, i) => ({ key: `k${i}`, word }));
-  assert.equal(checkBuild(item, []), "empty");
-  assert.equal(checkBuild(item, tiles.slice(0, 2)), "incomplete");
-  assert.equal(checkBuild(item, [tiles[1], tiles[0], tiles[2], tiles[3]]), "wrong");
-  assert.equal(checkBuild(item, [...tiles].reverse()), "wrong");
-  assert.equal(checkBuild(item, tiles), "correct");
-});
-test("build: a short two-word sentence can be built either way round only one way is right", () => {
+test("build: a short two-word sentence is right only one way round", () => {
   const item = build.find((b) => b.id === "bd-5")!; // Ball kothay?
-  const [a, b] = item.tiles.map((word, i) => ({ key: `k${i}`, word }));
-  assert.equal(checkBuild(item, [a, b]), "correct");
-  assert.equal(checkBuild(item, [b, a]), "wrong");
-});
-test("build: completion, every item can be finished by placing its tiles in order", () => {
-  let finished = 0;
-  for (const item of build) {
-    const tiles = item.tiles.map((word, i) => ({ key: `k${i}`, word }));
-    if (checkBuild(item, tiles) === "correct") finished++;
-  }
-  assert.equal(finished, build.length);
+  const acc = [item.tiles.map((t) => t.bengali)];
+  assert.equal(checkTiles(acc[0], acc), "correct");
+  assert.equal(checkTiles([acc[0][1], acc[0][0]], acc), "wrong");
 });
 
 // ---- C. What does it mean?

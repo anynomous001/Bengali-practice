@@ -14,6 +14,7 @@ import { WORKOUT } from "@/data/tense-workout";
 import { STORIES } from "@/data/stories";
 import { isLessonId } from "@/data/curriculum";
 import { PRONOUN_SORTER } from "@/data/pronoun-sorter";
+import { SENTENCE_TILES } from "@/data/sentence-tiles";
 import { passed } from "@/lib/sorter";
 import { TOPICS, type TopicKind } from "@/data/impromptu";
 import { DEV_TOPICS } from "@/data/devotional";
@@ -265,25 +266,39 @@ export async function finishTenseSet(kind: string, score: number, total: number)
   if (score >= Math.ceil(total * 0.7)) await completeLesson(user.email, lesson);
 }
 
-/** A finished round of the "Apni, tumi or tui?" sorter. Seventy percent passes the round; the lesson is complete when every round has been passed. */
-export async function finishSorter(roundId: string, score: number, total: number) {
-  const user = await getUser();
-  const set = PRONOUN_SORTER;
-  const round = set.rounds.find((r) => r.id === roundId);
-  if (!user?.hasAccess || !round || !Number.isFinite(score) || total !== (round.mixed ?? round.cards.length)) return;
+/** Saves one finished round of a practice set that has several rounds (the sorter, the sentence tiles): points as a quiz, the best score, and the lesson
+ *  is completed when every round has been passed (`passPct` percent or more). `total` must be the round's real size. */
+async function saveRound(email: string, set: { id: string; lessonId: string; passPct: number }, prefix: string, rounds: { id: string; total: number }[], roundId: string, score: number, total: number) {
+  const round = rounds.find((r) => r.id === roundId);
+  if (!round || !Number.isFinite(score) || total !== round.total) return;
   const s = Math.max(0, Math.min(total, Math.floor(score)));
   const ok = passed(s, total, set.passPct);
-  const topic = `sorter:${set.id}:${round.id}`;
-  await recordActivity(user.email, "quiz", `${set.lessonId}:${round.id}`, { pass: ok });
+  await recordActivity(email, "quiz", `${set.lessonId}:${round.id}`, { pass: ok });
   await query(
     `INSERT INTO grammar_progress (email, topic_id, best_score, total, attempts) VALUES ($1, $2, $3, $4, 1)
      ON CONFLICT (email, topic_id) DO UPDATE SET best_score = GREATEST(grammar_progress.best_score, $3), total = $4, attempts = grammar_progress.attempts + 1, updated_at = now()`,
-    [user.email, topic, s, total],
+    [email, `${prefix}:${set.id}:${round.id}`, s, total],
   );
   if (!ok) return;
-  const rows = await query<{ topic_id: string; best_score: number; total: number }>("SELECT topic_id, best_score, total FROM grammar_progress WHERE email = $1 AND topic_id LIKE $2", [user.email, `sorter:${set.id}:%`]);
-  const all = set.rounds.every((r) => rows.some((x) => x.topic_id === `sorter:${set.id}:${r.id}` && passed(x.best_score, x.total, set.passPct)));
-  if (all) await completeLesson(user.email, set.lessonId);
+  const rows = await query<{ topic_id: string; best_score: number; total: number }>("SELECT topic_id, best_score, total FROM grammar_progress WHERE email = $1 AND topic_id LIKE $2", [email, `${prefix}:${set.id}:%`]);
+  const all = rounds.every((r) => rows.some((x) => x.topic_id === `${prefix}:${set.id}:${r.id}` && passed(x.best_score, x.total, set.passPct)));
+  if (all) await completeLesson(email, set.lessonId);
+}
+
+/** A finished round of the "Apni, tumi or tui?" sorter. Seventy percent passes the round; the lesson is complete when every round has been passed. */
+export async function finishSorter(roundId: string, score: number, total: number) {
+  const user = await getUser();
+  if (!user?.hasAccess) return;
+  const set = PRONOUN_SORTER;
+  await saveRound(user.email, set, "sorter", set.rounds.map((r) => ({ id: r.id, total: r.mixed ?? r.cards.length })), roundId, score, total);
+}
+
+/** A finished round of "Build the sentence" (sentence tiles): the score is the number of sentences built right on the first check. */
+export async function finishTiles(roundId: string, score: number, total: number) {
+  const user = await getUser();
+  if (!user?.hasAccess) return;
+  const set = SENTENCE_TILES;
+  await saveRound(user.email, set, "tiles", set.rounds.map((r) => ({ id: r.id, total: r.items.length })), roundId, score, total);
 }
 
 /** A finished conjunct quiz. Seven in ten completes the lesson. */

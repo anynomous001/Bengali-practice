@@ -1,6 +1,6 @@
 // The answer checking for the "First Sentences" practice (Kids). Pure functions, so they are easy to test and the screens stay thin.
 // The screens never show an answer before the child has answered; they only ask these functions "is this right?".
-import type { BuildItem, FixItem, MeaningItem, Word } from "@/data/kids-first-sentences";
+import type { FixItem, MeaningItem, Word } from "@/data/kids-first-sentences";
 
 /** A random number in [0, 1). Tests pass a fixed one. */
 export type Rng = () => number;
@@ -15,16 +15,6 @@ export function shuffled<T>(items: T[], rng: Rng = Math.random): T[] {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
-}
-
-/** Shuffle, but make sure the result is not already the right order (when there is more than one possible order). */
-export function shuffledNotSame<T>(items: T[], same: (a: T, b: T) => boolean, rng: Rng = Math.random): T[] {
-  const alike = (x: T[]) => x.every((t, i) => same(t, items[i]));
-  if (items.length < 2 || items.every((t) => same(t, items[0]))) return items.slice();
-  let out = shuffled(items, rng);
-  for (let tries = 0; alike(out) && tries < 20; tries++) out = shuffled(items, rng);
-  if (alike(out)) out = [...items.slice(1), items[0]]; // a guaranteed different order
-  return out;
 }
 
 // ---------------------------------------------------------------- A. Fix it!
@@ -45,21 +35,7 @@ export function fixedSentence(item: FixItem): Word[] {
   return item.sentence.map((w, i) => (i === wrongIndex(item) ? item.fix : w));
 }
 
-// ---------------------------------------------------------------- B. Build the sentence
-export type Tile = { key: string; word: Word };
-/** Shuffled tiles with their own keys (two tiles can show the same word), never in the right order. */
-export function buildTiles(item: BuildItem, rng: Rng = Math.random): Tile[] {
-  const tiles = item.tiles.map((word, i) => ({ key: `${item.id}-${i}`, word }));
-  return shuffledNotSame(tiles, (a, b) => norm(a.word.roman) === norm(b.word.roman), rng);
-}
-export type BuildResult = "empty" | "incomplete" | "correct" | "wrong";
-/** Is the order of the placed tiles the right sentence? Compared word by word, so tiles that show the same word are interchangeable. */
-export function checkBuild(item: BuildItem, placed: Tile[]): BuildResult {
-  if (!placed.length) return "empty";
-  if (placed.length < item.tiles.length) return "incomplete";
-  const ok = placed.length === item.tiles.length && placed.every((t, i) => norm(t.word.roman) === norm(item.tiles[i].roman));
-  return ok ? "correct" : "wrong";
-}
+// ---------------------------------------------------------------- B. Build the sentence: the tiles and their checking are the shared ones in lib/tiles.ts
 
 // ---------------------------------------------------------------- C. What does it mean?
 /** Make "I'm" and "I am" the same, and ignore capitals, spaces and punctuation, so a typed answer is judged kindly. */

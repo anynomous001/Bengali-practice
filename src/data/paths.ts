@@ -66,6 +66,7 @@ export const GOALS: PathGoal[] = [
           { id: "vocabulary/verbs", why: "The 52 most common verbs for everyday talk." },
           { id: "grammar/kriya", why: "How verbs change for each person, including polite commands." },
           { id: "grammar/tense-present", why: "Say what you are doing and what you do every day." },
+          { id: "grammar/sentence-tiles", why: "Build real sentences word by word: the right pronoun, the right verb ending, and polite requests for elders." },
         ],
       },
       {
