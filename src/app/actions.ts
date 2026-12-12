@@ -340,7 +340,7 @@ export async function impromptuTopic(kind: string, level: string, seen: string[]
 
 // ---------------- timed exams ----------------
 export type StartedExam = { attemptId: string; deadline: string; serverNow: string; minutes: number; resumed: boolean; questions: PublicExamQ[] };
-export type ExamReview = { topic: string; inst: string; q: string; sentence: { bn: string; ro: string; en?: string } | null; audio?: string; options: ExamQ["options"]; chosen: number | null; answer: number; why?: string };
+export type ExamReview = { topic: string; inst: string; q: string; sentence: { bn: string; ro: string; en?: string } | null; audio?: string; pic?: ExamQ["pic"]; options: ExamQ["options"]; chosen: number | null; answer: number; why?: string };
 export type ExamResult = { score: number; total: number; pct: number; passed: boolean; late: boolean; seconds: number; pass: number; review: ExamReview[] };
 
 /** Start an exam, or resume the one already in progress. Questions are made here and the answers stay on the server. */
@@ -388,6 +388,6 @@ export async function submitExam(attemptId: string, answers: (number | null)[]):
   return {
     score, total, pct, passed, late, pass: def.pass,
     seconds: Math.round((Math.min(now, new Date(row.deadline).getTime()) - new Date(row.started_at).getTime()) / 1000),
-    review: qs.map((q, i) => ({ topic: q.topic, inst: q.inst, q: q.q, sentence: q.sentence, audio: q.audio, options: q.options, chosen: chosen[i], answer: q.answer, why: q.why })),
+    review: qs.map((q, i) => ({ topic: q.topic, inst: q.inst, q: q.q, sentence: q.sentence, audio: q.audio, pic: q.pic, options: q.options, chosen: chosen[i], answer: q.answer, why: q.why })),
   };
 }

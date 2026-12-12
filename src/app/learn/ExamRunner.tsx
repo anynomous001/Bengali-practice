@@ -7,6 +7,7 @@ import { startExam, submitExam } from "../actions";
 import { speak } from "@/lib/speak";
 import Icon from "./Icon";
 import { CellView } from "./LessonReader";
+import KidPic from "./kids/KidPic";
 import { useRoman } from "./Roman";
 
 type Pub = { id: string; title: string; blurb: string; minutes: number; count: number; pass: number };
@@ -123,6 +124,7 @@ export default function ExamRunner({ exam, history }: { exam: Pub; history: Hist
             <li key={n} className={r.chosen === r.answer ? "ok" : "no"}>
               <p className="rv-top"><b>{n + 1}.</b> <span className="q-kind">{r.topic}</span> <span className="rv-flag">{r.chosen === r.answer ? "Correct" : r.chosen === null ? "Not answered" : "Wrong"}</span></p>
               <p className="rv-inst"><BnText text={r.inst} /></p>
+              {r.pic && <div className="exam-pic"><KidPic pic={r.pic} label="The picture for this question" /></div>}
               <p className="quiz-q"><BnText text={r.q} /></p>
               {r.sentence && <p className="g-sentence"><span lang="bn" className="g-ex-bn">{r.sentence.bn}</span>{roman && <span className="g-ro-line">{r.sentence.ro}</span>}{r.sentence.en && <span className="g-sentence-en">{r.sentence.en}</span>}</p>}
               <ul className="rv-opts">
@@ -159,6 +161,7 @@ export default function ExamRunner({ exam, history }: { exam: Pub; history: Hist
             <button className="btn big-btn" onClick={() => speak(q.audio!)}><Icon name="sound" size={18} /> Play</button>
           </div>
         )}
+        {q.pic && <div className="exam-pic"><KidPic pic={q.pic} label="The picture for this question" /></div>}
         <h3 className="quiz-q"><BnText text={q.q} /></h3>
         {q.sentence && <p className="g-sentence"><span lang="bn" className="g-ex-bn">{q.sentence.bn}</span>{roman && <span className="g-ro-line">{q.sentence.ro}</span>}{q.sentence.en && <span className="g-sentence-en">{q.sentence.en}</span>}</p>}
         <div className="options">

@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 const VOCAB_WORDS = VOCAB.reduce((n, t) => n + t.sections.reduce((m, s) => m + s.words.length, 0), 0);
 const VOCAB_ROUND = Math.round(VOCAB_WORDS / 100) * 100;
 const IMPROMPTU_COUNT = Object.values(TOPICS).flat().length;
-const EXAM_MINUTES = EXAMS.map((e) => e.minutes);
+const EXAM_MINUTES = EXAMS.filter((e) => e.course !== "kids").map((e) => e.minutes);
 
 const COURSES = [
   { seg: "reading", icon: "reading", bn: "পড়া", ro: "pora", title: "Reading", outcome: "Read any Bengali word aloud.", body: `The alphabet, vowel signs, numbers and money, then ${STORIES.length} short fables read in three layers: Bengali, romanized, English.` },
@@ -127,7 +127,7 @@ export default async function Home() {
     { id: "roleplay", seg: "speaking", bn: "বাজারে", ro: "bajare", gloss: "at the market", title: `${SCENARIOS.length} role plays`, text: "The market, the doctor, a hotel, the train, and talking with your family. Say your part out loud.", alt: "A role play lesson" },
     { id: "writing", seg: "writing", bn: "লেখা", ro: "lekha", gloss: "writing", title: "Write the letters yourself", text: "Trace each letter, vowel sign and numeral on the screen with your finger or a mouse, then build words and sentences piece by piece.", alt: "The writing pad with a letter being traced" },
     { id: "grammar", seg: "grammar", bn: "ব্যাকরণ", ro: "bakoron", gloss: "grammar", title: `${GRAMMAR.length} grammar topics`, text: "Each topic explained in plain English, then practiced until it comes without thinking.", alt: "A grammar exercise" },
-    { id: "exam", bn: "পরীক্ষা", ro: "porikkha", gloss: "exam", title: "Timed exams", text: `Test yourself against the clock, the way a class would. ${EXAMS.length} exams, ${Math.min(...EXAM_MINUTES)} to ${Math.max(...EXAM_MINUTES)} minutes each: grammar, vocabulary, and alphabet and numbers.`, alt: "A timed exam in progress" },
+    { id: "exam", bn: "পরীক্ষা", ro: "porikkha", gloss: "exam", title: "Timed exams", text: `Test yourself against the clock, the way a class would. ${EXAMS.filter((e) => e.course !== "kids").length} exams, ${Math.min(...EXAM_MINUTES)} to ${Math.max(...EXAM_MINUTES)} minutes each: grammar, vocabulary, and alphabet and numbers.`, alt: "A timed exam in progress" },
   ];
   const alsoIn = [
     { title: "Word finder", bn: "খোঁজো", ro: "khonjo", gloss: "look it up", text: `Type English, Bengali or romanized and find any of the ${VOCAB_ROUND} words, with audio.` },

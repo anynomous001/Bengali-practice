@@ -4,6 +4,8 @@ import { LETTERS } from "@/data/letters";
 import { NUMBERS } from "@/data/numbers";
 import { VOCAB } from "@/data/vocabulary";
 import type { ExamId } from "@/data/exams";
+import type { PicSpec } from "@/lib/kids-pics";
+import { getKidTopic, type KidWordItem } from "@/data/kids-topics";
 import { makeRound, shuffle } from "./translation";
 
 /** One exam question, with its answer. The answer and the reason are removed before the question is sent to the browser. */
@@ -15,6 +17,8 @@ export type ExamQ = {
   sentence: { bn: string; ro: string; en?: string } | null;
   /** Bengali text the student can listen to. */
   audio?: string;
+  /** A picture the question is about (the kids exam). */
+  pic?: PicSpec;
   options: Cell[];
   answer: number;
   why?: string;
@@ -104,7 +108,71 @@ function soundsExam(count: number): ExamQ[] {
   return shuffle(out);
 }
 
+/** The kids exam covers the Kids topics the class has done. Commands 2 (Around the House) is left out until the class has done it. */
+export const KIDS_EXAM_TOPICS: { id: string; label: string; prompt: string; picInst: string }[] = [
+  { id: "colours", label: "Colours", prompt: "What colour is this?", picInst: "Look at the colour. Choose its Bengali name." },
+  { id: "animals", label: "Animals", prompt: "What animal is this?", picInst: "Look at the picture. Choose the Bengali name of the animal." },
+  { id: "body", label: "Body parts", prompt: "What part of the body is this?", picInst: "Look at the picture. Choose the Bengali word for this part of the body." },
+  { id: "commands", label: "Commands", prompt: "What command does the picture show?", picInst: "Look at the picture. Choose the Bengali command for it." },
+  { id: "days", label: "Days of the week", prompt: "Which day is lit up?", picInst: "Look at the week. Choose the Bengali name of the day that is lit up." },
+];
+const QWORD_EXTRA = ["What is your name?", "How are you?", "Where is it?", "How many are there?"];
+const cellOf = (w: KidWordItem) => ({ bn: w.bn, ro: w.ro });
+
+/** The Kids exam: picture and word questions on colours, animals, body parts, commands and the days of the week, plus what the question words mean.
+ *  The topics come first, in this order, and the question-word questions come last. Every question has four choices and is worth one mark. */
+function kidsExam(count: number): ExamQ[] {
+  const out: ExamQ[] = [];
+  const qwordSources = [...new Map(KIDS_EXAM_TOPICS.map((t) => { const q = getKidTopic(t.id)!.question; return [q.bn, q] as const; })).values()];
+  const qwordCount = Math.min(qwordSources.length, Math.round(count / 12));
+  const perTopic = Math.floor((count - qwordCount) / KIDS_EXAM_TOPICS.length);
+  let extra = count - qwordCount - perTopic * KIDS_EXAM_TOPICS.length;
+  for (const t of KIDS_EXAM_TOPICS) {
+    const topic = getKidTopic(t.id)!;
+    const n = perTopic + (extra-- > 0 ? 1 : 0);
+    const words = topic.words;
+    const bag = shuffle(words);
+    let used = 0;
+    const next = () => bag[used++ % bag.length];
+    const wrong = (w: KidWordItem) => shuffle(words.filter((x) => x.bn !== w.bn && x.en !== w.en)).slice(0, 3);
+    const kinds = t.id === "days"
+      ? ["pic", "pic", "pic", "after", "before", "between", "bn2en", "en2bn", "listen", "pic"]
+      : ["pic", "pic", "bn2en", "pic", "en2bn", "listen", "bn2en", "en2bn", "pic", "pic"];
+    const section: ExamQ[] = [];
+    for (let i = 0; i < n; i++) {
+      const kind = kinds[i % kinds.length];
+      const base = { id: `k:${t.id}:${i}`, topic: t.label, sentence: null };
+      if (kind === "after" || kind === "before" || kind === "between") {
+        const k = Math.floor(Math.random() * words.length);
+        const at = (d: number) => words[(k + d + words.length) % words.length];
+        const day = at(0);
+        const ans = kind === "after" ? at(1) : kind === "before" ? at(-1) : at(1);
+        const q = kind === "between" ? `Which day comes between ${at(0).en} and ${at(2).en}?` : `Which day comes ${kind} ${day.en}?`;
+        const sentence = kind === "between" ? { bn: `${at(0).bn} … ${at(2).bn}`, ro: `${at(0).ro} … ${at(2).ro}`, en: `${at(0).en} … ${at(2).en}` } : { bn: day.bn, ro: day.ro, en: day.en };
+        const bad = words.filter((x) => ![at(0).bn, at(1).bn, at(-1).bn, at(2).bn].includes(x.bn)).concat(kind === "between" ? [at(0), at(2)] : [at(2)]);
+        const wrongs = shuffle(bad.filter((x) => x.bn !== ans.bn)).slice(0, 3);
+        section.push(withShuffledOptions({ ...base, inst: "Think about the order of the days. The week starts on Sunday (রবিবার) and ends on Saturday (শনিবার).", q, sentence }, [cellOf(ans), ...wrongs.map(cellOf)], 0, `${ans.bn} (${ans.en}) is the day ${kind === "between" ? `between ${at(0).en} and ${at(2).en}` : `${kind} ${day.en}`}.`));
+        continue;
+      }
+      const w = next();
+      if (kind === "pic") section.push(withShuffledOptions({ ...base, inst: t.picInst, q: t.prompt, pic: w.pic }, [cellOf(w), ...wrong(w).map(cellOf)], 0, `${w.bn} (${w.ro}) means “${w.en}”.`));
+      else if (kind === "bn2en") section.push(withShuffledOptions({ ...base, inst: "Choose the English meaning of the Bengali word.", q: w.bn }, [w.en, ...wrong(w).map((b) => b.en)], 0, `${w.bn} (${w.ro}) means “${w.en}”.`));
+      else if (kind === "en2bn") section.push(withShuffledOptions({ ...base, inst: "Choose the Bengali word for the English meaning.", q: w.en }, [cellOf(w), ...wrong(w).map(cellOf)], 0, `${w.en} in Bengali is ${w.bn} (${w.ro}).`));
+      else section.push(withShuffledOptions({ ...base, inst: "Press Play and listen. Then choose what it means.", q: "What does it mean?", audio: w.bn }, [w.en, ...wrong(w).map((b) => b.en)], 0, `You heard ${w.bn} (${w.ro}), which means “${w.en}”.`));
+    }
+    out.push(...shuffle(section));
+  }
+  // What the question words mean ("এটা কী রং?").
+  const pool = [...qwordSources.map((q) => q.en), ...QWORD_EXTRA];
+  shuffle(qwordSources).slice(0, qwordCount).forEach((q, i) => {
+    const bad = shuffle(pool.filter((e) => e !== q.en)).slice(0, 3);
+    out.push(withShuffledOptions({ id: `k:q:${i}`, topic: "Question words", inst: "Choose what the question means.", q: q.bn, sentence: null }, [q.en, ...bad], 0, `${q.bn} (${q.ro}) means “${q.en}”.`));
+  });
+  return out;
+}
+
 export function generateExam(id: ExamId, count: number): ExamQ[] {
+  if (id === "kids") return kidsExam(count);
   if (id === "grammar") return grammarExam(count);
   if (id === "vocabulary") return vocabExam(count);
   return soundsExam(count);

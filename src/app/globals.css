@@ -1438,3 +1438,6 @@ span.cj-big { cursor:default; color:var(--seg, var(--primary)); }
 @media (max-width: 640px) { .ga-map { padding: 14px 12px; } .dm-name { font-size: 13.5px; } }
 .g-section .ga-round .tl-prompt, .ga-round .tl-prompt { margin: 14px 0 6px; font-size: 1.05rem; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 700; }
 .story-roman { margin: 18px 0 0; color: var(--ink-2); font-size: 1rem; line-height: 1.65; }
+
+/* Kids exam: the picture above a question */
+.exam-pic { max-width: 320px; margin: 4px 0 12px; } .exam-pic .kp { width: 100%; height: auto; border-radius: 18px; display: block; }

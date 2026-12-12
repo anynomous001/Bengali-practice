@@ -287,6 +287,7 @@ export const COURSES: Course[] = [
         { id: "kids/fs-practice", title: "Practice: fix it, build it, what does it mean?", blurb: "Three games with stars. Wrong answers just mean try again.", href: "/learn/kids/first-sentences/practice", kind: "Practice", tag: "Kids" },
         { id: "kids/fs-notes", title: "Notes for parents and tutors", blurb: "How to teach the frames, activities to try and a five-minute home game.", href: "/learn/kids/first-sentences/notes", kind: "Lesson", tag: "Kids" },
       ] },
+      { id: "exam", title: "Exam", blurb: "A timed picture-and-word test on colours, animals, body parts, days of the week and commands.", lessons: [exam("kids")] },
     ],
     upcoming: [
       { title: "More pictures", blurb: "Days of the week, food, clothes and things at home, each with real pictures." },
