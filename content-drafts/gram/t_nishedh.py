@@ -73,6 +73,7 @@ TOPICS = [finish(dict(id="nishedh", title=("নিষেধ ও প্রশ্�
 
   dict(id="qwords", title="Question words", blocks=[
    P("Question words usually sit just before the verb, where the answer would sit. They are called প্রশ্নবাচক শব্দ. Learn them as a set, because you will use them in every conversation."),
+   NOTE("For questions in every tense, with demo answers, the কি / কী difference, word order and respect levels, see the lesson Making questions (প্রশ্ন বানানো)."),
    TABLE(["Word", "Meaning", "Question", "Answer"], [
      [c("কে","ke"), "who", c("ও কে?","o ke?"), c("ও আমার ভাই।","o amar bhai.")], [c("কী","ki"), "what", c("তুমি কী খাচ্ছ?","tumi ki khachchho?"), c("আমি ভাত খাচ্ছি।","ami bhat khachchhi.")],
      [c("কোথায়","kothay"), "where", c("তুমি কোথায় যাচ্ছ?","tumi kothay jachchho?"), c("আমি বাজারে যাচ্ছি।","ami bajare jachchhi.")], [c("কখন","kokhon"), "when (what time)", c("তুমি কখন আসবে?","tumi kokhon ashbe?"), c("আমি সন্ধ্যায় আসব।","ami shondhyay ashbo.")],

@@ -8,6 +8,8 @@ export const TENSE_TOPIC_DRILLS: Record<string, string[]> = {
   "tense-present": ["pres", "cont", "perf", "perfcont"],
   "tense-past": ["past", "pastcont", "pastperf", "habit"],
   "tense-future": ["fut", "futcont", "futperf"],
+  /** Making questions: every tense, with the questions the drills ask mixed in. */
+  questions: ["pres", "cont", "perf", "past", "pastcont", "pastperf", "habit", "fut", "futcont", "futperf"],
 };
 
 export const topicToc = (t: Pick<GrammarTopic, "sections"> & { id?: string }): TocItem[] => [

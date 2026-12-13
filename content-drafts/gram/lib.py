@@ -94,7 +94,7 @@ KHUB = ("খুব", "khub"); ASTE = ("আস্তে", "aste"); TARATARI = ("�
 BHALO = ("ভালো", "bhalo"); SHOBSHOMOY = ("সবসময়", "shobshomoy"); MAJHEMAJHE = ("মাঝে মাঝে", "majhe majhe"); KOKHONO = ("কখনো", "kokhono")
 
 _BN = re.compile(r"[ঀ-৿]")
-_RO = re.compile(r"^[a-z-][a-z .?!',;:→…+=()/-]*$")
+_RO = re.compile(r"^[a-z-][a-zī .?!',;:→…+=()/-]*$")  # ī is used only in the questions lesson (কী = kī, to tell it from কি = ki)
 
 def subj(s): return PRON[s] if isinstance(s, str) else s
 def vform(verb, tense, idx):
