@@ -58,6 +58,7 @@ export const SEGMENTS: Record<
       { href: "/learn/grammar/bibhakti", title: "Bibhakti", blurb: "Case endings and the little words after nouns." },
       { href: "/learn/grammar/bachan", title: "Number & counting words", blurb: "Plurals, and counting people and things." },
       { href: "/learn/grammar/nishedh", title: "Saying no, and asking", blurb: "Negatives and question words." },
+      { href: "/learn/grammar/questions", title: "Making questions", blurb: "Yes/no and question-word questions in every tense, with demo answers." },
     ],
     soon: [],
   },

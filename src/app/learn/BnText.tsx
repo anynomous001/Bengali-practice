@@ -6,7 +6,7 @@ import { useRoman } from "./Roman";
 
 const RUN = /[ঀ-৿‌‍]+(?:[  ]+[ঀ-৿‌‍]+)*/g;
 /** Bengali that is already followed by its own romanization, as in "পুরুষ (purush)". */
-const HAS_ROMAN = /^\s*[([]\s*[A-Za-z][A-Za-z~'’ ,/.\-]*[)\]]/;
+const HAS_ROMAN = /^\s*[([]\s*[A-Za-z][A-Za-zī~'’ ,/.?!\-]*[)\]]/; // ī: the questions lesson writes কী as kī
 
 /**
  * Text that may contain Bengali words. When romanization is on, each Bengali word or phrase gets its roman
