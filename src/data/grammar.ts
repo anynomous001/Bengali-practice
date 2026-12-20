@@ -14489,11 +14489,11 @@ export const GRAMMAR: GrammarTopic[] = [
    },
    {
     "id": "useful",
-    "title": "Useful sentences for Tripura",
+    "title": "Everyday use cases",
     "blocks": [
      {
       "t": "p",
-      "text": "These sentences use the helpers you have just learned. They are the ones you will say most often when you visit."
+      "text": "These sentences use the helpers you have just learned. They are the ones you will say most often in everyday conversation."
      },
      {
       "t": "table",

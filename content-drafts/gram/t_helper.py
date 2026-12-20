@@ -185,8 +185,8 @@ TOPICS = [finish(dict(id="helper", title=("সাহায্যকারী ক
    NOTE("Compare with the future perfect from the tenses lesson: করে থাকব uses the same idea, with থাকা in the future: -এ form + helper."),
   ]),
 
-  dict(id="useful", title="Useful sentences for Tripura", blocks=[
-   P("These sentences use the helpers you have just learned. They are the ones you will say most often when you visit."),
+  dict(id="useful", title="Everyday use cases", blocks=[
+   P("These sentences use the helpers you have just learned. They are the ones you will say most often in everyday conversation."),
    TABLE(["Bengali", "English"], [
      [c("আমি একটু একটু বাংলা বলতে পারি।", "ami ektu ektu bangla bolte pari."), "I can speak a little Bengali."],
      [c("আমি বুঝতে পারছি না, একটু আস্তে বলবেন?", "ami bujhte parchhi na, ektu aste bolben?"), "I don't understand, could you speak slowly?"],
