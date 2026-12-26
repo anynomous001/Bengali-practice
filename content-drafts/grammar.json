@@ -61651,6 +61651,4639 @@
   "draw": 10
  },
  {
+  "id": "commands",
+  "title": [
+   "নতুন নির্দেশ",
+   "Notun nirdesh",
+   "New commands"
+  ],
+  "blurb": "Action words, household objects and short commands: Boi ano, Darja kholo, Light jalao. Say it, act it out, and practice.",
+  "sections": [
+   {
+    "id": "intro",
+    "title": "Commands: say it, and it gets done",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "A command tells someone to do something. In Bengali a command is very short: just the thing, then the action. You do not need a word for 'you', and you do not need a helper word. The action word is the whole command."
+     },
+     {
+      "t": "rule",
+      "title": "Object first, then the action",
+      "text": "Say what you mean first (the book, the door, the light), then the action word. The action word always comes last.",
+      "items": [
+       [
+        "বই আনো।",
+        "boi ano.",
+        "Bring the book."
+       ],
+       [
+        "দরজা খোলো।",
+        "dorja kholo.",
+        "Open the door."
+       ],
+       [
+        "লাইট জ্বালাও।",
+        "lait jalao.",
+        "Switch on the light."
+       ]
+      ]
+     },
+     {
+      "t": "table",
+      "title": "Two words make a command",
+      "head": [
+       "Part",
+       "Bengali",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        "1. The thing",
+        {
+         "bn": "বই",
+         "ro": "boi",
+         "en": "book"
+        },
+        "what you want"
+       ],
+       [
+        "2. The action",
+        {
+         "bn": "আনো",
+         "ro": "ano",
+         "en": "bring"
+        },
+        "what to do with it"
+       ],
+       [
+        "Together",
+        {
+         "bn": "বই আনো।",
+         "ro": "boi ano.",
+         "en": "Bring the book."
+        },
+        "a full command"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "text": "All the commands in this lesson are the familiar form (তুমি): the form you use with a child, a friend or someone your own age. There is a small table of the polite form near the end."
+     },
+     {
+      "t": "list",
+      "title": "How to practice: say it, act it, do it",
+      "ordered": true,
+      "items": [
+       "Learn the action words first, one at a time. Say the word and act it out.",
+       "Learn the objects. Show the real thing, say the word twice, then ask বই কোথায়? (boi kothay? Where is the book?) and let the learner point.",
+       "Put them together: object first, then the action. The learner does the action.",
+       "Add a colour once it is easy: লাল বলটা আনো (bring the red ball).",
+       "Finish with the go-and-do phrases: ঘুমাতে যাও (go to sleep)."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "actions",
+    "title": "Action words",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Say each word and act it out. Then say it again, and the learner does the action. These nine are the ones you will use all day."
+     },
+     {
+      "t": "table",
+      "title": "Nine action words",
+      "head": [
+       "Say",
+       "Meaning",
+       "Example"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "আনো",
+         "ro": "ano"
+        },
+        "bring",
+        {
+         "bn": "বই আনো।",
+         "ro": "boi ano.",
+         "en": "Bring the book."
+        }
+       ],
+       [
+        {
+         "bn": "পড়ো",
+         "ro": "poro"
+        },
+        "read",
+        {
+         "bn": "বই পড়ো।",
+         "ro": "boi poro.",
+         "en": "Read the book."
+        }
+       ],
+       [
+        {
+         "bn": "খোলো",
+         "ro": "kholo"
+        },
+        "open",
+        {
+         "bn": "দরজা খোলো।",
+         "ro": "dorja kholo.",
+         "en": "Open the door."
+        }
+       ],
+       [
+        {
+         "bn": "বন্ধ করো",
+         "ro": "bondho koro"
+        },
+        "close",
+        {
+         "bn": "দরজা বন্ধ করো।",
+         "ro": "dorja bondho koro.",
+         "en": "Close the door."
+        }
+       ],
+       [
+        {
+         "bn": "তোলো",
+         "ro": "tolo"
+        },
+        "pick up",
+        {
+         "bn": "বল তোলো।",
+         "ro": "bol tolo.",
+         "en": "Pick up the ball."
+        }
+       ],
+       [
+        {
+         "bn": "রাখো",
+         "ro": "rakho"
+        },
+        "put down",
+        {
+         "bn": "জুতো রাখো।",
+         "ro": "juto rakho.",
+         "en": "Put the shoes down."
+        }
+       ],
+       [
+        {
+         "bn": "ধরো",
+         "ro": "dhoro"
+        },
+        "hold, catch",
+        {
+         "bn": "বল ধরো।",
+         "ro": "bol dhoro.",
+         "en": "Catch the ball."
+        }
+       ],
+       [
+        {
+         "bn": "জ্বালাও",
+         "ro": "jalao"
+        },
+        "switch on",
+        {
+         "bn": "লাইট জ্বালাও।",
+         "ro": "lait jalao.",
+         "en": "Switch on the light."
+        }
+       ],
+       [
+        {
+         "bn": "নেভাও",
+         "ro": "nebhao"
+        },
+        "switch off",
+        {
+         "bn": "লাইট নেভাও।",
+         "ro": "lait nebhao.",
+         "en": "Switch off the light."
+        }
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "text": "ধরো (dhoro) is both 'hold' and 'catch'. If you hold your hand out for the ball, it means catch. If you hand over a glass, it means hold."
+     },
+     {
+      "t": "h",
+      "text": "One sound, two words: পড়ো and পরো"
+     },
+     {
+      "t": "p",
+      "text": "পড়ো (read) and পরো (wear) sound the same, and in romanization both are poro. They are spelled with different letters: ড় for read and র for wear. The object tells you which one it is."
+     },
+     {
+      "t": "table",
+      "title": "Read or wear",
+      "head": [
+       "Say",
+       "Meaning",
+       "Spelling"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "বই পড়ো।",
+         "ro": "boi poro.",
+         "en": "Read the book."
+        },
+        "read",
+        "পড়ো, with ড়"
+       ],
+       [
+        {
+         "bn": "জামা পরো।",
+         "ro": "jama poro.",
+         "en": "Put on your shirt."
+        },
+        "wear",
+        "পরো, with র"
+       ],
+       [
+        {
+         "bn": "জুতো পরো।",
+         "ro": "juto poro.",
+         "en": "Put on your shoes."
+        },
+        "wear",
+        "পরো, with র"
+       ],
+       [
+        {
+         "bn": "চিঠি পড়ো।",
+         "ro": "chithi poro.",
+         "en": "Read the letter."
+        },
+        "read",
+        "পড়ো, with ড়"
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "A few more"
+     },
+     {
+      "t": "table",
+      "title": "Five extra action words",
+      "head": [
+       "Say",
+       "Meaning",
+       "Example"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "দাও",
+         "ro": "dao"
+        },
+        "give",
+        {
+         "bn": "আমাকে বইটা দাও।",
+         "ro": "amake boita dao.",
+         "en": "Give me the book."
+        }
+       ],
+       [
+        {
+         "bn": "বসো",
+         "ro": "boso"
+        },
+        "sit down",
+        {
+         "bn": "এখানে বসো।",
+         "ro": "ekhane boso.",
+         "en": "Sit here."
+        }
+       ],
+       [
+        {
+         "bn": "ওঠো",
+         "ro": "otho"
+        },
+        "stand up",
+        {
+         "bn": "এবার ওঠো।",
+         "ro": "ebar otho.",
+         "en": "Now stand up."
+        }
+       ],
+       [
+        {
+         "bn": "দেখো",
+         "ro": "dekho"
+        },
+        "look",
+        {
+         "bn": "দেখো!",
+         "ro": "dekho!",
+         "en": "Look!"
+        }
+       ],
+       [
+        {
+         "bn": "শোনো",
+         "ro": "shono"
+        },
+        "listen",
+        {
+         "bn": "শোনো!",
+         "ro": "shono!",
+         "en": "Listen!"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "objects",
+    "title": "Household objects",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Show the real object, say the word twice, then ask where it is. The learner points."
+     },
+     {
+      "t": "table",
+      "title": "Ten things in the house",
+      "head": [
+       "Word",
+       "Meaning",
+       "Ask",
+       "Answer"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "বই",
+         "ro": "boi"
+        },
+        "book",
+        {
+         "bn": "বই কোথায়?",
+         "ro": "boi kothay?"
+        },
+        {
+         "bn": "এই যে বই।",
+         "ro": "ei je boi."
+        }
+       ],
+       [
+        {
+         "bn": "বল",
+         "ro": "bol"
+        },
+        "ball",
+        {
+         "bn": "বল কোথায়?",
+         "ro": "bol kothay?"
+        },
+        {
+         "bn": "এই যে বল।",
+         "ro": "ei je bol."
+        }
+       ],
+       [
+        {
+         "bn": "জুতো",
+         "ro": "juto"
+        },
+        "shoes",
+        {
+         "bn": "জুতো কোথায়?",
+         "ro": "juto kothay?"
+        },
+        {
+         "bn": "এই যে জুতো।",
+         "ro": "ei je juto."
+        }
+       ],
+       [
+        {
+         "bn": "গ্লাস",
+         "ro": "glas"
+        },
+        "glass",
+        {
+         "bn": "গ্লাস কোথায়?",
+         "ro": "glas kothay?"
+        },
+        {
+         "bn": "এই যে গ্লাস।",
+         "ro": "ei je glas."
+        }
+       ],
+       [
+        {
+         "bn": "চামচ",
+         "ro": "chamoch"
+        },
+        "spoon",
+        {
+         "bn": "চামচ কোথায়?",
+         "ro": "chamoch kothay?"
+        },
+        {
+         "bn": "এই যে চামচ।",
+         "ro": "ei je chamoch."
+        }
+       ],
+       [
+        {
+         "bn": "দরজা",
+         "ro": "dorja"
+        },
+        "door",
+        {
+         "bn": "দরজা কোথায়?",
+         "ro": "dorja kothay?"
+        },
+        {
+         "bn": "এই যে দরজা।",
+         "ro": "ei je dorja."
+        }
+       ],
+       [
+        {
+         "bn": "জানালা",
+         "ro": "janala"
+        },
+        "window",
+        {
+         "bn": "জানালা কোথায়?",
+         "ro": "janala kothay?"
+        },
+        {
+         "bn": "এই যে জানালা।",
+         "ro": "ei je janala."
+        }
+       ],
+       [
+        {
+         "bn": "লাইট",
+         "ro": "lait"
+        },
+        "light",
+        {
+         "bn": "লাইট কোথায়?",
+         "ro": "lait kothay?"
+        },
+        {
+         "bn": "এই যে লাইট।",
+         "ro": "ei je lait."
+        }
+       ],
+       [
+        {
+         "bn": "বালিশ",
+         "ro": "balish"
+        },
+        "pillow",
+        {
+         "bn": "বালিশ কোথায়?",
+         "ro": "balish kothay?"
+        },
+        {
+         "bn": "এই যে বালিশ।",
+         "ro": "ei je balish."
+        }
+       ],
+       [
+        {
+         "bn": "পেন্সিল",
+         "ro": "pensil"
+        },
+        "pencil",
+        {
+         "bn": "পেন্সিল কোথায়?",
+         "ro": "pensil kothay?"
+        },
+        {
+         "bn": "এই যে পেন্সিল।",
+         "ro": "ei je pensil."
+        }
+       ]
+      ]
+     },
+     {
+      "t": "list",
+      "title": "Pointing",
+      "ordered": false,
+      "items": [
+       "বই কোথায়? (boi kothay?) means 'Where is the book?'. The learner points and you say: এই যে বই। (ei je boi.), 'Here is the book.'",
+       "Add -টা (-ta) to point at one particular thing: বইটা (boita), the book; বলটা (bolta), the ball. It is like saying 'the'.",
+       "লাইট (light), গ্লাস (glass) and পেন্সিল (pencil) are English words that Bengali uses as its own."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "phrases",
+    "title": "Put them together",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "Object first, then the action. Say it, and the learner does it."
+     },
+     {
+      "t": "table",
+      "title": "Ten commands",
+      "head": [
+       "Say",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "বই আনো।",
+         "ro": "boi ano."
+        },
+        "Bring the book."
+       ],
+       [
+        {
+         "bn": "বই পড়ো।",
+         "ro": "boi poro."
+        },
+        "Read the book."
+       ],
+       [
+        {
+         "bn": "দরজা খোলো।",
+         "ro": "dorja kholo."
+        },
+        "Open the door."
+       ],
+       [
+        {
+         "bn": "দরজা বন্ধ করো।",
+         "ro": "dorja bondho koro."
+        },
+        "Close the door."
+       ],
+       [
+        {
+         "bn": "লাইট জ্বালাও।",
+         "ro": "lait jalao."
+        },
+        "Switch on the light."
+       ],
+       [
+        {
+         "bn": "লাইট নেভাও।",
+         "ro": "lait nebhao."
+        },
+        "Switch off the light."
+       ],
+       [
+        {
+         "bn": "বল তোলো।",
+         "ro": "bol tolo."
+        },
+        "Pick up the ball."
+       ],
+       [
+        {
+         "bn": "বল ধরো।",
+         "ro": "bol dhoro."
+        },
+        "Catch the ball."
+       ],
+       [
+        {
+         "bn": "জুতো রাখো।",
+         "ro": "juto rakho."
+        },
+        "Put the shoes down."
+       ],
+       [
+        {
+         "bn": "গ্লাস আনো।",
+         "ro": "glas ano."
+        },
+        "Bring the glass."
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "A few more to try"
+     },
+     {
+      "t": "ex",
+      "title": "More commands",
+      "items": [
+       [
+        "জানালা খোলো।",
+        "janala kholo.",
+        "Open the window."
+       ],
+       [
+        "জানালা বন্ধ করো।",
+        "janala bondho koro.",
+        "Close the window."
+       ],
+       [
+        "পেন্সিল তোলো।",
+        "pensil tolo.",
+        "Pick up the pencil."
+       ],
+       [
+        "চামচ আনো।",
+        "chamoch ano.",
+        "Bring the spoon."
+       ],
+       [
+        "বালিশ রাখো।",
+        "balish rakho.",
+        "Put the pillow down."
+       ],
+       [
+        "গ্লাস ধরো।",
+        "glas dhoro.",
+        "Hold the glass."
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Add a colour"
+     },
+     {
+      "t": "p",
+      "text": "When the plain commands are easy, add a colour the learner knows. The colour goes before the object. Add -টা to the object."
+     },
+     {
+      "t": "table",
+      "title": "Colour, object, action",
+      "head": [
+       "Say",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "লাল বলটা আনো।",
+         "ro": "lal bolta ano."
+        },
+        "Bring the red ball."
+       ],
+       [
+        {
+         "bn": "নীল বইটা আনো।",
+         "ro": "nil boita ano."
+        },
+        "Bring the blue book."
+       ],
+       [
+        {
+         "bn": "হলুদ গ্লাসটা আনো।",
+         "ro": "holud glasta ano."
+        },
+        "Bring the yellow glass."
+       ],
+       [
+        {
+         "bn": "সবুজ পেন্সিলটা তোলো।",
+         "ro": "shobuj pensilta tolo."
+        },
+        "Pick up the green pencil."
+       ]
+      ]
+     },
+     {
+      "t": "table",
+      "title": "Four colours",
+      "head": [
+       "Colour",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "লাল",
+         "ro": "lal"
+        },
+        "red"
+       ],
+       [
+        {
+         "bn": "নীল",
+         "ro": "nil"
+        },
+        "blue"
+       ],
+       [
+        {
+         "bn": "হলুদ",
+         "ro": "holud"
+        },
+        "yellow"
+       ],
+       [
+        {
+         "bn": "সবুজ",
+         "ro": "shobuj"
+        },
+        "green"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "go",
+    "title": "Go-and-do phrases",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "To tell someone to go and do something, put -তে on the action word, then add যাও (go), বসো (sit) or এসো (come)."
+     },
+     {
+      "t": "table",
+      "title": "Four phrases and one more",
+      "head": [
+       "Say",
+       "Meaning",
+       "Pattern"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "ঘুমাতে যাও।",
+         "ro": "ghumate jao."
+        },
+        "Go to sleep.",
+        "ঘুমানো + তে + যাও"
+       ],
+       [
+        {
+         "bn": "খেলতে যাও।",
+         "ro": "khelte jao."
+        },
+        "Go and play.",
+        "খেলা + তে + যাও"
+       ],
+       [
+        {
+         "bn": "পড়তে বসো।",
+         "ro": "porte boso."
+        },
+        "Sit down to study.",
+        "পড়া + তে + বসো"
+       ],
+       [
+        {
+         "bn": "খেতে এসো।",
+         "ro": "khete esho."
+        },
+        "Come and eat.",
+        "খাওয়া + তে + এসো"
+       ],
+       [
+        {
+         "bn": "হাত ধুতে যাও।",
+         "ro": "hat dhute jao."
+        },
+        "Go and wash your hands.",
+        "ধোয়া + তে + যাও"
+       ]
+      ]
+     },
+     {
+      "t": "table",
+      "title": "The three helper words",
+      "head": [
+       "Word",
+       "Meaning"
+      ],
+      "rows": [
+       [
+        {
+         "bn": "যাও",
+         "ro": "jao"
+        },
+        "go"
+       ],
+       [
+        {
+         "bn": "বসো",
+         "ro": "boso"
+        },
+        "sit"
+       ],
+       [
+        {
+         "bn": "এসো",
+         "ro": "esho"
+        },
+        "come"
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "text": "খেতে এসো (come and eat) is the phrase to hear at every meal. Use it the same way with any action: খেলতে এসো (come and play)."
+     }
+    ]
+   },
+   {
+    "id": "levels",
+    "title": "Polite, familiar and very familiar",
+    "blocks": [
+     {
+      "t": "p",
+      "text": "The command changes with the person you are speaking to. Use the familiar form (তুমি) with a child and a friend. Use the polite form (আপনি) with an elder or a guest. The very familiar form (তুই) is for close friends and younger family only."
+     },
+     {
+      "t": "table",
+      "title": "The same command at three levels",
+      "head": [
+       "Meaning",
+       "Very familiar (তুই)",
+       "Familiar (তুমি)",
+       "Polite (আপনি)"
+      ],
+      "rows": [
+       [
+        "bring",
+        {
+         "bn": "আন",
+         "ro": "an"
+        },
+        {
+         "bn": "আনো",
+         "ro": "ano"
+        },
+        {
+         "bn": "আনুন",
+         "ro": "anun"
+        }
+       ],
+       [
+        "read",
+        {
+         "bn": "পড়",
+         "ro": "por"
+        },
+        {
+         "bn": "পড়ো",
+         "ro": "poro"
+        },
+        {
+         "bn": "পড়ুন",
+         "ro": "porun"
+        }
+       ],
+       [
+        "open",
+        {
+         "bn": "খোল",
+         "ro": "khol"
+        },
+        {
+         "bn": "খোলো",
+         "ro": "kholo"
+        },
+        {
+         "bn": "খুলুন",
+         "ro": "khulun"
+        }
+       ],
+       [
+        "close",
+        {
+         "bn": "বন্ধ কর",
+         "ro": "bondho kor"
+        },
+        {
+         "bn": "বন্ধ করো",
+         "ro": "bondho koro"
+        },
+        {
+         "bn": "বন্ধ করুন",
+         "ro": "bondho korun"
+        }
+       ],
+       [
+        "pick up",
+        {
+         "bn": "তোল",
+         "ro": "tol"
+        },
+        {
+         "bn": "তোলো",
+         "ro": "tolo"
+        },
+        {
+         "bn": "তুলুন",
+         "ro": "tulun"
+        }
+       ],
+       [
+        "put down",
+        {
+         "bn": "রাখ",
+         "ro": "rakh"
+        },
+        {
+         "bn": "রাখো",
+         "ro": "rakho"
+        },
+        {
+         "bn": "রাখুন",
+         "ro": "rakhun"
+        }
+       ],
+       [
+        "hold, catch",
+        {
+         "bn": "ধর",
+         "ro": "dhor"
+        },
+        {
+         "bn": "ধরো",
+         "ro": "dhoro"
+        },
+        {
+         "bn": "ধরুন",
+         "ro": "dhorun"
+        }
+       ],
+       [
+        "switch on",
+        {
+         "bn": "জ্বালা",
+         "ro": "jala"
+        },
+        {
+         "bn": "জ্বালাও",
+         "ro": "jalao"
+        },
+        {
+         "bn": "জ্বালান",
+         "ro": "jalan"
+        }
+       ],
+       [
+        "switch off",
+        {
+         "bn": "নেভা",
+         "ro": "nebha"
+        },
+        {
+         "bn": "নেভাও",
+         "ro": "nebhao"
+        },
+        {
+         "bn": "নেভান",
+         "ro": "nebhan"
+        }
+       ]
+      ]
+     },
+     {
+      "t": "h",
+      "text": "Do not: negative commands"
+     },
+     {
+      "t": "p",
+      "text": "For 'do not', put না after the command. The command takes a slightly different form."
+     },
+     {
+      "t": "ex",
+      "title": "Do not do it",
+      "items": [
+       [
+        "দরজা খুলো না।",
+        "dorja khulo na.",
+        "Do not open the door."
+       ],
+       [
+        "জানালা খুলো না।",
+        "janala khulo na.",
+        "Do not open the window."
+       ],
+       [
+        "বলটা ফেলো না।",
+        "bolta phelo na.",
+        "Do not drop the ball."
+       ],
+       [
+        "দরজা বন্ধ কোরো না।",
+        "dorja bondho koro na.",
+        "Do not close the door."
+       ]
+      ]
+     },
+     {
+      "t": "note",
+      "text": "The command for 'open' is খোলো, but the 'do not open' form is খুলো না. This vowel change happens with a few verbs. Learn it as a pair."
+     }
+    ]
+   },
+   {
+    "id": "mistakes",
+    "title": "Mistakes to avoid",
+    "blocks": [
+     {
+      "t": "mistakes",
+      "title": "Wrong and right",
+      "items": [
+       [
+        "আনো বই।",
+        "ano boi.",
+        "বই আনো।",
+        "boi ano.",
+        "The action comes last. Say the thing first, then the action."
+       ],
+       [
+        "জামা পড়ো।",
+        "jama poro.",
+        "জামা পরো।",
+        "jama poro.",
+        "পড়ো is 'read'. For clothes use পরো. They sound the same but are spelled differently."
+       ],
+       [
+        "বই আনা।",
+        "boi ana.",
+        "বই আনো।",
+        "boi ano.",
+        "আনা is the name of the action ('to bring'). To tell someone to do it, use আনো."
+       ],
+       [
+        "খেলে যাও।",
+        "khele jao.",
+        "খেলতে যাও।",
+        "khelte jao.",
+        "Use -তে before যাও. খেলে যাও means 'play and then go'."
+       ],
+       [
+        "দরজা খুলো।",
+        "dorja khulo.",
+        "দরজা খোলো।",
+        "dorja kholo.",
+        "The command is খোলো. খুলো is used only in 'do not' (খুলো না)."
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "exercises": [
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "আনো",
+     "ro": "ano"
+    },
+    "options": [
+     "bring",
+     "open",
+     "read"
+    ],
+    "answer": 0,
+    "why": "আনো (ano) means 'bring'. It is a command: you say it to someone and they do it."
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali command.",
+    "q": "Which word means 'bring'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "আনো",
+      "ro": "ano"
+     },
+     {
+      "bn": "খোলো",
+      "ro": "kholo"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     }
+    ],
+    "answer": 0,
+    "why": "আনো (ano) is the command for 'bring'."
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "বই",
+     "ro": "boi"
+    },
+    "options": [
+     "book",
+     "spoon",
+     "glass"
+    ],
+    "answer": 0,
+    "why": "বই (boi) means 'book'."
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ আনো।",
+     "ro": "___ ano.",
+     "en": "Bring the book."
+    },
+    "options": [
+     {
+      "bn": "বই",
+      "ro": "boi",
+      "en": "book"
+     },
+     {
+      "bn": "চামচ",
+      "ro": "chamoch",
+      "en": "spoon"
+     },
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil",
+      "en": "pencil"
+     }
+    ],
+    "answer": 0,
+    "why": "বই আনো। (boi ano.) means 'Bring the book.' The object comes first: বই (book), then the action: আনো."
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "বই ___।",
+     "ro": "boi ___.",
+     "en": "Bring the book."
+    },
+    "options": [
+     {
+      "bn": "আনো",
+      "ro": "ano",
+      "en": "bring"
+     },
+     {
+      "bn": "খোলো",
+      "ro": "kholo",
+      "en": "open"
+     },
+     {
+      "bn": "বন্ধ করো",
+      "ro": "bondho koro",
+      "en": "close"
+     }
+    ],
+    "answer": 0,
+    "why": "বই আনো। (boi ano.) means 'Bring the book.' আনো is the command for 'bring'."
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Bring the book.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বই আনো।",
+      "ro": "boi ano."
+     },
+     {
+      "bn": "বই জ্বালাও।",
+      "ro": "boi jalao."
+     },
+     {
+      "bn": "জানালা আনো।",
+      "ro": "janala ano."
+     }
+    ],
+    "answer": 0,
+    "why": "বই আনো। (boi ano.) means 'Bring the book.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: বই জ্বালাও। is a different command.",
+     "This changes the object: জানালা আনো। is about another thing."
+    ]
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "বই আনো।",
+     "ro": "boi ano.",
+     "en": "Bring the book."
+    },
+    "options": [
+     "Bring the book.",
+     "Switch on the book.",
+     "Bring the window."
+    ],
+    "answer": 0,
+    "why": "বই আনো। (boi ano.) means 'Bring the book.'"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one is a correct command. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বই আনো।",
+      "ro": "boi ano."
+     },
+     {
+      "bn": "আনো বই।",
+      "ro": "ano boi."
+     },
+     {
+      "bn": "বই আনা।",
+      "ro": "boi ana."
+     }
+    ],
+    "answer": 0,
+    "why": "বই আনো। (boi ano.) is the command 'Bring the book.' In Bengali the object comes first and the command comes last.",
+    "wrong": [
+     "",
+     "The command comes last in Bengali, not first. Say the object first.",
+     "This is the name of the action ('to bring', 'to open'). To tell someone to do it, use the command form."
+    ]
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that fits the object.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "জামা ___।",
+     "ro": "jama ___.",
+     "en": "Put on your shirt."
+    },
+    "options": [
+     {
+      "bn": "পরো",
+      "ro": "poro"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     }
+    ],
+    "answer": 0,
+    "why": "জামা is clothing, so the word is পরো (wear). It sounds the same as the other word, but the spelling is different.",
+    "wrong": [
+     "",
+     "This is the word for 'read'. Clothes take পরো.",
+     "This means 'hold, catch'."
+    ]
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that completes the phrase.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "ঘুমাতে ___।",
+     "ro": "ghumate ___.",
+     "en": "Go to sleep."
+    },
+    "options": [
+     {
+      "bn": "যাও",
+      "ro": "jao",
+      "en": "go"
+     },
+     {
+      "bn": "বসো",
+      "ro": "boso",
+      "en": "sit"
+     },
+     {
+      "bn": "এসো",
+      "ro": "esho",
+      "en": "come"
+     }
+    ],
+    "answer": 0,
+    "why": "ঘুমাতে যাও। (ghumate jao.) means 'Go to sleep.' Put -তে on the action, then say যাও (go), বসো (sit) or এসো (come)."
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Bring the red ball.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "লাল বলটা আনো।",
+      "ro": "lal bolta ano."
+     },
+     {
+      "bn": "নীল বলটা আনো।",
+      "ro": "nil bolta ano."
+     },
+     {
+      "bn": "লাল বইটা আনো।",
+      "ro": "lal boita ano."
+     }
+    ],
+    "answer": 0,
+    "why": "লাল বলটা আনো। (lal bolta ano.) means 'Bring the red ball.' The colour comes before the object: লাল (red) বলটা.",
+    "wrong": [
+     "",
+     "This has a different colour.",
+     "This has a different object."
+    ]
+   },
+   {
+    "kind": "change",
+    "inst": "Make this command polite, as you would say it to an elder (আপনি).",
+    "q": "Change the sentence.",
+    "sentence": {
+     "bn": "বই আনো।",
+     "ro": "boi ano.",
+     "en": "Bring the book."
+    },
+    "options": [
+     {
+      "bn": "বই আনুন।",
+      "ro": "boi anun."
+     },
+     {
+      "bn": "বই আন।",
+      "ro": "boi an."
+     },
+     {
+      "bn": "বই আনো।",
+      "ro": "boi ano."
+     }
+    ],
+    "answer": 0,
+    "why": "বই আনুন। (boi anun.) is the polite command, for an elder or someone you have just met. আনো is the familiar form (তুমি), and আন is the very familiar form (তুই).",
+    "wrong": [
+     "",
+     "This is the very familiar form (তুই). It is too casual for an elder.",
+     "This is the familiar form (তুমি), the same as the sentence above. It is not yet polite."
+    ]
+   }
+  ],
+  "pool": [
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "পড়ো",
+     "ro": "poro"
+    },
+    "options": [
+     "read",
+     "switch off",
+     "hold, catch"
+    ],
+    "answer": 0,
+    "why": "পড়ো (poro) means 'read'. It is a command: you say it to someone and they do it.",
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali command.",
+    "q": "Which word means 'read'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "নেভাও",
+      "ro": "nebhao"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro"
+     }
+    ],
+    "answer": 0,
+    "why": "পড়ো (poro) is the command for 'read'.",
+    "tag": "Find the word"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "খোলো",
+     "ro": "kholo"
+    },
+    "options": [
+     "open",
+     "pick up",
+     "switch on"
+    ],
+    "answer": 0,
+    "why": "খোলো (kholo) means 'open'. It is a command: you say it to someone and they do it.",
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali command.",
+    "q": "Which word means 'open'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "খোলো",
+      "ro": "kholo"
+     },
+     {
+      "bn": "তোলো",
+      "ro": "tolo"
+     },
+     {
+      "bn": "জ্বালাও",
+      "ro": "jalao"
+     }
+    ],
+    "answer": 0,
+    "why": "খোলো (kholo) is the command for 'open'.",
+    "tag": "Find the word"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "বন্ধ করো",
+     "ro": "bondho koro"
+    },
+    "options": [
+     "close",
+     "pick up",
+     "bring"
+    ],
+    "answer": 0,
+    "why": "বন্ধ করো (bondho koro) means 'close'. It is a command: you say it to someone and they do it.",
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali command.",
+    "q": "Which word means 'close'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বন্ধ করো",
+      "ro": "bondho koro"
+     },
+     {
+      "bn": "তোলো",
+      "ro": "tolo"
+     },
+     {
+      "bn": "আনো",
+      "ro": "ano"
+     }
+    ],
+    "answer": 0,
+    "why": "বন্ধ করো (bondho koro) is the command for 'close'.",
+    "tag": "Find the word"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "তোলো",
+     "ro": "tolo"
+    },
+    "options": [
+     "pick up",
+     "close",
+     "hold, catch"
+    ],
+    "answer": 0,
+    "why": "তোলো (tolo) means 'pick up'. It is a command: you say it to someone and they do it.",
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali command.",
+    "q": "Which word means 'pick up'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "তোলো",
+      "ro": "tolo"
+     },
+     {
+      "bn": "বন্ধ করো",
+      "ro": "bondho koro"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro"
+     }
+    ],
+    "answer": 0,
+    "why": "তোলো (tolo) is the command for 'pick up'.",
+    "tag": "Find the word"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "রাখো",
+     "ro": "rakho"
+    },
+    "options": [
+     "put down",
+     "hold, catch",
+     "bring"
+    ],
+    "answer": 0,
+    "why": "রাখো (rakho) means 'put down'. It is a command: you say it to someone and they do it.",
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali command.",
+    "q": "Which word means 'put down'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "রাখো",
+      "ro": "rakho"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro"
+     },
+     {
+      "bn": "আনো",
+      "ro": "ano"
+     }
+    ],
+    "answer": 0,
+    "why": "রাখো (rakho) is the command for 'put down'.",
+    "tag": "Find the word"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "ধরো",
+     "ro": "dhoro"
+    },
+    "options": [
+     "hold, catch",
+     "switch off",
+     "read"
+    ],
+    "answer": 0,
+    "why": "ধরো (dhoro) means 'hold, catch'. It is a command: you say it to someone and they do it.",
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali command.",
+    "q": "Which word means 'hold, catch'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "ধরো",
+      "ro": "dhoro"
+     },
+     {
+      "bn": "নেভাও",
+      "ro": "nebhao"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     }
+    ],
+    "answer": 0,
+    "why": "ধরো (dhoro) is the command for 'hold, catch'.",
+    "tag": "Find the word"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "জ্বালাও",
+     "ro": "jalao"
+    },
+    "options": [
+     "switch on",
+     "close",
+     "read"
+    ],
+    "answer": 0,
+    "why": "জ্বালাও (jalao) means 'switch on'. It is a command: you say it to someone and they do it.",
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali command.",
+    "q": "Which word means 'switch on'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "জ্বালাও",
+      "ro": "jalao"
+     },
+     {
+      "bn": "বন্ধ করো",
+      "ro": "bondho koro"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     }
+    ],
+    "answer": 0,
+    "why": "জ্বালাও (jalao) is the command for 'switch on'.",
+    "tag": "Find the word"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "নেভাও",
+     "ro": "nebhao"
+    },
+    "options": [
+     "switch off",
+     "open",
+     "read"
+    ],
+    "answer": 0,
+    "why": "নেভাও (nebhao) means 'switch off'. It is a command: you say it to someone and they do it.",
+    "tag": "What does it mean?"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali command.",
+    "q": "Which word means 'switch off'?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "নেভাও",
+      "ro": "nebhao"
+     },
+     {
+      "bn": "খোলো",
+      "ro": "kholo"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     }
+    ],
+    "answer": 0,
+    "why": "নেভাও (nebhao) is the command for 'switch off'.",
+    "tag": "Find the word"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the book?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বই",
+      "ro": "boi"
+     },
+     {
+      "bn": "চামচ",
+      "ro": "chamoch"
+     },
+     {
+      "bn": "গ্লাস",
+      "ro": "glas"
+     }
+    ],
+    "answer": 0,
+    "why": "বই (boi) is the book.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "বল",
+     "ro": "bol"
+    },
+    "options": [
+     "ball",
+     "shoes",
+     "door"
+    ],
+    "answer": 0,
+    "why": "বল (bol) means 'ball'.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the ball?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বল",
+      "ro": "bol"
+     },
+     {
+      "bn": "জুতো",
+      "ro": "juto"
+     },
+     {
+      "bn": "দরজা",
+      "ro": "dorja"
+     }
+    ],
+    "answer": 0,
+    "why": "বল (bol) is the ball.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "জুতো",
+     "ro": "juto"
+    },
+    "options": [
+     "shoes",
+     "pencil",
+     "spoon"
+    ],
+    "answer": 0,
+    "why": "জুতো (juto) means 'shoes'.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the shoes?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "জুতো",
+      "ro": "juto"
+     },
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil"
+     },
+     {
+      "bn": "চামচ",
+      "ro": "chamoch"
+     }
+    ],
+    "answer": 0,
+    "why": "জুতো (juto) is the shoes.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "গ্লাস",
+     "ro": "glas"
+    },
+    "options": [
+     "glass",
+     "pillow",
+     "pencil"
+    ],
+    "answer": 0,
+    "why": "গ্লাস (glas) means 'glass'.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the glass?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "গ্লাস",
+      "ro": "glas"
+     },
+     {
+      "bn": "বালিশ",
+      "ro": "balish"
+     },
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil"
+     }
+    ],
+    "answer": 0,
+    "why": "গ্লাস (glas) is the glass.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "চামচ",
+     "ro": "chamoch"
+    },
+    "options": [
+     "spoon",
+     "book",
+     "pencil"
+    ],
+    "answer": 0,
+    "why": "চামচ (chamoch) means 'spoon'.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the spoon?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "চামচ",
+      "ro": "chamoch"
+     },
+     {
+      "bn": "বই",
+      "ro": "boi"
+     },
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil"
+     }
+    ],
+    "answer": 0,
+    "why": "চামচ (chamoch) is the spoon.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "দরজা",
+     "ro": "dorja"
+    },
+    "options": [
+     "door",
+     "spoon",
+     "window"
+    ],
+    "answer": 0,
+    "why": "দরজা (dorja) means 'door'.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the door?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "দরজা",
+      "ro": "dorja"
+     },
+     {
+      "bn": "চামচ",
+      "ro": "chamoch"
+     },
+     {
+      "bn": "জানালা",
+      "ro": "janala"
+     }
+    ],
+    "answer": 0,
+    "why": "দরজা (dorja) is the door.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "জানালা",
+     "ro": "janala"
+    },
+    "options": [
+     "window",
+     "light",
+     "shoes"
+    ],
+    "answer": 0,
+    "why": "জানালা (janala) means 'window'.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the window?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "জানালা",
+      "ro": "janala"
+     },
+     {
+      "bn": "লাইট",
+      "ro": "lait"
+     },
+     {
+      "bn": "জুতো",
+      "ro": "juto"
+     }
+    ],
+    "answer": 0,
+    "why": "জানালা (janala) is the window.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "লাইট",
+     "ro": "lait"
+    },
+    "options": [
+     "light",
+     "door",
+     "pencil"
+    ],
+    "answer": 0,
+    "why": "লাইট (lait) means 'light'.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the light?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "লাইট",
+      "ro": "lait"
+     },
+     {
+      "bn": "দরজা",
+      "ro": "dorja"
+     },
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil"
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট (lait) is the light.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "বালিশ",
+     "ro": "balish"
+    },
+    "options": [
+     "pillow",
+     "shoes",
+     "glass"
+    ],
+    "answer": 0,
+    "why": "বালিশ (balish) means 'pillow'.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the pillow?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বালিশ",
+      "ro": "balish"
+     },
+     {
+      "bn": "জুতো",
+      "ro": "juto"
+     },
+     {
+      "bn": "গ্লাস",
+      "ro": "glas"
+     }
+    ],
+    "answer": 0,
+    "why": "বালিশ (balish) is the pillow.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this word mean?",
+    "sentence": {
+     "bn": "পেন্সিল",
+     "ro": "pensil"
+    },
+    "options": [
+     "pencil",
+     "shoes",
+     "book"
+    ],
+    "answer": 0,
+    "why": "পেন্সিল (pensil) means 'pencil'.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the Bengali word.",
+    "q": "Which word is the pencil?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil"
+     },
+     {
+      "bn": "জুতো",
+      "ro": "juto"
+     },
+     {
+      "bn": "বই",
+      "ro": "boi"
+     }
+    ],
+    "answer": 0,
+    "why": "পেন্সিল (pensil) is the pencil.",
+    "tag": "Object words"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ পড়ো।",
+     "ro": "___ poro.",
+     "en": "Read the book."
+    },
+    "options": [
+     {
+      "bn": "বই",
+      "ro": "boi",
+      "en": "book"
+     },
+     {
+      "bn": "বালিশ",
+      "ro": "balish",
+      "en": "pillow"
+     },
+     {
+      "bn": "জানালা",
+      "ro": "janala",
+      "en": "window"
+     }
+    ],
+    "answer": 0,
+    "why": "বই পড়ো। (boi poro.) means 'Read the book.' The object comes first: বই (book), then the action: পড়ো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "বই ___।",
+     "ro": "boi ___.",
+     "en": "Read the book."
+    },
+    "options": [
+     {
+      "bn": "পড়ো",
+      "ro": "poro",
+      "en": "read"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     },
+     {
+      "bn": "জ্বালাও",
+      "ro": "jalao",
+      "en": "switch on"
+     }
+    ],
+    "answer": 0,
+    "why": "বই পড়ো। (boi poro.) means 'Read the book.' পড়ো is the command for 'read'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ খোলো।",
+     "ro": "___ kholo.",
+     "en": "Open the door."
+    },
+    "options": [
+     {
+      "bn": "দরজা",
+      "ro": "dorja",
+      "en": "door"
+     },
+     {
+      "bn": "লাইট",
+      "ro": "lait",
+      "en": "light"
+     },
+     {
+      "bn": "চামচ",
+      "ro": "chamoch",
+      "en": "spoon"
+     }
+    ],
+    "answer": 0,
+    "why": "দরজা খোলো। (dorja kholo.) means 'Open the door.' The object comes first: দরজা (door), then the action: খোলো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "দরজা ___।",
+     "ro": "dorja ___.",
+     "en": "Open the door."
+    },
+    "options": [
+     {
+      "bn": "খোলো",
+      "ro": "kholo",
+      "en": "open"
+     },
+     {
+      "bn": "বন্ধ করো",
+      "ro": "bondho koro",
+      "en": "close"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     }
+    ],
+    "answer": 0,
+    "why": "দরজা খোলো। (dorja kholo.) means 'Open the door.' খোলো is the command for 'open'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বন্ধ করো।",
+     "ro": "___ bondho koro.",
+     "en": "Close the door."
+    },
+    "options": [
+     {
+      "bn": "দরজা",
+      "ro": "dorja",
+      "en": "door"
+     },
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil",
+      "en": "pencil"
+     },
+     {
+      "bn": "লাইট",
+      "ro": "lait",
+      "en": "light"
+     }
+    ],
+    "answer": 0,
+    "why": "দরজা বন্ধ করো। (dorja bondho koro.) means 'Close the door.' The object comes first: দরজা (door), then the action: বন্ধ করো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "দরজা ___।",
+     "ro": "dorja ___.",
+     "en": "Close the door."
+    },
+    "options": [
+     {
+      "bn": "বন্ধ করো",
+      "ro": "bondho koro",
+      "en": "close"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro",
+      "en": "read"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     }
+    ],
+    "answer": 0,
+    "why": "দরজা বন্ধ করো। (dorja bondho koro.) means 'Close the door.' বন্ধ করো is the command for 'close'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ জ্বালাও।",
+     "ro": "___ jalao.",
+     "en": "Switch on the light."
+    },
+    "options": [
+     {
+      "bn": "লাইট",
+      "ro": "lait",
+      "en": "light"
+     },
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil",
+      "en": "pencil"
+     },
+     {
+      "bn": "গ্লাস",
+      "ro": "glas",
+      "en": "glass"
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট জ্বালাও। (lait jalao.) means 'Switch on the light.' The object comes first: লাইট (light), then the action: জ্বালাও.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "লাইট ___।",
+     "ro": "lait ___.",
+     "en": "Switch on the light."
+    },
+    "options": [
+     {
+      "bn": "জ্বালাও",
+      "ro": "jalao",
+      "en": "switch on"
+     },
+     {
+      "bn": "নেভাও",
+      "ro": "nebhao",
+      "en": "switch off"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট জ্বালাও। (lait jalao.) means 'Switch on the light.' জ্বালাও is the command for 'switch on'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ নেভাও।",
+     "ro": "___ nebhao.",
+     "en": "Switch off the light."
+    },
+    "options": [
+     {
+      "bn": "লাইট",
+      "ro": "lait",
+      "en": "light"
+     },
+     {
+      "bn": "জুতো",
+      "ro": "juto",
+      "en": "shoes"
+     },
+     {
+      "bn": "চামচ",
+      "ro": "chamoch",
+      "en": "spoon"
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট নেভাও। (lait nebhao.) means 'Switch off the light.' The object comes first: লাইট (light), then the action: নেভাও.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "লাইট ___।",
+     "ro": "lait ___.",
+     "en": "Switch off the light."
+    },
+    "options": [
+     {
+      "bn": "নেভাও",
+      "ro": "nebhao",
+      "en": "switch off"
+     },
+     {
+      "bn": "খোলো",
+      "ro": "kholo",
+      "en": "open"
+     },
+     {
+      "bn": "রাখো",
+      "ro": "rakho",
+      "en": "put down"
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট নেভাও। (lait nebhao.) means 'Switch off the light.' নেভাও is the command for 'switch off'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ তোলো।",
+     "ro": "___ tolo.",
+     "en": "Pick up the ball."
+    },
+    "options": [
+     {
+      "bn": "বল",
+      "ro": "bol",
+      "en": "ball"
+     },
+     {
+      "bn": "দরজা",
+      "ro": "dorja",
+      "en": "door"
+     },
+     {
+      "bn": "চামচ",
+      "ro": "chamoch",
+      "en": "spoon"
+     }
+    ],
+    "answer": 0,
+    "why": "বল তোলো। (bol tolo.) means 'Pick up the ball.' The object comes first: বল (ball), then the action: তোলো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "বল ___।",
+     "ro": "bol ___.",
+     "en": "Pick up the ball."
+    },
+    "options": [
+     {
+      "bn": "তোলো",
+      "ro": "tolo",
+      "en": "pick up"
+     },
+     {
+      "bn": "আনো",
+      "ro": "ano",
+      "en": "bring"
+     },
+     {
+      "bn": "খোলো",
+      "ro": "kholo",
+      "en": "open"
+     }
+    ],
+    "answer": 0,
+    "why": "বল তোলো। (bol tolo.) means 'Pick up the ball.' তোলো is the command for 'pick up'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ ধরো।",
+     "ro": "___ dhoro.",
+     "en": "Catch the ball."
+    },
+    "options": [
+     {
+      "bn": "বল",
+      "ro": "bol",
+      "en": "ball"
+     },
+     {
+      "bn": "বালিশ",
+      "ro": "balish",
+      "en": "pillow"
+     },
+     {
+      "bn": "জানালা",
+      "ro": "janala",
+      "en": "window"
+     }
+    ],
+    "answer": 0,
+    "why": "বল ধরো। (bol dhoro.) means 'Catch the ball.' The object comes first: বল (ball), then the action: ধরো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "বল ___।",
+     "ro": "bol ___.",
+     "en": "Catch the ball."
+    },
+    "options": [
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     },
+     {
+      "bn": "তোলো",
+      "ro": "tolo",
+      "en": "pick up"
+     },
+     {
+      "bn": "রাখো",
+      "ro": "rakho",
+      "en": "put down"
+     }
+    ],
+    "answer": 0,
+    "why": "বল ধরো। (bol dhoro.) means 'Catch the ball.' ধরো is the command for 'hold, catch'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ রাখো।",
+     "ro": "___ rakho.",
+     "en": "Put the shoes down."
+    },
+    "options": [
+     {
+      "bn": "জুতো",
+      "ro": "juto",
+      "en": "shoes"
+     },
+     {
+      "bn": "চামচ",
+      "ro": "chamoch",
+      "en": "spoon"
+     },
+     {
+      "bn": "বালিশ",
+      "ro": "balish",
+      "en": "pillow"
+     }
+    ],
+    "answer": 0,
+    "why": "জুতো রাখো। (juto rakho.) means 'Put the shoes down.' The object comes first: জুতো (shoes), then the action: রাখো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "জুতো ___।",
+     "ro": "juto ___.",
+     "en": "Put the shoes down."
+    },
+    "options": [
+     {
+      "bn": "রাখো",
+      "ro": "rakho",
+      "en": "put down"
+     },
+     {
+      "bn": "আনো",
+      "ro": "ano",
+      "en": "bring"
+     },
+     {
+      "bn": "খোলো",
+      "ro": "kholo",
+      "en": "open"
+     }
+    ],
+    "answer": 0,
+    "why": "জুতো রাখো। (juto rakho.) means 'Put the shoes down.' রাখো is the command for 'put down'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ আনো।",
+     "ro": "___ ano.",
+     "en": "Bring the glass."
+    },
+    "options": [
+     {
+      "bn": "গ্লাস",
+      "ro": "glas",
+      "en": "glass"
+     },
+     {
+      "bn": "জুতো",
+      "ro": "juto",
+      "en": "shoes"
+     },
+     {
+      "bn": "বই",
+      "ro": "boi",
+      "en": "book"
+     }
+    ],
+    "answer": 0,
+    "why": "গ্লাস আনো। (glas ano.) means 'Bring the glass.' The object comes first: গ্লাস (glass), then the action: আনো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "গ্লাস ___।",
+     "ro": "glas ___.",
+     "en": "Bring the glass."
+    },
+    "options": [
+     {
+      "bn": "আনো",
+      "ro": "ano",
+      "en": "bring"
+     },
+     {
+      "bn": "বন্ধ করো",
+      "ro": "bondho koro",
+      "en": "close"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro",
+      "en": "read"
+     }
+    ],
+    "answer": 0,
+    "why": "গ্লাস আনো। (glas ano.) means 'Bring the glass.' আনো is the command for 'bring'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ খোলো।",
+     "ro": "___ kholo.",
+     "en": "Open the window."
+    },
+    "options": [
+     {
+      "bn": "জানালা",
+      "ro": "janala",
+      "en": "window"
+     },
+     {
+      "bn": "বালিশ",
+      "ro": "balish",
+      "en": "pillow"
+     },
+     {
+      "bn": "জুতো",
+      "ro": "juto",
+      "en": "shoes"
+     }
+    ],
+    "answer": 0,
+    "why": "জানালা খোলো। (janala kholo.) means 'Open the window.' The object comes first: জানালা (window), then the action: খোলো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "জানালা ___।",
+     "ro": "janala ___.",
+     "en": "Open the window."
+    },
+    "options": [
+     {
+      "bn": "খোলো",
+      "ro": "kholo",
+      "en": "open"
+     },
+     {
+      "bn": "আনো",
+      "ro": "ano",
+      "en": "bring"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro",
+      "en": "read"
+     }
+    ],
+    "answer": 0,
+    "why": "জানালা খোলো। (janala kholo.) means 'Open the window.' খোলো is the command for 'open'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ বন্ধ করো।",
+     "ro": "___ bondho koro.",
+     "en": "Close the window."
+    },
+    "options": [
+     {
+      "bn": "জানালা",
+      "ro": "janala",
+      "en": "window"
+     },
+     {
+      "bn": "গ্লাস",
+      "ro": "glas",
+      "en": "glass"
+     },
+     {
+      "bn": "বল",
+      "ro": "bol",
+      "en": "ball"
+     }
+    ],
+    "answer": 0,
+    "why": "জানালা বন্ধ করো। (janala bondho koro.) means 'Close the window.' The object comes first: জানালা (window), then the action: বন্ধ করো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "জানালা ___।",
+     "ro": "janala ___.",
+     "en": "Close the window."
+    },
+    "options": [
+     {
+      "bn": "বন্ধ করো",
+      "ro": "bondho koro",
+      "en": "close"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro",
+      "en": "read"
+     },
+     {
+      "bn": "তোলো",
+      "ro": "tolo",
+      "en": "pick up"
+     }
+    ],
+    "answer": 0,
+    "why": "জানালা বন্ধ করো। (janala bondho koro.) means 'Close the window.' বন্ধ করো is the command for 'close'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ তোলো।",
+     "ro": "___ tolo.",
+     "en": "Pick up the pencil."
+    },
+    "options": [
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil",
+      "en": "pencil"
+     },
+     {
+      "bn": "গ্লাস",
+      "ro": "glas",
+      "en": "glass"
+     },
+     {
+      "bn": "চামচ",
+      "ro": "chamoch",
+      "en": "spoon"
+     }
+    ],
+    "answer": 0,
+    "why": "পেন্সিল তোলো। (pensil tolo.) means 'Pick up the pencil.' The object comes first: পেন্সিল (pencil), then the action: তোলো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "পেন্সিল ___।",
+     "ro": "pensil ___.",
+     "en": "Pick up the pencil."
+    },
+    "options": [
+     {
+      "bn": "তোলো",
+      "ro": "tolo",
+      "en": "pick up"
+     },
+     {
+      "bn": "নেভাও",
+      "ro": "nebhao",
+      "en": "switch off"
+     },
+     {
+      "bn": "জ্বালাও",
+      "ro": "jalao",
+      "en": "switch on"
+     }
+    ],
+    "answer": 0,
+    "why": "পেন্সিল তোলো। (pensil tolo.) means 'Pick up the pencil.' তোলো is the command for 'pick up'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ আনো।",
+     "ro": "___ ano.",
+     "en": "Bring the spoon."
+    },
+    "options": [
+     {
+      "bn": "চামচ",
+      "ro": "chamoch",
+      "en": "spoon"
+     },
+     {
+      "bn": "জানালা",
+      "ro": "janala",
+      "en": "window"
+     },
+     {
+      "bn": "দরজা",
+      "ro": "dorja",
+      "en": "door"
+     }
+    ],
+    "answer": 0,
+    "why": "চামচ আনো। (chamoch ano.) means 'Bring the spoon.' The object comes first: চামচ (spoon), then the action: আনো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "চামচ ___।",
+     "ro": "chamoch ___.",
+     "en": "Bring the spoon."
+    },
+    "options": [
+     {
+      "bn": "আনো",
+      "ro": "ano",
+      "en": "bring"
+     },
+     {
+      "bn": "রাখো",
+      "ro": "rakho",
+      "en": "put down"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro",
+      "en": "read"
+     }
+    ],
+    "answer": 0,
+    "why": "চামচ আনো। (chamoch ano.) means 'Bring the spoon.' আনো is the command for 'bring'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ রাখো।",
+     "ro": "___ rakho.",
+     "en": "Put the pillow down."
+    },
+    "options": [
+     {
+      "bn": "বালিশ",
+      "ro": "balish",
+      "en": "pillow"
+     },
+     {
+      "bn": "জুতো",
+      "ro": "juto",
+      "en": "shoes"
+     },
+     {
+      "bn": "বই",
+      "ro": "boi",
+      "en": "book"
+     }
+    ],
+    "answer": 0,
+    "why": "বালিশ রাখো। (balish rakho.) means 'Put the pillow down.' The object comes first: বালিশ (pillow), then the action: রাখো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "বালিশ ___।",
+     "ro": "balish ___.",
+     "en": "Put the pillow down."
+    },
+    "options": [
+     {
+      "bn": "রাখো",
+      "ro": "rakho",
+      "en": "put down"
+     },
+     {
+      "bn": "নেভাও",
+      "ro": "nebhao",
+      "en": "switch off"
+     },
+     {
+      "bn": "জ্বালাও",
+      "ro": "jalao",
+      "en": "switch on"
+     }
+    ],
+    "answer": 0,
+    "why": "বালিশ রাখো। (balish rakho.) means 'Put the pillow down.' রাখো is the command for 'put down'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the object that completes the command.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "___ ধরো।",
+     "ro": "___ dhoro.",
+     "en": "Hold the glass."
+    },
+    "options": [
+     {
+      "bn": "গ্লাস",
+      "ro": "glas",
+      "en": "glass"
+     },
+     {
+      "bn": "জুতো",
+      "ro": "juto",
+      "en": "shoes"
+     },
+     {
+      "bn": "পেন্সিল",
+      "ro": "pensil",
+      "en": "pencil"
+     }
+    ],
+    "answer": 0,
+    "why": "গ্লাস ধরো। (glas dhoro.) means 'Hold the glass.' The object comes first: গ্লাস (glass), then the action: ধরো.",
+    "tag": "Fill the object"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the command that completes the sentence.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "গ্লাস ___।",
+     "ro": "glas ___.",
+     "en": "Hold the glass."
+    },
+    "options": [
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     },
+     {
+      "bn": "নেভাও",
+      "ro": "nebhao",
+      "en": "switch off"
+     },
+     {
+      "bn": "আনো",
+      "ro": "ano",
+      "en": "bring"
+     }
+    ],
+    "answer": 0,
+    "why": "গ্লাস ধরো। (glas dhoro.) means 'Hold the glass.' ধরো is the command for 'hold, catch'.",
+    "tag": "Fill the action"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Read the book.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বই পড়ো।",
+      "ro": "boi poro."
+     },
+     {
+      "bn": "বই আনো।",
+      "ro": "boi ano."
+     },
+     {
+      "bn": "জানালা পড়ো।",
+      "ro": "janala poro."
+     }
+    ],
+    "answer": 0,
+    "why": "বই পড়ো। (boi poro.) means 'Read the book.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: বই আনো। is a different command.",
+     "This changes the object: জানালা পড়ো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "বই পড়ো।",
+     "ro": "boi poro."
+    },
+    "options": [
+     "Read the book.",
+     "Bring the book.",
+     "Read the window."
+    ],
+    "answer": 0,
+    "why": "বই পড়ো। (boi poro.) means 'Read the book.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Open the door.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "দরজা খোলো।",
+      "ro": "dorja kholo."
+     },
+     {
+      "bn": "দরজা জ্বালাও।",
+      "ro": "dorja jalao."
+     },
+     {
+      "bn": "লাইট খোলো।",
+      "ro": "lait kholo."
+     }
+    ],
+    "answer": 0,
+    "why": "দরজা খোলো। (dorja kholo.) means 'Open the door.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: দরজা জ্বালাও। is a different command.",
+     "This changes the object: লাইট খোলো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "দরজা খোলো।",
+     "ro": "dorja kholo.",
+     "en": "Open the door."
+    },
+    "options": [
+     "Open the door.",
+     "Switch on the door.",
+     "Open the light."
+    ],
+    "answer": 0,
+    "why": "দরজা খোলো। (dorja kholo.) means 'Open the door.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Close the door.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "দরজা বন্ধ করো।",
+      "ro": "dorja bondho koro."
+     },
+     {
+      "bn": "দরজা ধরো।",
+      "ro": "dorja dhoro."
+     },
+     {
+      "bn": "লাইট বন্ধ করো।",
+      "ro": "lait bondho koro."
+     }
+    ],
+    "answer": 0,
+    "why": "দরজা বন্ধ করো। (dorja bondho koro.) means 'Close the door.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: দরজা ধরো। is a different command.",
+     "This changes the object: লাইট বন্ধ করো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "দরজা বন্ধ করো।",
+     "ro": "dorja bondho koro."
+    },
+    "options": [
+     "Close the door.",
+     "Hold the door.",
+     "Close the light."
+    ],
+    "answer": 0,
+    "why": "দরজা বন্ধ করো। (dorja bondho koro.) means 'Close the door.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Switch on the light.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "লাইট জ্বালাও।",
+      "ro": "lait jalao."
+     },
+     {
+      "bn": "লাইট আনো।",
+      "ro": "lait ano."
+     },
+     {
+      "bn": "বল জ্বালাও।",
+      "ro": "bol jalao."
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট জ্বালাও। (lait jalao.) means 'Switch on the light.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: লাইট আনো। is a different command.",
+     "This changes the object: বল জ্বালাও। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "লাইট জ্বালাও।",
+     "ro": "lait jalao.",
+     "en": "Switch on the light."
+    },
+    "options": [
+     "Switch on the light.",
+     "Bring the light.",
+     "Switch on the ball."
+    ],
+    "answer": 0,
+    "why": "লাইট জ্বালাও। (lait jalao.) means 'Switch on the light.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Switch off the light.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "লাইট নেভাও।",
+      "ro": "lait nebhao."
+     },
+     {
+      "bn": "লাইট বন্ধ করো।",
+      "ro": "lait bondho koro."
+     },
+     {
+      "bn": "চামচ নেভাও।",
+      "ro": "chamoch nebhao."
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট নেভাও। (lait nebhao.) means 'Switch off the light.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: লাইট বন্ধ করো। is a different command.",
+     "This changes the object: চামচ নেভাও। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "লাইট নেভাও।",
+     "ro": "lait nebhao."
+    },
+    "options": [
+     "Switch off the light.",
+     "Close the light.",
+     "Switch off the spoon."
+    ],
+    "answer": 0,
+    "why": "লাইট নেভাও। (lait nebhao.) means 'Switch off the light.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Pick up the ball.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বল তোলো।",
+      "ro": "bol tolo."
+     },
+     {
+      "bn": "বল পড়ো।",
+      "ro": "bol poro."
+     },
+     {
+      "bn": "গ্লাস তোলো।",
+      "ro": "glas tolo."
+     }
+    ],
+    "answer": 0,
+    "why": "বল তোলো। (bol tolo.) means 'Pick up the ball.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: বল পড়ো। is a different command.",
+     "This changes the object: গ্লাস তোলো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "বল তোলো।",
+     "ro": "bol tolo."
+    },
+    "options": [
+     "Pick up the ball.",
+     "Read the ball.",
+     "Pick up the glass."
+    ],
+    "answer": 0,
+    "why": "বল তোলো। (bol tolo.) means 'Pick up the ball.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Catch the ball.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বল ধরো।",
+      "ro": "bol dhoro."
+     },
+     {
+      "bn": "বল বন্ধ করো।",
+      "ro": "bol bondho koro."
+     },
+     {
+      "bn": "গ্লাস ধরো।",
+      "ro": "glas dhoro."
+     }
+    ],
+    "answer": 0,
+    "why": "বল ধরো। (bol dhoro.) means 'Catch the ball.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: বল বন্ধ করো। is a different command.",
+     "This changes the object: গ্লাস ধরো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "বল ধরো।",
+     "ro": "bol dhoro."
+    },
+    "options": [
+     "Catch the ball.",
+     "Close the ball.",
+     "Hold the glass."
+    ],
+    "answer": 0,
+    "why": "বল ধরো। (bol dhoro.) means 'Catch the ball.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Put the shoes down.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "জুতো রাখো।",
+      "ro": "juto rakho."
+     },
+     {
+      "bn": "জুতো বন্ধ করো।",
+      "ro": "juto bondho koro."
+     },
+     {
+      "bn": "চামচ রাখো।",
+      "ro": "chamoch rakho."
+     }
+    ],
+    "answer": 0,
+    "why": "জুতো রাখো। (juto rakho.) means 'Put the shoes down.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: জুতো বন্ধ করো। is a different command.",
+     "This changes the object: চামচ রাখো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "জুতো রাখো।",
+     "ro": "juto rakho."
+    },
+    "options": [
+     "Put the shoes down.",
+     "Close the shoes.",
+     "Put down the spoon."
+    ],
+    "answer": 0,
+    "why": "জুতো রাখো। (juto rakho.) means 'Put the shoes down.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Bring the glass.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "গ্লাস আনো।",
+      "ro": "glas ano."
+     },
+     {
+      "bn": "গ্লাস বন্ধ করো।",
+      "ro": "glas bondho koro."
+     },
+     {
+      "bn": "চামচ আনো।",
+      "ro": "chamoch ano."
+     }
+    ],
+    "answer": 0,
+    "why": "গ্লাস আনো। (glas ano.) means 'Bring the glass.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: গ্লাস বন্ধ করো। is a different command.",
+     "This changes the object: চামচ আনো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "গ্লাস আনো।",
+     "ro": "glas ano."
+    },
+    "options": [
+     "Bring the glass.",
+     "Close the glass.",
+     "Bring the spoon."
+    ],
+    "answer": 0,
+    "why": "গ্লাস আনো। (glas ano.) means 'Bring the glass.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Open the window.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "জানালা খোলো।",
+      "ro": "janala kholo."
+     },
+     {
+      "bn": "জানালা পড়ো।",
+      "ro": "janala poro."
+     },
+     {
+      "bn": "চামচ খোলো।",
+      "ro": "chamoch kholo."
+     }
+    ],
+    "answer": 0,
+    "why": "জানালা খোলো। (janala kholo.) means 'Open the window.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: জানালা পড়ো। is a different command.",
+     "This changes the object: চামচ খোলো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "জানালা খোলো।",
+     "ro": "janala kholo.",
+     "en": "Open the window."
+    },
+    "options": [
+     "Open the window.",
+     "Read the window.",
+     "Open the spoon."
+    ],
+    "answer": 0,
+    "why": "জানালা খোলো। (janala kholo.) means 'Open the window.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Close the window.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "জানালা বন্ধ করো।",
+      "ro": "janala bondho koro."
+     },
+     {
+      "bn": "জানালা জ্বালাও।",
+      "ro": "janala jalao."
+     },
+     {
+      "bn": "বই বন্ধ করো।",
+      "ro": "boi bondho koro."
+     }
+    ],
+    "answer": 0,
+    "why": "জানালা বন্ধ করো। (janala bondho koro.) means 'Close the window.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: জানালা জ্বালাও। is a different command.",
+     "This changes the object: বই বন্ধ করো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "জানালা বন্ধ করো।",
+     "ro": "janala bondho koro.",
+     "en": "Close the window."
+    },
+    "options": [
+     "Close the window.",
+     "Switch on the window.",
+     "Close the book."
+    ],
+    "answer": 0,
+    "why": "জানালা বন্ধ করো। (janala bondho koro.) means 'Close the window.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Pick up the pencil.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পেন্সিল তোলো।",
+      "ro": "pensil tolo."
+     },
+     {
+      "bn": "পেন্সিল নেভাও।",
+      "ro": "pensil nebhao."
+     },
+     {
+      "bn": "দরজা তোলো।",
+      "ro": "dorja tolo."
+     }
+    ],
+    "answer": 0,
+    "why": "পেন্সিল তোলো। (pensil tolo.) means 'Pick up the pencil.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: পেন্সিল নেভাও। is a different command.",
+     "This changes the object: দরজা তোলো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "পেন্সিল তোলো।",
+     "ro": "pensil tolo.",
+     "en": "Pick up the pencil."
+    },
+    "options": [
+     "Pick up the pencil.",
+     "Switch off the pencil.",
+     "Pick up the door."
+    ],
+    "answer": 0,
+    "why": "পেন্সিল তোলো। (pensil tolo.) means 'Pick up the pencil.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Bring the spoon.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "চামচ আনো।",
+      "ro": "chamoch ano."
+     },
+     {
+      "bn": "চামচ তোলো।",
+      "ro": "chamoch tolo."
+     },
+     {
+      "bn": "বল আনো।",
+      "ro": "bol ano."
+     }
+    ],
+    "answer": 0,
+    "why": "চামচ আনো। (chamoch ano.) means 'Bring the spoon.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: চামচ তোলো। is a different command.",
+     "This changes the object: বল আনো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "চামচ আনো।",
+     "ro": "chamoch ano.",
+     "en": "Bring the spoon."
+    },
+    "options": [
+     "Bring the spoon.",
+     "Pick up the spoon.",
+     "Bring the ball."
+    ],
+    "answer": 0,
+    "why": "চামচ আনো। (chamoch ano.) means 'Bring the spoon.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Put the pillow down.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বালিশ রাখো।",
+      "ro": "balish rakho."
+     },
+     {
+      "bn": "বালিশ বন্ধ করো।",
+      "ro": "balish bondho koro."
+     },
+     {
+      "bn": "চামচ রাখো।",
+      "ro": "chamoch rakho."
+     }
+    ],
+    "answer": 0,
+    "why": "বালিশ রাখো। (balish rakho.) means 'Put the pillow down.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: বালিশ বন্ধ করো। is a different command.",
+     "This changes the object: চামচ রাখো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "বালিশ রাখো।",
+     "ro": "balish rakho.",
+     "en": "Put the pillow down."
+    },
+    "options": [
+     "Put the pillow down.",
+     "Close the pillow.",
+     "Put down the spoon."
+    ],
+    "answer": 0,
+    "why": "বালিশ রাখো। (balish rakho.) means 'Put the pillow down.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Hold the glass.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "গ্লাস ধরো।",
+      "ro": "glas dhoro."
+     },
+     {
+      "bn": "গ্লাস রাখো।",
+      "ro": "glas rakho."
+     },
+     {
+      "bn": "পেন্সিল ধরো।",
+      "ro": "pensil dhoro."
+     }
+    ],
+    "answer": 0,
+    "why": "গ্লাস ধরো। (glas dhoro.) means 'Hold the glass.' Object first, then the action.",
+    "wrong": [
+     "",
+     "This changes the action: গ্লাস রাখো। is a different command.",
+     "This changes the object: পেন্সিল ধরো। is about another thing."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "pick",
+    "inst": "Choose the English meaning.",
+    "q": "What does this mean?",
+    "sentence": {
+     "bn": "গ্লাস ধরো।",
+     "ro": "glas dhoro.",
+     "en": "Hold the glass."
+    },
+    "options": [
+     "Hold the glass.",
+     "Put down the glass.",
+     "Hold the pencil."
+    ],
+    "answer": 0,
+    "why": "গ্লাস ধরো। (glas dhoro.) means 'Hold the glass.'",
+    "tag": "Say it in English"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one is a correct command. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "দরজা খোলো।",
+      "ro": "dorja kholo."
+     },
+     {
+      "bn": "খোলো দরজা।",
+      "ro": "kholo dorja."
+     },
+     {
+      "bn": "দরজা খোলা।",
+      "ro": "dorja khola."
+     }
+    ],
+    "answer": 0,
+    "why": "দরজা খোলো। (dorja kholo.) is the command 'Open the door.' In Bengali the object comes first and the command comes last.",
+    "wrong": [
+     "",
+     "The command comes last in Bengali, not first. Say the object first.",
+     "This is the name of the action ('to bring', 'to open'). To tell someone to do it, use the command form."
+    ],
+    "tag": "Word order"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one is a correct command. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "লাইট জ্বালাও।",
+      "ro": "lait jalao."
+     },
+     {
+      "bn": "জ্বালাও লাইট।",
+      "ro": "jalao lait."
+     },
+     {
+      "bn": "লাইট জ্বালানো।",
+      "ro": "lait jalano."
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট জ্বালাও। (lait jalao.) is the command 'Switch on the light.' In Bengali the object comes first and the command comes last.",
+    "wrong": [
+     "",
+     "The command comes last in Bengali, not first. Say the object first.",
+     "This is the name of the action ('to bring', 'to open'). To tell someone to do it, use the command form."
+    ],
+    "tag": "Word order"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one is a correct command. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বল তোলো।",
+      "ro": "bol tolo."
+     },
+     {
+      "bn": "তোলো বল।",
+      "ro": "tolo bol."
+     },
+     {
+      "bn": "বল তোলা।",
+      "ro": "bol tola."
+     }
+    ],
+    "answer": 0,
+    "why": "বল তোলো। (bol tolo.) is the command 'Pick up the ball.' In Bengali the object comes first and the command comes last.",
+    "wrong": [
+     "",
+     "The command comes last in Bengali, not first. Say the object first.",
+     "This is the name of the action ('to bring', 'to open'). To tell someone to do it, use the command form."
+    ],
+    "tag": "Word order"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one is a correct command. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "জুতো রাখো।",
+      "ro": "juto rakho."
+     },
+     {
+      "bn": "রাখো জুতো।",
+      "ro": "rakho juto."
+     },
+     {
+      "bn": "জুতো রাখা।",
+      "ro": "juto rakha."
+     }
+    ],
+    "answer": 0,
+    "why": "জুতো রাখো। (juto rakho.) is the command 'Put the shoes down.' In Bengali the object comes first and the command comes last.",
+    "wrong": [
+     "",
+     "The command comes last in Bengali, not first. Say the object first.",
+     "This is the name of the action ('to bring', 'to open'). To tell someone to do it, use the command form."
+    ],
+    "tag": "Word order"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one is a correct command. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "গ্লাস আনো।",
+      "ro": "glas ano."
+     },
+     {
+      "bn": "আনো গ্লাস।",
+      "ro": "ano glas."
+     },
+     {
+      "bn": "গ্লাস আনা।",
+      "ro": "glas ana."
+     }
+    ],
+    "answer": 0,
+    "why": "গ্লাস আনো। (glas ano.) is the command 'Bring the glass.' In Bengali the object comes first and the command comes last.",
+    "wrong": [
+     "",
+     "The command comes last in Bengali, not first. Say the object first.",
+     "This is the name of the action ('to bring', 'to open'). To tell someone to do it, use the command form."
+    ],
+    "tag": "Word order"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one is a correct command. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "জানালা বন্ধ করো।",
+      "ro": "janala bondho koro."
+     },
+     {
+      "bn": "বন্ধ করো জানালা।",
+      "ro": "bondho koro janala."
+     },
+     {
+      "bn": "জানালা বন্ধ করা।",
+      "ro": "janala bondho kora."
+     }
+    ],
+    "answer": 0,
+    "why": "জানালা বন্ধ করো। (janala bondho koro.) is the command 'Close the window.' In Bengali the object comes first and the command comes last.",
+    "wrong": [
+     "",
+     "The command comes last in Bengali, not first. Say the object first.",
+     "This is the name of the action ('to bring', 'to open'). To tell someone to do it, use the command form."
+    ],
+    "tag": "Word order"
+   },
+   {
+    "kind": "spot",
+    "inst": "Only one is a correct command. Choose it.",
+    "q": "Which sentence is correct?",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "বই পড়ো।",
+      "ro": "boi poro."
+     },
+     {
+      "bn": "পড়ো বই।",
+      "ro": "poro boi."
+     },
+     {
+      "bn": "বই পড়া।",
+      "ro": "boi pora."
+     }
+    ],
+    "answer": 0,
+    "why": "বই পড়ো। (boi poro.) is the command 'Read the book.' In Bengali the object comes first and the command comes last.",
+    "wrong": [
+     "",
+     "The command comes last in Bengali, not first. Say the object first.",
+     "This is the name of the action ('to bring', 'to open'). To tell someone to do it, use the command form."
+    ],
+    "tag": "Word order"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that fits the object.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "জুতো ___।",
+     "ro": "juto ___.",
+     "en": "Put on your shoes."
+    },
+    "options": [
+     {
+      "bn": "পরো",
+      "ro": "poro"
+     },
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     }
+    ],
+    "answer": 0,
+    "why": "জুতো is clothing, so the word is পরো (wear). It sounds the same as the other word, but the spelling is different.",
+    "wrong": [
+     "",
+     "This is the word for 'read'. Clothes take পরো.",
+     "This means 'hold, catch'."
+    ],
+    "tag": "Read or wear"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that fits the object.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "বই ___।",
+     "ro": "boi ___.",
+     "en": "Read the book."
+    },
+    "options": [
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "পরো",
+      "ro": "poro"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     }
+    ],
+    "answer": 0,
+    "why": "বই is something you read, so the word is পড়ো (read). It sounds the same as the word for wear, but the spelling is different.",
+    "wrong": [
+     "",
+     "This is the word for 'wear'. Books and letters take পড়ো.",
+     "This means 'hold, catch'."
+    ],
+    "tag": "Read or wear"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that fits the object.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "চিঠি ___।",
+     "ro": "chithi ___.",
+     "en": "Read the letter."
+    },
+    "options": [
+     {
+      "bn": "পড়ো",
+      "ro": "poro"
+     },
+     {
+      "bn": "পরো",
+      "ro": "poro"
+     },
+     {
+      "bn": "ধরো",
+      "ro": "dhoro",
+      "en": "hold, catch"
+     }
+    ],
+    "answer": 0,
+    "why": "চিঠি is something you read, so the word is পড়ো (read). It sounds the same as the word for wear, but the spelling is different.",
+    "wrong": [
+     "",
+     "This is the word for 'wear'. Books and letters take পড়ো.",
+     "This means 'hold, catch'."
+    ],
+    "tag": "Read or wear"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Go to sleep.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "ঘুমাতে যাও।",
+      "ro": "ghumate jao."
+     },
+     {
+      "bn": "ঘুমাতে বসো।",
+      "ro": "ghumate boso."
+     },
+     {
+      "bn": "খেলতে যাও।",
+      "ro": "khelte jao."
+     }
+    ],
+    "answer": 0,
+    "why": "ঘুমাতে যাও। (ghumate jao.) means 'Go to sleep.'",
+    "wrong": [
+     "",
+     "The action is right, but the second word is different, so the meaning changes.",
+     "The second word is right, but the action is different."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that completes the phrase.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "খেলতে ___।",
+     "ro": "khelte ___.",
+     "en": "Go and play."
+    },
+    "options": [
+     {
+      "bn": "যাও",
+      "ro": "jao",
+      "en": "go"
+     },
+     {
+      "bn": "বসো",
+      "ro": "boso",
+      "en": "sit"
+     },
+     {
+      "bn": "এসো",
+      "ro": "esho",
+      "en": "come"
+     }
+    ],
+    "answer": 0,
+    "why": "খেলতে যাও। (khelte jao.) means 'Go and play.' Put -তে on the action, then say যাও (go), বসো (sit) or এসো (come).",
+    "tag": "Go and do"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Go and play.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "খেলতে যাও।",
+      "ro": "khelte jao."
+     },
+     {
+      "bn": "খেলতে বসো।",
+      "ro": "khelte boso."
+     },
+     {
+      "bn": "ঘুমাতে যাও।",
+      "ro": "ghumate jao."
+     }
+    ],
+    "answer": 0,
+    "why": "খেলতে যাও। (khelte jao.) means 'Go and play.'",
+    "wrong": [
+     "",
+     "The action is right, but the second word is different, so the meaning changes.",
+     "The second word is right, but the action is different."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that completes the phrase.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "পড়তে ___।",
+     "ro": "porte ___.",
+     "en": "Sit down to study."
+    },
+    "options": [
+     {
+      "bn": "বসো",
+      "ro": "boso",
+      "en": "sit"
+     },
+     {
+      "bn": "যাও",
+      "ro": "jao",
+      "en": "go"
+     },
+     {
+      "bn": "এসো",
+      "ro": "esho",
+      "en": "come"
+     }
+    ],
+    "answer": 0,
+    "why": "পড়তে বসো। (porte boso.) means 'Sit down to study.' Put -তে on the action, then say যাও (go), বসো (sit) or এসো (come).",
+    "tag": "Go and do"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Sit down to study.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "পড়তে বসো।",
+      "ro": "porte boso."
+     },
+     {
+      "bn": "পড়তে যাও।",
+      "ro": "porte jao."
+     },
+     {
+      "bn": "ঘুমাতে বসো।",
+      "ro": "ghumate boso."
+     }
+    ],
+    "answer": 0,
+    "why": "পড়তে বসো। (porte boso.) means 'Sit down to study.'",
+    "wrong": [
+     "",
+     "The action is right, but the second word is different, so the meaning changes.",
+     "The second word is right, but the action is different."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that completes the phrase.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "খেতে ___।",
+     "ro": "khete ___.",
+     "en": "Come and eat."
+    },
+    "options": [
+     {
+      "bn": "এসো",
+      "ro": "esho",
+      "en": "come"
+     },
+     {
+      "bn": "যাও",
+      "ro": "jao",
+      "en": "go"
+     },
+     {
+      "bn": "বসো",
+      "ro": "boso",
+      "en": "sit"
+     }
+    ],
+    "answer": 0,
+    "why": "খেতে এসো। (khete esho.) means 'Come and eat.' Put -তে on the action, then say যাও (go), বসো (sit) or এসো (come).",
+    "tag": "Go and do"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Come and eat.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "খেতে এসো।",
+      "ro": "khete esho."
+     },
+     {
+      "bn": "খেতে যাও।",
+      "ro": "khete jao."
+     },
+     {
+      "bn": "ঘুমাতে এসো।",
+      "ro": "ghumate esho."
+     }
+    ],
+    "answer": 0,
+    "why": "খেতে এসো। (khete esho.) means 'Come and eat.'",
+    "wrong": [
+     "",
+     "The action is right, but the second word is different, so the meaning changes.",
+     "The second word is right, but the action is different."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "fill",
+    "inst": "Choose the word that completes the phrase.",
+    "q": "Which word fills the blank?",
+    "sentence": {
+     "bn": "হাত ধুতে ___।",
+     "ro": "hat dhute ___.",
+     "en": "Go and wash your hands."
+    },
+    "options": [
+     {
+      "bn": "যাও",
+      "ro": "jao",
+      "en": "go"
+     },
+     {
+      "bn": "বসো",
+      "ro": "boso",
+      "en": "sit"
+     },
+     {
+      "bn": "এসো",
+      "ro": "esho",
+      "en": "come"
+     }
+    ],
+    "answer": 0,
+    "why": "হাত ধুতে যাও। (hat dhute jao.) means 'Go and wash your hands.' Put -তে on the action, then say যাও (go), বসো (sit) or এসো (come).",
+    "tag": "Go and do"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Go and wash your hands.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "হাত ধুতে যাও।",
+      "ro": "hat dhute jao."
+     },
+     {
+      "bn": "হাত ধুতে বসো।",
+      "ro": "hat dhute boso."
+     },
+     {
+      "bn": "ঘুমাতে যাও।",
+      "ro": "ghumate jao."
+     }
+    ],
+    "answer": 0,
+    "why": "হাত ধুতে যাও। (hat dhute jao.) means 'Go and wash your hands.'",
+    "wrong": [
+     "",
+     "The action is right, but the second word is different, so the meaning changes.",
+     "The second word is right, but the action is different."
+    ],
+    "tag": "Say it in Bengali"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Bring the blue book.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "নীল বইটা আনো।",
+      "ro": "nil boita ano."
+     },
+     {
+      "bn": "লাল বইটা আনো।",
+      "ro": "lal boita ano."
+     },
+     {
+      "bn": "নীল বলটা আনো।",
+      "ro": "nil bolta ano."
+     }
+    ],
+    "answer": 0,
+    "why": "নীল বইটা আনো। (nil boita ano.) means 'Bring the blue book.' The colour comes before the object: নীল (blue) বইটা.",
+    "wrong": [
+     "",
+     "This has a different colour.",
+     "This has a different object."
+    ],
+    "tag": "Add a colour"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Bring the yellow glass.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "হলুদ গ্লাসটা আনো।",
+      "ro": "holud glasta ano."
+     },
+     {
+      "bn": "লাল গ্লাসটা আনো।",
+      "ro": "lal glasta ano."
+     },
+     {
+      "bn": "হলুদ বইটা আনো।",
+      "ro": "holud boita ano."
+     }
+    ],
+    "answer": 0,
+    "why": "হলুদ গ্লাসটা আনো। (holud glasta ano.) means 'Bring the yellow glass.' The colour comes before the object: হলুদ (yellow) গ্লাসটা.",
+    "wrong": [
+     "",
+     "This has a different colour.",
+     "This has a different object."
+    ],
+    "tag": "Add a colour"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Pick up the green pencil.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "সবুজ পেন্সিলটা তোলো।",
+      "ro": "shobuj pensilta tolo."
+     },
+     {
+      "bn": "লাল পেন্সিলটা তোলো।",
+      "ro": "lal pensilta tolo."
+     },
+     {
+      "bn": "সবুজ বইটা তোলো।",
+      "ro": "shobuj boita tolo."
+     }
+    ],
+    "answer": 0,
+    "why": "সবুজ পেন্সিলটা তোলো। (shobuj pensilta tolo.) means 'Pick up the green pencil.' The colour comes before the object: সবুজ (green) পেন্সিলটা.",
+    "wrong": [
+     "",
+     "This has a different colour.",
+     "This has a different object."
+    ],
+    "tag": "Add a colour"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Pick up the red ball.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "লাল বলটা তোলো।",
+      "ro": "lal bolta tolo."
+     },
+     {
+      "bn": "নীল বলটা তোলো।",
+      "ro": "nil bolta tolo."
+     },
+     {
+      "bn": "লাল বইটা তোলো।",
+      "ro": "lal boita tolo."
+     }
+    ],
+    "answer": 0,
+    "why": "লাল বলটা তোলো। (lal bolta tolo.) means 'Pick up the red ball.' The colour comes before the object: লাল (red) বলটা.",
+    "wrong": [
+     "",
+     "This has a different colour.",
+     "This has a different object."
+    ],
+    "tag": "Add a colour"
+   },
+   {
+    "kind": "meaning",
+    "inst": "Choose the Bengali sentence that means the same as the English sentence.",
+    "q": "Catch the blue ball.",
+    "sentence": null,
+    "options": [
+     {
+      "bn": "নীল বলটা ধরো।",
+      "ro": "nil bolta dhoro."
+     },
+     {
+      "bn": "লাল বলটা ধরো।",
+      "ro": "lal bolta dhoro."
+     },
+     {
+      "bn": "নীল বইটা ধরো।",
+      "ro": "nil boita dhoro."
+     }
+    ],
+    "answer": 0,
+    "why": "নীল বলটা ধরো। (nil bolta dhoro.) means 'Catch the blue ball.' The colour comes before the object: নীল (blue) বলটা.",
+    "wrong": [
+     "",
+     "This has a different colour.",
+     "This has a different object."
+    ],
+    "tag": "Add a colour"
+   },
+   {
+    "kind": "change",
+    "inst": "Make this command polite, as you would say it to an elder (আপনি).",
+    "q": "Change the sentence.",
+    "sentence": {
+     "bn": "বই পড়ো।",
+     "ro": "boi poro."
+    },
+    "options": [
+     {
+      "bn": "বই পড়ুন।",
+      "ro": "boi porun."
+     },
+     {
+      "bn": "বই পড়।",
+      "ro": "boi por."
+     },
+     {
+      "bn": "বই পড়ো।",
+      "ro": "boi poro."
+     }
+    ],
+    "answer": 0,
+    "why": "বই পড়ুন। (boi porun.) is the polite command, for an elder or someone you have just met. পড়ো is the familiar form (তুমি), and পড় is the very familiar form (তুই).",
+    "tag": "Polite form",
+    "wrong": [
+     "",
+     "This is the very familiar form (তুই). It is too casual for an elder.",
+     "This is the familiar form (তুমি), the same as the sentence above. It is not yet polite."
+    ]
+   },
+   {
+    "kind": "change",
+    "inst": "Make this command polite, as you would say it to an elder (আপনি).",
+    "q": "Change the sentence.",
+    "sentence": {
+     "bn": "দরজা খোলো।",
+     "ro": "dorja kholo.",
+     "en": "Open the door."
+    },
+    "options": [
+     {
+      "bn": "দরজা খুলুন।",
+      "ro": "dorja khulun."
+     },
+     {
+      "bn": "দরজা খোল।",
+      "ro": "dorja khol."
+     },
+     {
+      "bn": "দরজা খোলো।",
+      "ro": "dorja kholo."
+     }
+    ],
+    "answer": 0,
+    "why": "দরজা খুলুন। (dorja khulun.) is the polite command, for an elder or someone you have just met. খোলো is the familiar form (তুমি), and খোল is the very familiar form (তুই).",
+    "tag": "Polite form",
+    "wrong": [
+     "",
+     "This is the very familiar form (তুই). It is too casual for an elder.",
+     "This is the familiar form (তুমি), the same as the sentence above. It is not yet polite."
+    ]
+   },
+   {
+    "kind": "change",
+    "inst": "Make this command polite, as you would say it to an elder (আপনি).",
+    "q": "Change the sentence.",
+    "sentence": {
+     "bn": "জানালা বন্ধ করো।",
+     "ro": "janala bondho koro.",
+     "en": "Close the window."
+    },
+    "options": [
+     {
+      "bn": "জানালা বন্ধ করুন।",
+      "ro": "janala bondho korun."
+     },
+     {
+      "bn": "জানালা বন্ধ কর।",
+      "ro": "janala bondho kor."
+     },
+     {
+      "bn": "জানালা বন্ধ করো।",
+      "ro": "janala bondho koro."
+     }
+    ],
+    "answer": 0,
+    "why": "জানালা বন্ধ করুন। (janala bondho korun.) is the polite command, for an elder or someone you have just met. বন্ধ করো is the familiar form (তুমি), and বন্ধ কর is the very familiar form (তুই).",
+    "tag": "Polite form",
+    "wrong": [
+     "",
+     "This is the very familiar form (তুই). It is too casual for an elder.",
+     "This is the familiar form (তুমি), the same as the sentence above. It is not yet polite."
+    ]
+   },
+   {
+    "kind": "change",
+    "inst": "Make this command polite, as you would say it to an elder (আপনি).",
+    "q": "Change the sentence.",
+    "sentence": {
+     "bn": "বল তোলো।",
+     "ro": "bol tolo."
+    },
+    "options": [
+     {
+      "bn": "বল তুলুন।",
+      "ro": "bol tulun."
+     },
+     {
+      "bn": "বল তোল।",
+      "ro": "bol tol."
+     },
+     {
+      "bn": "বল তোলো।",
+      "ro": "bol tolo."
+     }
+    ],
+    "answer": 0,
+    "why": "বল তুলুন। (bol tulun.) is the polite command, for an elder or someone you have just met. তোলো is the familiar form (তুমি), and তোল is the very familiar form (তুই).",
+    "tag": "Polite form",
+    "wrong": [
+     "",
+     "This is the very familiar form (তুই). It is too casual for an elder.",
+     "This is the familiar form (তুমি), the same as the sentence above. It is not yet polite."
+    ]
+   },
+   {
+    "kind": "change",
+    "inst": "Make this command polite, as you would say it to an elder (আপনি).",
+    "q": "Change the sentence.",
+    "sentence": {
+     "bn": "জুতো রাখো।",
+     "ro": "juto rakho."
+    },
+    "options": [
+     {
+      "bn": "জুতো রাখুন।",
+      "ro": "juto rakhun."
+     },
+     {
+      "bn": "জুতো রাখ।",
+      "ro": "juto rakh."
+     },
+     {
+      "bn": "জুতো রাখো।",
+      "ro": "juto rakho."
+     }
+    ],
+    "answer": 0,
+    "why": "জুতো রাখুন। (juto rakhun.) is the polite command, for an elder or someone you have just met. রাখো is the familiar form (তুমি), and রাখ is the very familiar form (তুই).",
+    "tag": "Polite form",
+    "wrong": [
+     "",
+     "This is the very familiar form (তুই). It is too casual for an elder.",
+     "This is the familiar form (তুমি), the same as the sentence above. It is not yet polite."
+    ]
+   },
+   {
+    "kind": "change",
+    "inst": "Make this command polite, as you would say it to an elder (আপনি).",
+    "q": "Change the sentence.",
+    "sentence": {
+     "bn": "বল ধরো।",
+     "ro": "bol dhoro."
+    },
+    "options": [
+     {
+      "bn": "বল ধরুন।",
+      "ro": "bol dhorun."
+     },
+     {
+      "bn": "বল ধর।",
+      "ro": "bol dhor."
+     },
+     {
+      "bn": "বল ধরো।",
+      "ro": "bol dhoro."
+     }
+    ],
+    "answer": 0,
+    "why": "বল ধরুন। (bol dhorun.) is the polite command, for an elder or someone you have just met. ধরো is the familiar form (তুমি), and ধর is the very familiar form (তুই).",
+    "tag": "Polite form",
+    "wrong": [
+     "",
+     "This is the very familiar form (তুই). It is too casual for an elder.",
+     "This is the familiar form (তুমি), the same as the sentence above. It is not yet polite."
+    ]
+   },
+   {
+    "kind": "change",
+    "inst": "Make this command polite, as you would say it to an elder (আপনি).",
+    "q": "Change the sentence.",
+    "sentence": {
+     "bn": "লাইট জ্বালাও।",
+     "ro": "lait jalao.",
+     "en": "Switch on the light."
+    },
+    "options": [
+     {
+      "bn": "লাইট জ্বালান।",
+      "ro": "lait jalan."
+     },
+     {
+      "bn": "লাইট জ্বালা।",
+      "ro": "lait jala."
+     },
+     {
+      "bn": "লাইট জ্বালাও।",
+      "ro": "lait jalao."
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট জ্বালান। (lait jalan.) is the polite command, for an elder or someone you have just met. জ্বালাও is the familiar form (তুমি), and জ্বালা is the very familiar form (তুই).",
+    "tag": "Polite form",
+    "wrong": [
+     "",
+     "This is the very familiar form (তুই). It is too casual for an elder.",
+     "This is the familiar form (তুমি), the same as the sentence above. It is not yet polite."
+    ]
+   },
+   {
+    "kind": "change",
+    "inst": "Make this command polite, as you would say it to an elder (আপনি).",
+    "q": "Change the sentence.",
+    "sentence": {
+     "bn": "লাইট নেভাও।",
+     "ro": "lait nebhao."
+    },
+    "options": [
+     {
+      "bn": "লাইট নেভান।",
+      "ro": "lait nebhan."
+     },
+     {
+      "bn": "লাইট নেভা।",
+      "ro": "lait nebha."
+     },
+     {
+      "bn": "লাইট নেভাও।",
+      "ro": "lait nebhao."
+     }
+    ],
+    "answer": 0,
+    "why": "লাইট নেভান। (lait nebhan.) is the polite command, for an elder or someone you have just met. নেভাও is the familiar form (তুমি), and নেভা is the very familiar form (তুই).",
+    "tag": "Polite form",
+    "wrong": [
+     "",
+     "This is the very familiar form (তুই). It is too casual for an elder.",
+     "This is the familiar form (তুমি), the same as the sentence above. It is not yet polite."
+    ]
+   }
+  ],
+  "draw": 10
+ },
+ {
   "id": "vakya",
   "title": [
    "বাক্য",

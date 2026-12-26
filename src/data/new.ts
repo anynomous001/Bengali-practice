@@ -7,6 +7,7 @@ export const ADDED: Record<string, string> = {
   "kids/exam": "2026-12-12",
   "speaking/getting-around": "2026-12-11",
   "grammar/questions": "2026-12-13",
+  "grammar/commands": "2026-12-26",
   "reading/story-the-lost-dog": "2026-12-15",
   "reading/story-the-new-neighbor": "2026-12-15",
   "reading/story-a-morning-at-the-tea-stall": "2026-12-15",
